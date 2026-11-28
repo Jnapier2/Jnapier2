@@ -225,7 +225,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertIn(target, readme)
 
-    def test_profile_links_current_public_sources_and_study_count(self) -> None:
+    def test_profile_links_current_public_sources_and_windows_demos(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         public_targets = (
             "https://github.com/Jnapier2/data-contract-monitor",
@@ -233,12 +233,12 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             "https://github.com/Jnapier2/policy-procedure-navigator",
             "https://github.com/Jnapier2/operations-intelligence-platform",
             "https://github.com/Jnapier2/automation-reliability-case-studies/blob/main/docs/botops-control-plane-cohesion.md",
+            "https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28",
         )
         for target in public_targets:
             with self.subTest(target=target):
                 self.assertIn(target, readme)
-        self.assertIn("Documentation-only studies", readme)
-        self.assertIn("Captured synthetic examples and illustrative scenarios", readme)
+        self.assertIn("[Try the Windows demos]", readme)
 
     def test_public_marketing_leads_with_outcomes(self) -> None:
         overview = (PORTFOLIO / "README.md").read_text(encoding="utf-8")
