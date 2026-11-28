@@ -41,6 +41,10 @@ The later Windows fixture exercised **Scan & update** with disposable settings. 
 
 The application and proprietary implementation remain private. The November 14, 2026 check used synthetic settings and a headless check of the interface action. Live credentials, installed configurations, and endpoint-security acceptance remain outside this evidence.
 
+## Try the Windows preview
+
+The separate **Configuration Change Preview** demo uses fictional JSON settings. Try previewing an allowed preference, choosing a protected field, or changing the sample before review. The demo leaves the file unchanged. [Download the Windows ZIP](https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/configuration-change-preview-windows.zip) · [Read the instructions](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/configuration-change-preview/README.md).
+
 [Program index](README.md) · [GitHub profile](../README.md)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

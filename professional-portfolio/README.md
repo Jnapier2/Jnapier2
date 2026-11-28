@@ -8,7 +8,7 @@ This collection shows how I translate business and information-management challe
 
 | Project | What it makes possible | Available deliverable |
 | --- | --- | --- |
-| [Gateway ENV Updater](configuration-change-review.md) | Review missing or ambiguous settings without silently changing working values | Documentation-only case study and captured synthetic review example; implementation remains private |
+| [Gateway ENV Updater](configuration-change-review.md) | Review missing or ambiguous settings without silently changing working values | Case study, captured synthetic evidence, and a [separate Windows preview](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/configuration-change-preview/README.md) |
 | [Media Link Collector](media-link-collector.md) | Review discovered media references with source context, explicit scope, and selected exports | Case study and retained synthetic TXT/CSV output; implementation remains private |
 | [Media Metadata Preservation & Reconciliation](media-metadata-preservation.md) | Review proposed metadata changes, preserve existing information, and identify changes made outside the tool | Documentation-only case study with a documented reconciliation hold |
 | [Gateway Website Search](gateway-website-search.md) | Find a product, support page, or account entrance using familiar language | Case study and [live Find panel](https://gatewayinformationgroup.com/) |
@@ -46,6 +46,6 @@ Data Contract Monitor uses Apache-2.0. Workflow, Policy Navigator, and Operation
 
 - [Digital Asset Governance Audit](https://github.com/Jnapier2/digital-asset-governance-case-study) — prioritize stewardship work using a synthetic catalog.
 - [Chicago Food Inspection Outcomes](https://github.com/Jnapier2/chicago-food-inspections-analysis) — examine public records through reproducible analysis.
-- [Automation Reliability Case Studies](https://github.com/Jnapier2/automation-reliability-case-studies) — explore recovery and evidence-quality design through documentation-only analyses.
+- [Automation Reliability Case Studies](https://github.com/Jnapier2/automation-reliability-case-studies) — explore recovery and evidence quality through case studies and two offline Windows demos.
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.
