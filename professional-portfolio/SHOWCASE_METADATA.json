@@ -258,8 +258,13 @@
       "id": "gateway-env-updater",
       "display_name": "Gateway ENV Updater",
       "case_study_path": "professional-portfolio/configuration-change-review.md",
-      "source_rights": "Proprietary implementation; public case study and fictional evidence only",
+      "source_rights": "Proprietary implementation; public case study and fictional evidence",
       "evidence_class": "Inspected private candidate source and executed synthetic review and Windows transaction fixtures",
+      "public_companion_demo": {
+        "type": "offline-windows-demo",
+        "url": "https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/configuration-change-preview/README.md",
+        "scope": "Separate fictional settings preview. No configuration writes."
+      },
       "public_deliverable_type": "case-study-documentation",
       "reviewed_date": "2026-10-31",
       "verification": {
