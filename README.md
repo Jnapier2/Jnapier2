@@ -8,20 +8,20 @@ The examples below show how I turn business requirements into clear checks, read
 
 **M.S. in Information Management · Certificate in Digital Curation · Dominican University**
 
-[Professional project index](professional-portfolio/README.md) · [Portfolio website](https://jerry-napier-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/jrnapier)
+[Reviewer guide](professional-portfolio/reviewer-guide.md) · [Professional project index](professional-portfolio/README.md) · [Portfolio website](https://jerry-napier-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/jrnapier)
 
 ## Start here
 
-These examples show complementary work in data quality, governance, analytics, and accountable operations. Each link identifies what you can inspect or try.
+Choose a project below or use the [reviewer guide](professional-portfolio/reviewer-guide.md) to compare a demo with its expected result.
 
 | Project | Purpose and usefulness | Evidence to explore |
 | --- | --- | --- |
-| **Data Contract Monitor** | Check whether data meets explicit business expectations before it affects reporting | [Case study and evidence](professional-portfolio/data-contract-monitor.md) · [Download the 0.4.1 offline demo](https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip) · [Historical 0.3.4 release record](https://github.com/Jnapier2/data-contract-monitor/releases/tag/v0.3.4) |
+| **Data Contract Monitor** | Check whether data meets explicit business expectations before it affects reporting | [Data quality case study](professional-portfolio/data-contract-monitor.md) · [0.4.1 offline report ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip) |
 | **Digital Asset Governance Audit** | Prioritize metadata and provenance issues for stewardship review | [Runnable analysis, synthetic example, and sample outputs](https://github.com/Jnapier2/digital-asset-governance-case-study#readme) |
 | **Account Analyst Portfolio Showcase** | Examine client spend, savings calculations, and incomplete records together | [Synthetic browser demonstration and instructions](professional-portfolio/account-analytics/README.md#explore-the-demonstration) |
 | **Workflow & Case Management Platform** | Give requests clear ownership, deadlines, and a traceable review process | [Case study](professional-portfolio/workflow-case-management-platform.md) · [Local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme) · [Synthetic product walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/main/docs/PORTFOLIO_DEMO_GUIDE.md) |
 
-Extract the offline reviewer demo and open `index.html`. The [account analytics guide](professional-portfolio/account-analytics/README.md#explore-the-demonstration) includes the download and local setup. Each case study explains what was verified.
+For the Data Contract Monitor report, extract the ZIP and open `index.html`. The browser demo and runnable projects have their own setup instructions.
 
 ## Data, governance, and operations
 
@@ -46,13 +46,13 @@ Extract the offline reviewer demo and open `index.html`. The [account analytics 
 - **[Gateway Website Search](professional-portfolio/gateway-website-search.md)** — Helps customers find products, support, and account entry points with familiar search terms. [Try Find on the live website](https://gatewayinformationgroup.com/).
 - **[Gateway Directory](professional-portfolio/gateway-directory.md)** — Connects resource discovery with source evidence, access requirements, and practical next steps. Explore the public filters and matching JSON listings; implementation remains private.
 - **[Website Opportunity Scanner](professional-portfolio/website-opportunity-scanner.md)** — Turns public website pages into prioritized findings with supporting page evidence and practical next steps. Explore an illustrative report and hosted preview; implementation remains private.
-- **[Chicago Food Inspection Outcomes](https://github.com/Jnapier2/chicago-food-inspections-analysis)** — Reproducible analysis of public inspection records that keeps inspection outcomes distinct from facility-risk categories, supporting a more careful interpretation of the data. [Inspect the notebook and saved results](https://github.com/Jnapier2/chicago-food-inspections-analysis/blob/main/notebooks/chicago_food_inspections.ipynb).
+- **[Chicago Food Inspection Outcomes](https://github.com/Jnapier2/chicago-food-inspections-analysis)** — Reproducible analysis of public inspection records that keeps inspection outcomes distinct from facility-risk categories, supporting a more careful interpretation of the data. [Inspect the notebook and saved results](https://github.com/Jnapier2/chicago-food-inspections-analysis/blob/3c919b7e578069837de18d5537f1df0000ad1310/notebooks/chicago_food_inspections.ipynb).
 - **[Automation Reliability Case Studies](https://github.com/Jnapier2/automation-reliability-case-studies)** — Case studies on how automation handles interruptions, uncertain state, and recovery. Two offline demos show settings review and evidence reconciliation in action. [Try the Windows demos](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28).
 
 ## Automation and diagnostics
 
 - **[Avalon Q Supervisor](https://github.com/Jnapier2/avalon-q-supervisor)** — Turns device telemetry into understandable health states and bounded recovery actions, giving operators a clearer view of equipment behavior.
-- **[NetLossDoctor](https://github.com/Jnapier2/net-loss-doctor)** — Brings connection, routing, DNS, latency, and Windows-event evidence together to investigate network problems without changing network configuration. [Inspect a synthetic diagnostic summary](https://github.com/Jnapier2/net-loss-doctor/blob/main/examples/sample-diagnostic-summary.json).
+- **[NetLossDoctor](https://github.com/Jnapier2/net-loss-doctor)** — Brings connection, routing, DNS, latency, and Windows-event evidence together to investigate network problems without changing network configuration. [Try the 2.17.1 Windows release](https://github.com/Jnapier2/net-loss-doctor/releases/tag/v2.17.1-public) · [Inspect a synthetic diagnostic summary](https://github.com/Jnapier2/net-loss-doctor/blob/v2.17.1-public/examples/sample-diagnostic-summary.json).
 - **[Gateway LAN Link](https://github.com/Jnapier2/lan-router-comms)** — Supports authenticated messaging and resumable file exchange between trusted Windows computers without relying on a cloud service. The repository retains the LAN Router Comms alias.
 - **[Windows Health Audit](https://github.com/Jnapier2/windows-health-audit)** — Creates a read-only Windows health baseline with privacy-conscious reporting and isolated collectors, so one failed collection does not obscure the rest of the review. [Inspect a synthetic health snapshot](https://github.com/Jnapier2/windows-health-audit/blob/main/examples/synthetic-snapshot.json).
 
@@ -62,7 +62,7 @@ Extract the offline reviewer demo and open `index.html`. The [account analytics 
 
 - **[Safe Video Downloader](https://github.com/Jnapier2/safe-video-downloader)** — Organizes authorized media retrieval around reviewable plans, duplicate controls, limited concurrent work, and verified output.
 - **[MP3 Downloader](https://github.com/Jnapier2/mp3-downloader)** — Converts authorized media into validated MP3 files with metadata review, bounded retries, and duplicate reconciliation.
-- **[Image Downloader](https://github.com/Jnapier2/image-downloader)** — Makes permitted image collection easier to manage through a recoverable queue, controlled concurrency, safe filenames, and session records.
+- **[Image Downloader](https://github.com/Jnapier2/image-downloader)** — Makes permitted image collection easier to manage through a recoverable queue, controlled concurrency, safe filenames, and session records. [Windows package and checksum](https://github.com/Jnapier2/image-downloader/releases/tag/v2026.08.09.1-security.1).
 - **[Large Text Chunker](https://github.com/Jnapier2/large-text-chunker)** — Breaks local documents into readable sections while checking that normalized text can be reconstructed exactly.
 
 ## Games and interactive projects

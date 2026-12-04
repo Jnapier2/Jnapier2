@@ -29,6 +29,7 @@ PROGRAM_PAGES = (
 )
 PUBLIC_FILES = (
     PORTFOLIO / "README.md",
+    PORTFOLIO / "reviewer-guide.md",
     *PROGRAM_PAGES,
     PORTFOLIO / "SHOWCASE_METADATA.json",
     PORTFOLIO / "evidence" / "configuration-review-example.json",
@@ -54,7 +55,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
 
     def test_local_markdown_links_resolve_inside_repository(self) -> None:
         root = ROOT.resolve()
-        paths = [ROOT / "README.md", *PORTFOLIO.glob("*.md")]
+        paths = [ROOT / "README.md", *PORTFOLIO.rglob("*.md"), *(ROOT / "games").glob("*.md")]
         for path in paths:
             text = path.read_text(encoding="utf-8")
             for raw_target in MARKDOWN_LINK.findall(text):
@@ -239,6 +240,8 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertIn(target, readme)
         self.assertIn("[Try the Windows demos]", readme)
+        self.assertIn("(professional-portfolio/reviewer-guide.md)", readme)
+        self.assertIn("(reviewer-guide.md)", (PORTFOLIO / "README.md").read_text(encoding="utf-8"))
 
     def test_public_marketing_leads_with_outcomes(self) -> None:
         overview = (PORTFOLIO / "README.md").read_text(encoding="utf-8")
