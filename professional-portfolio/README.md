@@ -4,6 +4,8 @@ Practical tools for trusted data, accountable workflows, and informed decisions.
 
 This collection shows how I translate business and information-management challenges into software people can inspect and understand. The projects connect data quality with context, operational measures with follow-through, and automation with clear ownership and review.
 
+[Open the reviewer guide](reviewer-guide.md) for a specific report, notebook, or demo and what to look for in it.
+
 ## Explore the programs
 
 | Project | What it makes possible | Available deliverable |
