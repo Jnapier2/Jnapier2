@@ -87,5 +87,3 @@ I am interested in analytics, data governance, information management, operation
 This portfolio includes runnable source, synthetic demonstrations, and documentation-only case studies. Each project identifies what is available and the limits of its evidence; a demonstration is not a claim of production deployment. Private business records, credentials, and proprietary implementation details are not part of these portfolio descriptions. Each repository's license and rights notice apply.
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.
-
-<!-- I love you guys, thank you for believing in me, live a good life and be good to others :) -->
