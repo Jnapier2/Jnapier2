@@ -4,7 +4,11 @@
 
 Policy and Procedure Navigator helps people locate relevant policy material, understand its supporting evidence, and take a controlled next step. It combines cited answers with permission checks, document-status checks, and structured follow-up when the available material cannot support a reliable conclusion.
 
-[Download the 0.4.1 offline demo](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/v0.4.1-reviewer-demo) · [0.3.2 setup and SQLite check](https://github.com/Jnapier2/policy-procedure-navigator#explore-the-reviewer-demo)
+Start with the [Interactive Reviewer Edition 1.0.0 ZIP](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip) · [Release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
+
+Try a fictional question, follow its citations, and compare simulated role outcomes. The Administrator scenario unlocks a local decision download. The original captured evidence is available below.
+
+[Captured 0.4.1 reports](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/v0.4.1-reviewer-demo) · [0.3.2 setup and SQLite check](https://github.com/Jnapier2/policy-procedure-navigator#explore-the-reviewer-demo)
 
 The offline demo compares a cited vendor-approval answer, the same fictional security question under two roles, and the results of an administrator export. It shows captured results from the November 14, 2026 check. Extract the ZIP and open `index.html`. Follow the 0.3.2 setup guidance before running the separate application.
 

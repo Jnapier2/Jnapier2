@@ -4,11 +4,11 @@ Choose a project by the decision you want to examine. Each example names the evi
 
 ## Data quality
 
-Open the [Data Contract Monitor 0.4.1 offline report](https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip). Extract the ZIP and open `index.html`. Compare the two results on fictional orders and see how the failing report distinguishes key errors, freshness issues, and a privacy warning. [Data Contract Monitor case study](data-contract-monitor.md) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/v0.4.1-reviewer-demo)
+Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Run checks on fictional orders, switch scenarios, and see how key errors, freshness issues, and a privacy warning affect the result. Download the current findings as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
 
 ## Policy and governance
 
-Open the [Policy Navigator 0.4.1 offline report](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip). Extract the ZIP and open `index.html`. Follow a vendor-approval citation, then compare how the same fictional security question is handled for two roles. [Policy Navigator case study](policy-procedure-navigator.md) · [Release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/v0.4.1-reviewer-demo)
+Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Follow a citation to a fictional policy, then try the same security question with different simulated roles. Use the Administrator role to download the decision as JSON. [Policy Navigator case study](policy-procedure-navigator.md) · [Release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
 
 ## Analytics
 

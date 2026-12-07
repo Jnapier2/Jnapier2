@@ -102,7 +102,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.6")
+        self.assertEqual(metadata["schema_version"], "1.7")
         self.assertEqual(metadata["classification"], "public")
         self.assertEqual(len(metadata["projects"]), 10)
         self.assertEqual(len(metadata["held_programs"]), 2)
@@ -175,12 +175,28 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 self.assertTrue(demo["download_url"].endswith("_Reviewer_Demo_docs.1.zip"))
                 self.assertEqual(demo["sha256_url"], demo["download_url"] + ".sha256")
                 case_path = ROOT / project["case_study_path"]
+                archived_links = MARKDOWN_LINK.findall(case_path.read_text(encoding="utf-8"))
+                self.assertIn(demo["download_url"], archived_links)
+                self.assertIn(demo["release_url"], archived_links)
+                featured = project.get("featured_reviewer_edition", demo)
+                if project_id in {"data-contract-monitor", "policy-procedure-navigator"}:
+                    self.assertEqual(featured["version"], "1.0.0")
+                    self.assertEqual(featured["type"], "runnable offline reviewer edition")
+                    self.assertTrue(featured["fixture_is_synthetic"])
+                    self.assertEqual(
+                        featured["release_url"],
+                        f'{project["repository_url"]}/releases/tag/reviewer-edition-v{featured["version"]}',
+                    )
+                    self.assertTrue(featured["download_url"].startswith(
+                        featured["release_url"].replace("/releases/tag/", "/releases/download/") + "/"
+                    ))
+                    self.assertEqual(featured["sha256_url"], featured["download_url"] + ".sha256")
                 for page in (ROOT / "README.md", PORTFOLIO / "README.md", PORTFOLIO / "reviewer-guide.md", case_path):
                     with self.subTest(page=page.relative_to(ROOT)):
                         lines = page.read_text(encoding="utf-8").splitlines()
                         linked_rows = [MARKDOWN_LINK.findall(line) for line in lines]
                         if page == case_path:
-                            linked_rows = [links for links in linked_rows if demo["download_url"] in links]
+                            linked_rows = [links for links in linked_rows if featured["download_url"] in links]
                         else:
                             case_link = case_path.relative_to(page.parent).as_posix()
                             linked_rows = [links for links in linked_rows if case_link in links]
@@ -188,11 +204,11 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                         for links in linked_rows:
                             downloads = {
                                 link for link in links
-                                if "/releases/download/" in link and "-reviewer-demo/" in link
+                                if "/releases/download/" in link and ("-reviewer-demo/" in link or "/reviewer-edition-v" in link)
                             }
-                            self.assertEqual(downloads, {demo["download_url"]})
+                            self.assertEqual(downloads, {featured["download_url"]})
                             if page.name == "reviewer-guide.md" or page == case_path:
-                                self.assertIn(demo["release_url"], links)
+                                self.assertIn(featured["release_url"], links)
 
         held = metadata["held_programs"][0]
         self.assertEqual(held["id"], "pc-reliability-incident-intelligence-suite")

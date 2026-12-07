@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.6",
+  "schema_version": "1.7",
   "classification": "public",
   "collection": "Professional Portfolio Programs",
   "publisher": "Gateway Information Group LLC",
@@ -35,6 +35,14 @@
         "capture_date": "2026-11-14",
         "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip",
         "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip.sha256"
+      },
+      "featured_reviewer_edition": {
+        "version": "1.0.0",
+        "type": "runnable offline reviewer edition",
+        "release_url": "https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0",
+        "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip",
+        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
+        "fixture_is_synthetic": true
       }
     },
     {
@@ -122,6 +130,14 @@
         "capture_date": "2026-11-14",
         "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip",
         "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip.sha256"
+      },
+      "featured_reviewer_edition": {
+        "version": "1.0.0",
+        "type": "runnable offline reviewer edition",
+        "release_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0",
+        "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip",
+        "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
+        "fixture_is_synthetic": true
       }
     },
     {
