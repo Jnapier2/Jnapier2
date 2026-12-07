@@ -1,4 +1,4 @@
-/* Account Analyst Portfolio Showcase — public synthetic-data edition 1.0.0.
+/* Account Analyst Portfolio Showcase — public synthetic-data edition 1.0.1.
  * Copyright © 2026 Gateway Information Group LLC. All rights reserved.
  * One calculation implementation, used by the browser and regression tests.
  */
@@ -26,21 +26,27 @@ const AccountAnalytics = (() => {
     if (!Array.isArray(input) || input.length > 1000) throw new Error("Expected at most 1000 records.");
     if (!filter || typeof filter !== "object" || Array.isArray(filter)) throw new Error("Invalid filter.");
     const allowed = {client: ["All", ...Object.keys(regions)], type: ["All", ...Object.keys(thresholds)], quality: ["All", "Complete", "Review"]};
-    for (const key of Object.keys(filter)) {
-      if (!Object.hasOwn(allowed, key) || !allowed[key].includes(filter[key])) throw new Error("Unknown filter.");
+    const filters = Object.entries(filter);
+    for (const [key, value] of filters) {
+      if (!Object.hasOwn(allowed, key) || !allowed[key].includes(value)) throw new Error("Unknown filter.");
     }
     const seen = new Set();
     const validMoney = (x) => Number.isSafeInteger(x) && x >= 0 && x <= 1000000;
-    const normalized = input.map((r) => {
-      if (!r || typeof r !== "object" || typeof r.id !== "string" || !/^DEMO-\d{2,4}$/.test(r.id) || seen.has(r.id)) throw new Error("Invalid or duplicate demo ID.");
-      seen.add(r.id);
-      if (!Object.hasOwn(regions, r.client) || !Object.hasOwn(thresholds, r.type)) throw new Error("Unknown lookup value.");
-      if (!validMoney(r.spend) || ![r.hard, r.soft].every(x => x === null || validMoney(x))) throw new Error("Invalid money value.");
-      if ((r.hard ?? 0) + (r.soft ?? 0) > r.spend) throw new Error("Savings exceed reviewed spend.");
-      const complete = r.hard !== null && r.soft !== null;
-      return {...r, region: regions[r.client], quality: complete ? "Complete" : "Review", low: r.spend <= thresholds[r.type], savings: complete ? r.hard + r.soft : null};
+    const normalized = Array.from(input, (row) => {
+      if (!row || typeof row !== "object") throw new Error("Invalid demo record.");
+      const {id, client, type, spend, hard, soft} = row;
+      if (typeof id !== "string" || !/^DEMO-\d{2,4}$/.test(id) || seen.has(id)) throw new Error("Invalid or duplicate demo ID.");
+      seen.add(id);
+      if (typeof client !== "string" || typeof type !== "string" ||
+          !Object.hasOwn(regions, client) || !Object.hasOwn(thresholds, type)) throw new Error("Unknown lookup value.");
+      if (!validMoney(spend) || ![hard, soft].every(x => x === null || validMoney(x))) throw new Error("Invalid money value.");
+      if ((hard ?? 0) + (soft ?? 0) > spend) throw new Error("Savings exceed reviewed spend.");
+      const complete = hard !== null && soft !== null;
+      return {id, client, type, spend, hard, soft, region: regions[client],
+        quality: complete ? "Complete" : "Review", low: spend <= thresholds[type],
+        savings: complete ? hard + soft : null};
     });
-    const selected = normalized.filter(r => Object.entries(filter).every(([k, v]) => v === "All" || r[k] === v));
+    const selected = normalized.filter(r => filters.every(([k, v]) => v === "All" || r[k] === v));
     const summarize = (items) => {
       const complete = items.filter(r => r.quality === "Complete");
       const spend = items.reduce((s, r) => s + r.spend, 0);
@@ -50,13 +56,14 @@ const AccountAnalytics = (() => {
     };
     return {rows: selected, totals: summarize(selected), clients: Object.keys(regions).map(client => ({client, ...summarize(selected.filter(r => r.client === client))}))};
   }
-  return Object.freeze({version: "1.0.0", rows, regions, thresholds, analyze});
+  return Object.freeze({version: "1.0.1", rows, regions, thresholds, analyze});
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = AccountAnalytics;
 
 if (typeof document !== "undefined") {
   const money = (x) => x === null ? "Missing" : new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 0}).format(x);
   const percent = (x) => x === null ? "Not available" : `${(x * 100).toFixed(1)}%`;
+  const savingsLabel = ({complete, savings}) => complete ? money(savings) : "Not available";
   const put = (id, value) => { document.getElementById(id).textContent = value; };
   const tableRow = (parent, values) => {
     const tr = document.createElement("tr");
@@ -67,21 +74,27 @@ if (typeof document !== "undefined") {
     try {
       const filter = Object.fromEntries(["client", "type", "quality"].map(key => [key, document.getElementById(key).value]));
       const result = AccountAnalytics.analyze(AccountAnalytics.rows, filter), t = result.totals;
-      put("count", t.count); put("spend", money(t.spend)); put("savings", money(t.savings)); put("rate", percent(t.rate)); put("review", t.review); put("low", t.low);
+      put("count", t.count); put("spend", money(t.spend)); put("savings", savingsLabel(t)); put("rate", percent(t.rate)); put("review", t.review); put("low", t.low);
       put("status", `${t.count} synthetic projects shown. ${t.complete} complete; ${t.review} need review. Savings rate uses ${money(t.eligibleSpend)} of complete-record spend, not all spend.`);
       const body = document.getElementById("records"); body.replaceChildren();
       result.rows.forEach(r => tableRow(body, [r.id, r.client, r.type, r.region, money(r.spend), money(r.hard), money(r.soft), r.savings === null ? "Excluded" : money(r.savings), r.low ? "Yes" : "No", r.quality]));
       if (!result.rows.length) tableRow(body, ["No matching records", "", "", "", "", "", "", "", "", ""]);
       const groups = document.getElementById("groups"); groups.replaceChildren();
-      result.clients.forEach(g => tableRow(groups, [g.client, g.count, g.complete, money(g.spend), money(g.eligibleSpend), money(g.savings), percent(g.rate)]));
+      result.clients.forEach(g => tableRow(groups, [g.client, g.count, g.complete, money(g.spend), money(g.eligibleSpend), savingsLabel(g), percent(g.rate)]));
       const chart = document.getElementById("bars"); chart.replaceChildren();
       const max = Math.max(1, ...result.clients.map(g => g.savings));
       result.clients.forEach(g => {
         const line = document.createElement("div"); line.className = "bar-row";
         const label = document.createElement("span"); label.textContent = g.client;
-        const bar = document.createElement("meter"); bar.min = 0; bar.max = max; bar.value = g.savings; bar.setAttribute("aria-label", `${g.client}, complete-record savings ${money(g.savings)}`);
-        const value = document.createElement("strong"); value.textContent = money(g.savings);
-        line.append(label, bar, value); chart.appendChild(line);
+        line.appendChild(label);
+        if (g.complete) {
+          const bar = document.createElement("meter");
+          bar.min = 0; bar.max = max; bar.value = g.savings;
+          bar.setAttribute("aria-label", `${g.client}, complete-record savings ${money(g.savings)}`);
+          line.appendChild(bar);
+        }
+        const value = document.createElement("strong"); value.textContent = savingsLabel(g);
+        line.appendChild(value); chart.appendChild(line);
       });
       put("error", "");
     } catch (err) {

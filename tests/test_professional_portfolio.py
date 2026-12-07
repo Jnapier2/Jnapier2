@@ -4,6 +4,7 @@ import json
 import re
 import unittest
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 try:
     from tests.public_sanitization_patterns import SENSITIVE_PATTERNS
@@ -42,6 +43,33 @@ PUBLIC_FILES = (
     PORTFOLIO / "assets" / "data-contract-monitor-architecture.svg",
 )
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def heading_fragments(markdown: str) -> set[str]:
+    """Collect section IDs for the ATX headings used by this portfolio."""
+    anchors = set()
+    fence = ""
+    for line in markdown.splitlines():
+        marker = FENCE.match(line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = ""
+            continue
+        if marker:
+            fence = marker[1]
+            continue
+        heading = HEADING.match(line)
+        if heading:
+            base = re.sub(r"[^\w -]", "", heading[1].lower()).replace(" ", "-")
+            anchor = base
+            suffix = 1
+            while anchor in anchors:
+                anchor = f"{base}-{suffix}"
+                suffix += 1
+            anchors.add(anchor)
+    return anchors
 
 
 class ProfessionalPortfolioTests(unittest.TestCase):
@@ -59,13 +87,16 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         for path in paths:
             text = path.read_text(encoding="utf-8")
             for raw_target in MARKDOWN_LINK.findall(text):
-                target = raw_target.strip().split("#", 1)[0]
-                if not target or "://" in target or target.startswith("mailto:"):
+                target = urlsplit(raw_target.strip())
+                if target.scheme or target.netloc:
                     continue
-                resolved = (path.parent / target).resolve()
-                with self.subTest(path=path.relative_to(ROOT), target=target):
+                resolved = (path.parent / unquote(target.path)).resolve() if target.path else path
+                with self.subTest(path=path.relative_to(ROOT), target=raw_target):
                     self.assertTrue(resolved == root or root in resolved.parents)
                     self.assertTrue(resolved.exists())
+                    if target.fragment and resolved.suffix.lower() == ".md":
+                        fragments = heading_fragments(resolved.read_text(encoding="utf-8"))
+                        self.assertIn(unquote(target.fragment), fragments)
 
     def test_metadata_matches_public_claims(self) -> None:
         metadata = json.loads(
@@ -135,12 +166,33 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 self.assertEqual(demo["version"], "0.4.1")
                 self.assertNotEqual(demo["version"], project["version"])
                 self.assertTrue(demo["fixture_is_synthetic"])
+                self.assertEqual(
+                    demo["release_url"],
+                    f'{project["repository_url"]}/releases/tag/v{demo["version"]}-reviewer-demo',
+                )
                 release_download = demo["release_url"].replace("/releases/tag/", "/releases/download/")
                 self.assertTrue(demo["download_url"].startswith(release_download + "/"))
                 self.assertTrue(demo["download_url"].endswith("_Reviewer_Demo_docs.1.zip"))
                 self.assertEqual(demo["sha256_url"], demo["download_url"] + ".sha256")
-                case_study = (ROOT / project["case_study_path"]).read_text(encoding="utf-8")
-                self.assertIn(demo["download_url"], case_study)
+                case_path = ROOT / project["case_study_path"]
+                for page in (ROOT / "README.md", PORTFOLIO / "README.md", PORTFOLIO / "reviewer-guide.md", case_path):
+                    with self.subTest(page=page.relative_to(ROOT)):
+                        lines = page.read_text(encoding="utf-8").splitlines()
+                        linked_rows = [MARKDOWN_LINK.findall(line) for line in lines]
+                        if page == case_path:
+                            linked_rows = [links for links in linked_rows if demo["download_url"] in links]
+                        else:
+                            case_link = case_path.relative_to(page.parent).as_posix()
+                            linked_rows = [links for links in linked_rows if case_link in links]
+                        self.assertTrue(linked_rows, "Expected a download beside the case study.")
+                        for links in linked_rows:
+                            downloads = {
+                                link for link in links
+                                if "/releases/download/" in link and "-reviewer-demo/" in link
+                            }
+                            self.assertEqual(downloads, {demo["download_url"]})
+                            if page.name == "reviewer-guide.md" or page == case_path:
+                                self.assertIn(demo["release_url"], links)
 
         held = metadata["held_programs"][0]
         self.assertEqual(held["id"], "pc-reliability-incident-intelligence-suite")
@@ -239,7 +291,8 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         for target in public_targets:
             with self.subTest(target=target):
                 self.assertIn(target, readme)
-        self.assertIn("[Try the Windows demos]", readme)
+        windows_demo = public_targets[-1]
+        self.assertIn(f"[Try the Windows demos]({windows_demo})", readme)
         self.assertIn("(professional-portfolio/reviewer-guide.md)", readme)
         self.assertIn("(reviewer-guide.md)", (PORTFOLIO / "README.md").read_text(encoding="utf-8"))
 

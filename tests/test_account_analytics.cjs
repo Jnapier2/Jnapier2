@@ -40,6 +40,16 @@ test('invalid and duplicate input fails closed', () => {
   assert.throws(()=>a.analyze([{...a.rows[0],hard:30000}]));
   assert.throws(()=>a.analyze(new Array(1001).fill(a.rows[0])));
 });
+test('lookup keys require strings and records cannot be sparse', () => {
+  for (const [key, value] of [['client', ['Client A']], ['type', ['Motion']]]) {
+    assert.throws(() => a.analyze([{...a.rows[0], [key]: value}]), /Unknown lookup value/);
+  }
+  assert.throws(() => a.analyze(new Array(1)), /Invalid demo record/);
+});
+test('normalization uses the validated values for summaries and grouping', () => {
+  const row = Object.create(a.rows[0]);
+  assert.deepEqual(a.analyze([row]), a.analyze([a.rows[0]]));
+});
 test('unknown filters are rejected rather than ignored', () => {
   assert.throws(()=>a.analyze(a.rows,{typo:'All'}));
   assert.throws(()=>a.analyze(a.rows,{client:'Unknown'}));

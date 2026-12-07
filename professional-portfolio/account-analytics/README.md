@@ -4,7 +4,7 @@
 
 This interactive browser demonstration brings client lookups, spend classification, filtered savings summaries, and missing-input review into one experience. It shows how familiar spreadsheet analysis can become a more transparent decision-support tool without allowing incomplete records to distort the eligible savings calculation.
 
-**Public synthetic-data edition 1.0.0 · Source demonstration, not a production release.**
+**Public synthetic-data edition 1.0.1 · Source demonstration, not a production release.**
 
 ## What makes the design distinctive
 
@@ -18,7 +18,7 @@ On the [showcase repository](../../), select **Code → Download ZIP**. Extract 
 
 To inspect the source on GitHub, open [the page markup](index.html) or [the calculation module](analytics.js). Keep browser and endpoint protections enabled.
 
-Filter by client, production type, or data quality. Reset returns to the complete bundled example; reloading discards filter choices.
+Filter by client, production type, or data quality. Choose **Client A** and **Review** to see a record whose missing input makes the savings summary unavailable. Select **Reset filters**, then find **DEMO-05** in the record table to see a complete record with genuine zero savings. Reloading discards filter choices.
 
 <details>
 <summary>Demonstration rules, provenance, and evaluation limits</summary>
@@ -36,7 +36,7 @@ This is a new browser adaptation of that workflow, **not a recovered version of 
 | Client lookup | Each bundled client maps to one region; unknown values are rejected |
 | Low spend | Spend is at or below the type-specific synthetic threshold |
 | Missing inputs | A missing hard or soft savings value creates a Review record; a genuine zero stays valid |
-| Complete-record reporting | Incomplete rows remain visible but contribute neither savings nor eligible denominator spend |
+| Complete-record reporting | Incomplete rows stay visible and contribute neither savings nor eligible spend. Savings show as unavailable when no complete records match |
 | Savings rate | Sum of eligible savings divided by eligible spend; no eligible spend returns Not available |
 | Reconciliation | Client totals reconcile to the filtered records and summary |
 
