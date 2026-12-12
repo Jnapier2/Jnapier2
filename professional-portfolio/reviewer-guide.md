@@ -1,14 +1,21 @@
 # Review the portfolio
 
-Choose a project by the decision you want to examine. Each example names the evidence you can open and what you should see.
+Start with a question you want the work to answer. Each example gives you an action and the result to look for.
+
+| Review path | Start here | What you need |
+| --- | --- | --- |
+| Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |
+| Read results on GitHub | [Compare inspection outcomes and facility risk](#analytics) | Open the notebook with its saved results. |
+| Inspect a saved planning report | [Compare backlog scenarios](#operational-planning) | Extract the report ZIP and open `index.html`. |
+| Run an automation example | [Replay a fictional report](#reliable-automation) | Windows and Python 3.11 or newer. |
 
 ## Data quality
 
-Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Run checks on fictional orders, switch scenarios, and see how key errors, freshness issues, and a privacy warning affect the result. Download the current findings as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
+Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. The second run identifies the affected rows. Try the freshness and privacy scenarios, then download the current report as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
 
 ## Policy and governance
 
-Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Follow a citation to a fictional policy, then try the same security question with different simulated roles. Use the Administrator role to download the decision as JSON. [Policy Navigator case study](policy-procedure-navigator.md) · [Release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
+Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Review **Who can review a vendor's security evidence?** as **Employee**, then as **Security reviewer**. Look for a withheld answer in the first review and a citation you can follow in the second. The **Administrator** scenario can download the current decision as JSON. [Policy Navigator case study](policy-procedure-navigator.md) · [Policy Navigator release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
 
 ## Analytics
 
@@ -18,13 +25,21 @@ For an interactive example, follow the [account analytics browser demo instructi
 
 ## Operational planning
 
-Open the [Operations Intelligence 0.4.1 offline report](https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip). Extract the ZIP and open `index.html`. Compare how changes in demand and capacity affect the backlog estimate for fictional service requests. [Operations Intelligence case study](operations-intelligence-automation-platform.md) · [Release notes and checksum](https://github.com/Jnapier2/operations-intelligence-platform/releases/tag/v0.4.1-reviewer-demo)
+Open the [Operations Intelligence 0.4.1 offline report](https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip). Extract the ZIP and open `index.html`. Compare how changes in demand and capacity affect the backlog estimate for fictional service requests. [Operations Intelligence case study](operations-intelligence-automation-platform.md) · [Operations Intelligence release notes and checksum](https://github.com/Jnapier2/operations-intelligence-platform/releases/tag/v0.4.1-reviewer-demo)
 
 ## Reliable automation
 
 Run [Evidence Reconciliation on Windows](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/evidence-reconciliation/README.md). With Python 3.11 or newer, use the bundled fictional records to see an exact replay marked as a duplicate and a conflicting report flagged for review. [Windows demo downloads and checksums](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28)
 
-The offline reports contain captured results. The browser and Windows demos execute their bundled examples locally. See each case study or repository for the version, verification scope, and evaluation terms.
+## Verify a download
+
+Download the named reviewer ZIP and its SHA-256 sidecar from the release's **Assets** list. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip'
+```
+
+The check compares file bytes with the published checksum. Each case study records the scope of its software verification and the terms for evaluation.
 
 [Full program index](README.md) · [GitHub profile](../README.md)
 

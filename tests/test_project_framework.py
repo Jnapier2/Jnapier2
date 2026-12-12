@@ -67,7 +67,7 @@ class ProjectFrameworkTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for label, pattern in SENSITIVE_PATTERNS.items():
                 with self.subTest(path=path.name, pattern=label):
-                    self.assertIsNone(pattern.search(text))
+                    self.assertFalse(bool(pattern.search(text)), "Sensitive pattern detected. Match withheld from CI output.")
 
     def test_rights_notice_is_present(self) -> None:
         notice = "Copyright © 2026 Gateway Information Group LLC. All rights reserved."

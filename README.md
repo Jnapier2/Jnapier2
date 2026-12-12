@@ -16,12 +16,12 @@ Choose a project below or use the [reviewer guide](professional-portfolio/review
 
 | Project | Purpose and usefulness | Evidence to explore |
 | --- | --- | --- |
-| **Data Contract Monitor** | Check whether data meets explicit business expectations before it affects reporting | [Data quality case study](professional-portfolio/data-contract-monitor.md) · [Interactive reviewer ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip) |
+| **Data Contract Monitor** | Check whether data meets explicit business expectations before it affects reporting | [Data quality case study](professional-portfolio/data-contract-monitor.md) · [Run Data Contract Monitor (ZIP)](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip) |
 | **Digital Asset Governance Audit** | Prioritize metadata and provenance issues for stewardship review | [Runnable analysis, synthetic example, and sample outputs](https://github.com/Jnapier2/digital-asset-governance-case-study#readme) |
 | **Account Analyst Portfolio Showcase** | Examine client spend, savings calculations, and incomplete records together | [Synthetic browser demonstration and instructions](professional-portfolio/account-analytics/README.md#explore-the-demonstration) |
-| **Workflow & Case Management Platform** | Give requests clear ownership, deadlines, and a traceable review process | [Case study](professional-portfolio/workflow-case-management-platform.md) · [Local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme) · [Synthetic product walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/main/docs/PORTFOLIO_DEMO_GUIDE.md) |
+| **Workflow & Case Management Platform** | Give requests clear ownership, deadlines, and a traceable review process | [Case study](professional-portfolio/workflow-case-management-platform.md) · [Local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme) · [Synthetic product walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md) |
 
-For the Data Contract Monitor report, extract the ZIP and open `index.html`. The browser demo and runnable projects have their own setup instructions.
+Extract the Data Contract Monitor ZIP and open `index.html` in a browser. The [reviewer guide](professional-portfolio/reviewer-guide.md) shows which projects you can try locally and which evidence you can read on GitHub.
 
 ## Data, governance, and operations
 
@@ -36,7 +36,7 @@ For the Data Contract Monitor report, extract the ZIP and open `index.html`. The
 ## Featured projects
 
 - **[Account Analyst Portfolio Showcase](professional-portfolio/account-analytics/README.md)** — An interactive browser demonstration of client-level spend analysis, savings summaries, and data-quality review. Missing inputs remain visible and are kept out of eligible savings calculations; all records and results are synthetic.
-- **[BotOps Manager](https://github.com/Jnapier2/botops-manager)** — Brings independent automation projects into one Windows operations console for launching, monitoring, stopping, and reviewing their status. [Reliability case study](https://github.com/Jnapier2/automation-reliability-case-studies/blob/main/docs/botops-control-plane-cohesion.md).
+- **[BotOps Manager](https://github.com/Jnapier2/botops-manager)** — Brings independent automation projects into one Windows operations console for launching, monitoring, stopping, and reviewing their status. [Reliability case study](https://github.com/Jnapier2/automation-reliability-case-studies/blob/4550e0be05b1e8aba5f800a8140eca6e3e886dd7/docs/botops-control-plane-cohesion.md).
 - **[Digital Asset Governance Audit](https://github.com/Jnapier2/digital-asset-governance-case-study)** — Turns metadata quality, provenance, confidence, and duplicate signals into a prioritized stewardship queue, showing where reviewers should focus their attention. Uses synthetic data.
 - **[MediaTaggerBot](https://github.com/Jnapier2/media-tagger-bot)** — Makes media-library cleanup reviewable through evidence-based matching, proposed changes, verified renames, and rollback records.
 - **[Media Metadata Preservation & Reconciliation](professional-portfolio/media-metadata-preservation.md)** — Examines how metadata edits can preserve existing media information and how an audit detects changes outside the application. A documentation-only case study of the Music Renaming Project, with its unresolved reconciliation hold stated explicitly.
@@ -54,7 +54,7 @@ For the Data Contract Monitor report, extract the ZIP and open `index.html`. The
 - **[Avalon Q Supervisor](https://github.com/Jnapier2/avalon-q-supervisor)** — Turns device telemetry into understandable health states and bounded recovery actions, giving operators a clearer view of equipment behavior.
 - **[NetLossDoctor](https://github.com/Jnapier2/net-loss-doctor)** — Brings connection, routing, DNS, latency, and Windows-event evidence together to investigate network problems without changing network configuration. [Try the 2.17.1 Windows release](https://github.com/Jnapier2/net-loss-doctor/releases/tag/v2.17.1-public) · [Inspect a synthetic diagnostic summary](https://github.com/Jnapier2/net-loss-doctor/blob/v2.17.1-public/examples/sample-diagnostic-summary.json).
 - **[Gateway LAN Link](https://github.com/Jnapier2/lan-router-comms)** — Supports authenticated messaging and resumable file exchange between trusted Windows computers without relying on a cloud service. The repository retains the LAN Router Comms alias.
-- **[Windows Health Audit](https://github.com/Jnapier2/windows-health-audit)** — Creates a read-only Windows health baseline with privacy-conscious reporting and isolated collectors, so one failed collection does not obscure the rest of the review. [Inspect a synthetic health snapshot](https://github.com/Jnapier2/windows-health-audit/blob/main/examples/synthetic-snapshot.json).
+- **[Windows Health Audit](https://github.com/Jnapier2/windows-health-audit)** — Creates a read-only Windows health baseline with privacy-conscious reporting and isolated collectors, so one failed collection does not obscure the rest of the review. [Inspect a synthetic health snapshot](https://github.com/Jnapier2/windows-health-audit/blob/936271b5785f2ef74ac764a08323a7ac495e8246/examples/synthetic-snapshot.json).
 
 ## Media and utility tools
 

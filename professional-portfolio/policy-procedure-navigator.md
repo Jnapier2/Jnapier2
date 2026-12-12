@@ -10,7 +10,7 @@ Try a fictional question, follow its citations, and compare simulated role outco
 
 [Captured 0.4.1 reports](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/v0.4.1-reviewer-demo) · [0.3.2 setup and SQLite check](https://github.com/Jnapier2/policy-procedure-navigator#explore-the-reviewer-demo)
 
-The offline demo compares a cited vendor-approval answer, the same fictional security question under two roles, and the results of an administrator export. It shows captured results from the November 14, 2026 check. Extract the ZIP and open `index.html`. Follow the 0.3.2 setup guidance before running the separate application.
+The captured reports compare a cited vendor-approval answer, the same fictional security question under two roles, and the results of an administrator export. Those results come from the November 14, 2026 check. Extract the report ZIP and open `index.html` to inspect them. The 0.3.2 setup link is for the historical source application.
 
 ## What it does
 
@@ -22,7 +22,7 @@ Finding a relevant passage is not treated as sufficient evidence that it applies
 
 ## Why it is useful
 
-The project demonstrates a more accountable way to navigate policy collections: make guidance traceable, keep obsolete or restricted material in context, and connect unresolved questions with follow-up. Synthetic examples include current, expired, draft, and role-restricted documents so reviewers can explore these distinctions directly.
+The project demonstrates a more accountable way to navigate policy collections: make guidance traceable, keep obsolete or restricted material in context, and connect unresolved questions with follow-up. The historical 0.3.2 source application includes document-status examples. The interactive edition focuses on citations, simulated role outcomes, requests for review, and local decision export.
 
 <details>
 <summary>Version-specific evidence and evaluation limits</summary>

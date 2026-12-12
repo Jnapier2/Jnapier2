@@ -48,7 +48,7 @@ class AccountAnalyticsPrivacyTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for label, pattern in SENSITIVE_PATTERNS.items():
                 with self.subTest(file=path.name, pattern=label):
-                    self.assertIsNone(pattern.search(text))
+                    self.assertFalse(bool(pattern.search(text)), "Sensitive pattern detected. Match withheld from CI output.")
 
     def test_no_network_or_storage_implementation(self):
         js = (DEMO / "analytics.js").read_text(encoding="utf-8")

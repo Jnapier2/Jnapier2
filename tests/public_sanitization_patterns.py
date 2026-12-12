@@ -4,7 +4,7 @@ import re
 
 
 SENSITIVE_PATTERNS = {
-    "personal_windows_path": re.compile(r"[A-Za-z]:\\Users\\", re.IGNORECASE),
+    "personal_windows_path": re.compile(r"[A-Za-z]:[/\\]+Users[/\\]+", re.IGNORECASE),
     "unix_home_path": re.compile(r"/home/[A-Za-z0-9._-]+", re.IGNORECASE),
     "private_drive_url": re.compile(r"https://(?:drive|docs)\.google\.com/", re.IGNORECASE),
     "internal_project_id": re.compile(r"\bg-p-[a-f0-9]{12,}\b", re.IGNORECASE),

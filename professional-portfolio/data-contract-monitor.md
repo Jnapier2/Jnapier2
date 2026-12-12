@@ -6,13 +6,13 @@ Data Contract Monitor helps teams identify unreliable data before it reaches a r
 
 Start with the [Interactive Reviewer Edition 1.0.0 ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
 
-Run live checks on bundled fictional orders and download the findings. The original captured evidence is available below.
+Run checks on the bundled fictional orders and download the findings. The captured 0.4.1 reports show the earlier Windows evidence.
 
 [Captured 0.4.1 reports](https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/v0.4.1-reviewer-demo) · [Historical 0.3.4 release record](https://github.com/Jnapier2/data-contract-monitor/releases/tag/v0.3.4)
 
 The 0.4.1 reviewer demo lets you compare two captured results on fictional orders. Read the failing report to see how it separates key errors, freshness issues, and a privacy warning. Extract the ZIP and open `index.html` to inspect the saved results.
 
-Use the offline demo for portfolio review. The historical v0.3.4 source and application ZIP have dependency pins affected by published advisories. [Archived release and dependency guidance](https://github.com/Jnapier2/data-contract-monitor#inspect-validation-evidence)
+Use the interactive edition for hands-on portfolio review. The historical v0.3.4 source and application ZIP have dependency pins affected by published advisories. [Archived release and dependency guidance](https://github.com/Jnapier2/data-contract-monitor#inspect-validation-evidence)
 
 ## What it does
 

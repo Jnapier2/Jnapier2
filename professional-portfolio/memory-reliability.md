@@ -26,7 +26,7 @@ This scenario illustrates the evidence problem; it is not a measured result from
 
 Open the [sanitized verification summary](evidence/memory-guard-windows-checks.json) in GitHub. Compare how a canceled menu selection and an input failure were reported, then inspect what the standalone diagnostics action saved in two incomplete setups.
 
-On a fresh extraction, the action produced a diagnostic archive and reported partial capture when there was no cached monitoring data. With the application executable deliberately omitted from a separate extraction, it still saved a limited startup report and reported partial capture. This gives support something useful to review even when the main application cannot start. [Diagnostic archive accountability](https://github.com/Jnapier2/automation-reliability-case-studies/blob/main/docs/diagnostic-archive-accountability.md)
+On a fresh extraction, the action produced a diagnostic archive and reported partial capture when there was no cached monitoring data. With the application executable deliberately omitted from a separate extraction, it still saved a limited startup report and reported partial capture. This gives support something useful to review even when the main application cannot start. [Diagnostic archive accountability](https://github.com/Jnapier2/automation-reliability-case-studies/blob/4550e0be05b1e8aba5f800a8140eca6e3e886dd7/docs/diagnostic-archive-accountability.md)
 
 ## Evidence and limitations
 

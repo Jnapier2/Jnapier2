@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import stat
+import subprocess
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 try:
@@ -42,6 +45,14 @@ PUBLIC_FILES = (
     PORTFOLIO / "evidence" / "memory-guard-windows-checks.json",
     PORTFOLIO / "assets" / "data-contract-monitor-architecture.svg",
 )
+TEXT_SUFFIXES = {
+    ".bat", ".cmd", ".css", ".csv", ".html", ".ini", ".ipynb", ".js", ".json",
+    ".md", ".mjs", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".xml", ".yaml", ".yml",
+}
+REVIEWER_PACKAGE_NAMES = {
+    "data-contract-monitor": "Data-Contract-Monitor",
+    "policy-procedure-navigator": "Policy-Navigator",
+}
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
@@ -72,7 +83,61 @@ def heading_fragments(markdown: str) -> set[str]:
     return anchors
 
 
+def public_text_paths(root: Path) -> list[Path]:
+    names = subprocess.check_output(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root
+    ).decode("utf-8").split("\x00")
+    # The tests intentionally contain credential-shaped synthetic fixtures.
+    paths = {
+        root / name for name in names
+        if name and PurePosixPath(name).parts[0] != "tests"
+        and (PurePosixPath(name).suffix.lower() in TEXT_SUFFIXES
+             or PurePosixPath(name).name in {"LICENSE", "NOTICE", ".env", ".gitignore"})
+    }
+    return sorted(paths)
+
+
+def is_linked(path: Path) -> bool:
+    info = path.lstat()
+    return path.is_symlink() or bool(
+        getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    )
+
+
+def metadata_evidence_paths(item):
+    if isinstance(item, dict):
+        for key, value in item.items():
+            if key in {"evidence_path", "example_path"}:
+                yield value
+            else:
+                yield from metadata_evidence_paths(value)
+    elif isinstance(item, list):
+        for value in item:
+            yield from metadata_evidence_paths(value)
+
+
 class ProfessionalPortfolioTests(unittest.TestCase):
+    def assert_portfolio_file(self, path: str, directory: str, suffixes: set[str]) -> None:
+        self.assertIsInstance(path, str)
+        parts = PurePosixPath(path)
+        self.assertFalse(parts.is_absolute() or ".." in parts.parts or "\\" in path or ":" in path)
+        self.assertTrue(parts.is_relative_to(PurePosixPath(directory)))
+        self.assertIn(parts.suffix.lower(), suffixes)
+        candidate = ROOT / path
+        self.assert_unlinked_target(candidate)
+        self.assertTrue(candidate.is_file(), f"Expected a file: {path}")
+
+    def assert_unlinked_target(self, path: Path) -> None:
+        self.assertTrue(path.is_relative_to(ROOT), "Public path leaves the repository.")
+        candidate = ROOT
+        for part in path.relative_to(ROOT).parts:
+            candidate /= part
+            try:
+                linked = is_linked(candidate)
+            except FileNotFoundError:
+                self.fail(f"Missing public target: {candidate.relative_to(ROOT)}")
+            self.assertFalse(linked, f"Linked public target: {candidate.relative_to(ROOT)}")
+
     def test_files_are_strict_utf8_without_nul_bytes(self) -> None:
         for path in PUBLIC_FILES:
             with self.subTest(path=path.relative_to(ROOT)):
@@ -82,21 +147,35 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 data.decode("utf-8", errors="strict")
 
     def test_local_markdown_links_resolve_inside_repository(self) -> None:
-        root = ROOT.resolve()
-        paths = [ROOT / "README.md", *PORTFOLIO.rglob("*.md"), *(ROOT / "games").glob("*.md")]
+        paths = [path for path in public_text_paths(ROOT) if path.suffix.lower() == ".md"]
         for path in paths:
+            self.assert_unlinked_target(path)
             text = path.read_text(encoding="utf-8")
             for raw_target in MARKDOWN_LINK.findall(text):
-                target = urlsplit(raw_target.strip())
-                if target.scheme or target.netloc:
+                try:
+                    target = urlsplit(raw_target.strip())
+                except ValueError:
+                    with self.subTest(path=path.relative_to(ROOT)):
+                        self.fail("Invalid public link URL.")
                     continue
-                resolved = (path.parent / unquote(target.path)).resolve() if target.path else path
-                with self.subTest(path=path.relative_to(ROOT), target=raw_target):
-                    self.assertTrue(resolved == root or root in resolved.parents)
-                    self.assertTrue(resolved.exists())
+                if target.scheme or target.netloc:
+                    with self.subTest(path=path.relative_to(ROOT)):
+                        # Do not include an untrusted URL or embedded credential in CI output.
+                        allowed = (
+                            target.scheme == "https" and bool(target.hostname)
+                            and target.username is None and target.password is None
+                        ) or (
+                            target.scheme == "mailto" and not target.netloc and "@" in target.path
+                        )
+                        self.assertTrue(allowed, "Unsupported or credential-bearing public link.")
+                    continue
+                resolved = Path(os.path.abspath(path.parent / unquote(target.path))) if target.path else path
+                with self.subTest(path=path.relative_to(ROOT)):
+                    self.assert_unlinked_target(resolved)
                     if target.fragment and resolved.suffix.lower() == ".md":
                         fragments = heading_fragments(resolved.read_text(encoding="utf-8"))
-                        self.assertIn(unquote(target.fragment), fragments)
+                        self.assertTrue(unquote(target.fragment) in fragments,
+                                        f"Public link section missing from {resolved.relative_to(ROOT)}.")
 
     def test_metadata_matches_public_claims(self) -> None:
         metadata = json.loads(
@@ -106,6 +185,22 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertEqual(metadata["classification"], "public")
         self.assertEqual(len(metadata["projects"]), 10)
         self.assertEqual(len(metadata["held_programs"]), 2)
+        items = [*metadata["projects"], *metadata["held_programs"]]
+        ids = [item["id"] for item in items]
+        case_paths = [item["case_study_path"] for item in items]
+        self.assertEqual(len(ids), len(set(ids)), "Project IDs must be unique.")
+        self.assertEqual(len(case_paths), len(set(case_paths)), "Case study paths must be unique.")
+        for item in items:
+            with self.subTest(project_id=item["id"]):
+                self.assertRegex(item["id"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+                self.assert_portfolio_file(item["case_study_path"], "professional-portfolio", {".md"})
+                case = ROOT / item["case_study_path"]
+                case_links = MARKDOWN_LINK.findall(case.read_text(encoding="utf-8"))
+                for target in metadata_evidence_paths(item):
+                    self.assert_portfolio_file(target, "professional-portfolio/evidence", {".csv", ".json", ".txt"})
+                    relative = os.path.relpath(ROOT / target, case.parent)
+                    self.assertTrue(Path(relative).as_posix() in case_links,
+                                  "Metadata evidence must be linked from its project case study.")
         by_id = {item["id"]: item for item in metadata["projects"]}
 
         contract = by_id["data-contract-monitor"]
@@ -174,23 +269,27 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 self.assertTrue(demo["download_url"].startswith(release_download + "/"))
                 self.assertTrue(demo["download_url"].endswith("_Reviewer_Demo_docs.1.zip"))
                 self.assertEqual(demo["sha256_url"], demo["download_url"] + ".sha256")
+                self.assert_portfolio_file(project["case_study_path"], "professional-portfolio", {".md"})
                 case_path = ROOT / project["case_study_path"]
                 archived_links = MARKDOWN_LINK.findall(case_path.read_text(encoding="utf-8"))
                 self.assertIn(demo["download_url"], archived_links)
                 self.assertIn(demo["release_url"], archived_links)
-                featured = project.get("featured_reviewer_edition", demo)
-                if project_id in {"data-contract-monitor", "policy-procedure-navigator"}:
-                    self.assertEqual(featured["version"], "1.0.0")
+                featured = demo
+                if project_id in REVIEWER_PACKAGE_NAMES:
+                    featured = project["featured_reviewer_edition"]
+                    version = featured["version"]
+                    self.assertRegex(version, r"^[1-9]\d*\.\d+\.\d+$")
                     self.assertEqual(featured["type"], "runnable offline reviewer edition")
-                    self.assertTrue(featured["fixture_is_synthetic"])
-                    self.assertEqual(
-                        featured["release_url"],
-                        f'{project["repository_url"]}/releases/tag/reviewer-edition-v{featured["version"]}',
-                    )
-                    self.assertTrue(featured["download_url"].startswith(
-                        featured["release_url"].replace("/releases/tag/", "/releases/download/") + "/"
-                    ))
-                    self.assertEqual(featured["sha256_url"], featured["download_url"] + ".sha256")
+                    self.assertIs(featured["fixture_is_synthetic"], True)
+                    release_base = f'{project["repository_url"]}/releases'
+                    tag = f"reviewer-edition-v{version}"
+                    archive = f"{REVIEWER_PACKAGE_NAMES[project_id]}-Interactive-Reviewer-Edition-{version}.zip"
+                    self.assertTrue(featured["release_url"] == f"{release_base}/tag/{tag}",
+                                    "Featured edition release URL differs from the expected tag.")
+                    self.assertTrue(featured["download_url"] == f"{release_base}/download/{tag}/{archive}",
+                                    "Featured edition download does not identify the expected ZIP.")
+                    self.assertTrue(featured["sha256_url"] == featured["download_url"] + ".sha256",
+                                    "Featured edition checksum must belong to the same ZIP.")
                 for page in (ROOT / "README.md", PORTFOLIO / "README.md", PORTFOLIO / "reviewer-guide.md", case_path):
                     with self.subTest(page=page.relative_to(ROOT)):
                         lines = page.read_text(encoding="utf-8").splitlines()
@@ -206,9 +305,11 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                                 link for link in links
                                 if "/releases/download/" in link and ("-reviewer-demo/" in link or "/reviewer-edition-v" in link)
                             }
-                            self.assertEqual(downloads, {featured["download_url"]})
+                            self.assertTrue(downloads == {featured["download_url"]},
+                                            "Reviewer page must link to its project's featured download.")
                             if page.name == "reviewer-guide.md" or page == case_path:
-                                self.assertIn(featured["release_url"], links)
+                                self.assertTrue(featured["release_url"] in links,
+                                                "Reviewer page must link to the matching release notes.")
 
         held = metadata["held_programs"][0]
         self.assertEqual(held["id"], "pc-reliability-incident-intelligence-suite")
@@ -301,7 +402,6 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             "https://github.com/Jnapier2/workflow-case-management-platform",
             "https://github.com/Jnapier2/policy-procedure-navigator",
             "https://github.com/Jnapier2/operations-intelligence-platform",
-            "https://github.com/Jnapier2/automation-reliability-case-studies/blob/main/docs/botops-control-plane-cohesion.md",
             "https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28",
         )
         for target in public_targets:
@@ -311,6 +411,26 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertIn(f"[Try the Windows demos]({windows_demo})", readme)
         self.assertIn("(professional-portfolio/reviewer-guide.md)", readme)
         self.assertIn("(reviewer-guide.md)", (PORTFOLIO / "README.md").read_text(encoding="utf-8"))
+
+    def test_featured_evidence_links_are_pinned_to_revisions(self) -> None:
+        evidence = (
+            ("README.md", "workflow-case-management-platform", "docs/PORTFOLIO_DEMO_GUIDE.md"),
+            ("README.md", "automation-reliability-case-studies", "docs/botops-control-plane-cohesion.md"),
+            ("README.md", "windows-health-audit", "examples/synthetic-snapshot.json"),
+            ("professional-portfolio/workflow-case-management-platform.md",
+             "workflow-case-management-platform", "docs/PORTFOLIO_DEMO_GUIDE.md"),
+            ("professional-portfolio/memory-reliability.md",
+             "automation-reliability-case-studies", "docs/diagnostic-archive-accountability.md"),
+        )
+        for page, repository, artifact in evidence:
+            with self.subTest(page=page, artifact=artifact):
+                links = MARKDOWN_LINK.findall((ROOT / page).read_text(encoding="utf-8"))
+                prefix = f"https://github.com/Jnapier2/{repository}/blob/"
+                matching = [link for link in links
+                            if link.startswith(prefix) and link.endswith("/" + artifact)]
+                pattern = re.escape(prefix) + r"[a-f0-9]{40}/" + re.escape(artifact)
+                self.assertTrue(matching and all(re.fullmatch(pattern, link) for link in matching),
+                                "Expected evidence links pinned to an exact GitHub commit.")
 
     def test_public_marketing_leads_with_outcomes(self) -> None:
         overview = (PORTFOLIO / "README.md").read_text(encoding="utf-8")
@@ -322,11 +442,15 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertNotIn("tool orchestration", opening)
 
     def test_public_files_contain_no_sensitive_residue(self) -> None:
-        for path in PUBLIC_FILES:
-            text = path.read_text(encoding="utf-8")
-            for label, pattern in SENSITIVE_PATTERNS.items():
-                with self.subTest(path=path.relative_to(ROOT), pattern=label):
-                    self.assertIsNone(pattern.search(text))
+        for path in public_text_paths(ROOT):
+            with self.subTest(path=path.relative_to(ROOT)):
+                self.assert_unlinked_target(path)
+                text = path.read_text(encoding="utf-8", errors="strict")
+                self.assertFalse("\x00" in text, "Public text contains a NUL byte.")
+                for label, pattern in SENSITIVE_PATTERNS.items():
+                    with self.subTest(pattern=label):
+                        self.assertFalse(bool(pattern.search(text)),
+                                         "Sensitive pattern detected. Match withheld from CI output.")
 
     def test_memory_case_study_preserves_candidate_and_privacy_boundary(self) -> None:
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
