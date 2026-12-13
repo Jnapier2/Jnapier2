@@ -5,7 +5,7 @@ Start with a question you want the work to answer. Each example gives you an act
 | Review path | Start here | What you need |
 | --- | --- | --- |
 | Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |
-| Read results on GitHub | [Compare inspection outcomes and facility risk](#analytics) | Open the notebook with its saved results. |
+| Read results on GitHub | [Inspect the demo outputs](evidence/reviewer-output-examples.md) or [compare inspection outcomes and facility risk](#analytics) | Open saved examples directly on GitHub. |
 | Inspect a saved planning report | [Compare backlog scenarios](#operational-planning) | Extract the report ZIP and open `index.html`. |
 | Run an automation example | [Replay a fictional report](#reliable-automation) | Windows and Python 3.11 or newer. |
 

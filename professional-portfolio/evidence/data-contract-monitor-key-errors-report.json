@@ -1,0 +1,31 @@
+{
+  "project": "Data Contract Monitor",
+  "reviewerEdition": "1.0.0",
+  "synthetic": true,
+  "scenario": "key-errors",
+  "referenceTimeUtc": "2026-12-01T12:00:00Z",
+  "maxAgeHours": 48,
+  "rowsChecked": 3,
+  "outcome": "failed",
+  "errors": 2,
+  "warnings": 0,
+  "findings": [
+    {
+      "rule": "required-order-id",
+      "severity": "error",
+      "message": "An order is missing its ID.",
+      "rows": [
+        3
+      ]
+    },
+    {
+      "rule": "unique-order-id",
+      "severity": "error",
+      "message": "Multiple orders share the same ID.",
+      "rows": [
+        1,
+        2
+      ]
+    }
+  ]
+}

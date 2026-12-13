@@ -42,7 +42,8 @@
         "release_url": "https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0",
         "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip",
         "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
-        "fixture_is_synthetic": true
+        "fixture_is_synthetic": true,
+        "example_path": "professional-portfolio/evidence/data-contract-monitor-key-errors-report.json"
       }
     },
     {
@@ -137,7 +138,8 @@
         "release_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0",
         "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip",
         "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
-        "fixture_is_synthetic": true
+        "fixture_is_synthetic": true,
+        "example_path": "professional-portfolio/evidence/policy-navigator-reviewer-report.json"
       }
     },
     {

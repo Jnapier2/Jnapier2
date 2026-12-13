@@ -1,0 +1,20 @@
+{
+  "project": "Policy Navigator",
+  "edition": "1.0.0",
+  "synthetic": true,
+  "decision": {
+    "questionId": "evidence-access",
+    "question": "Who can review a vendor's security evidence?",
+    "role": "administrator",
+    "status": "Answered",
+    "answer": "Security reviewers and administrators can examine the evidence packet as part of the vendor review. Other staff can request a review through the purchasing coordinator.",
+    "citations": [
+      {
+        "id": "security-evidence-policy",
+        "title": "Vendor Evidence Handling",
+        "version": "2.0",
+        "section": "§3 · Evidence review"
+      }
+    ]
+  }
+}

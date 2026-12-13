@@ -412,6 +412,66 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertIn("(professional-portfolio/reviewer-guide.md)", readme)
         self.assertIn("(reviewer-guide.md)", (PORTFOLIO / "README.md").read_text(encoding="utf-8"))
 
+    def reviewer_output(self, project_id: str) -> tuple[str, dict]:
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        project = next(item for item in metadata["projects"] if item["id"] == project_id)
+        edition = project["featured_reviewer_edition"]
+        example = edition["example_path"]
+        self.assert_portfolio_file(example, "professional-portfolio/evidence", {".json"})
+        return edition["version"], json.loads((ROOT / example).read_text(encoding="utf-8"))
+
+    def test_data_contract_output_matches_reviewed_example(self) -> None:
+        version, report = self.reviewer_output("data-contract-monitor")
+        self.assertEqual(set(report), {
+            "project", "reviewerEdition", "synthetic", "scenario", "referenceTimeUtc",
+            "maxAgeHours", "rowsChecked", "outcome", "errors", "warnings", "findings",
+        })
+        self.assertEqual(report["project"], "Data Contract Monitor")
+        self.assertEqual(report["reviewerEdition"], version)
+        self.assertIs(report["synthetic"], True)
+        self.assertEqual(report["scenario"], "key-errors")
+        self.assertEqual(report["outcome"], "failed")
+        self.assertEqual(report["rowsChecked"], 3)
+        self.assertEqual(report["errors"], 2)
+        self.assertEqual(report["warnings"], 0)
+        findings = report["findings"]
+        self.assertTrue(all(set(value) == {"rule", "severity", "message", "rows"} for value in findings))
+        self.assertEqual([(value["rule"], value["severity"], value["rows"]) for value in findings], [
+            ("required-order-id", "error", [3]), ("unique-order-id", "error", [1, 2]),
+        ])
+
+    def test_policy_output_matches_reviewed_example(self) -> None:
+        version, report = self.reviewer_output("policy-procedure-navigator")
+        self.assertEqual(set(report), {"project", "edition", "synthetic", "decision"})
+        self.assertEqual(report["project"], "Policy Navigator")
+        self.assertEqual(report["edition"], version)
+        self.assertIs(report["synthetic"], True)
+        decision = report["decision"]
+        self.assertEqual(set(decision), {"questionId", "question", "role", "status", "answer", "citations"})
+        self.assertEqual(decision["questionId"], "evidence-access")
+        self.assertEqual(decision["role"], "administrator")
+        self.assertEqual(decision["status"], "Answered")
+        self.assertEqual(len(decision["citations"]), 1)
+        citation = decision["citations"][0]
+        self.assertEqual(set(citation), {"id", "title", "version", "section"})
+        self.assertEqual(citation["id"], "security-evidence-policy")
+        self.assertEqual(citation["title"], "Vendor Evidence Handling")
+
+    def test_saved_outputs_are_reachable_without_a_zip(self) -> None:
+        path = "evidence/reviewer-output-examples.md"
+        guide = PORTFOLIO / "reviewer-guide.md"
+        root_profile = ROOT / "README.md"
+        examples = PORTFOLIO / path
+        for source, target in ((root_profile, "professional-portfolio/" + path), (guide, path)):
+            self.assertTrue(target in MARKDOWN_LINK.findall(source.read_text(encoding="utf-8")))
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        links = MARKDOWN_LINK.findall(examples.read_text(encoding="utf-8"))
+        for project in metadata["projects"]:
+            edition = project.get("featured_reviewer_edition")
+            if edition and "example_path" in edition:
+                self.assertTrue(PurePosixPath(edition["example_path"]).name in links)
+                self.assertTrue(edition["release_url"] in links)
+
     def test_featured_evidence_links_are_pinned_to_revisions(self) -> None:
         evidence = (
             ("README.md", "workflow-case-management-platform", "docs/PORTFOLIO_DEMO_GUIDE.md"),

@@ -8,7 +8,7 @@ The examples below show how I turn business requirements into clear checks, read
 
 **M.S. in Information Management · Certificate in Digital Curation · Dominican University**
 
-[Reviewer guide](professional-portfolio/reviewer-guide.md) · [Professional project index](professional-portfolio/README.md) · [Portfolio website](https://jerry-napier-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/jrnapier)
+[Reviewer guide](professional-portfolio/reviewer-guide.md) · [Sample outputs](professional-portfolio/evidence/reviewer-output-examples.md) · [Professional project index](professional-portfolio/README.md) · [Portfolio website](https://jerry-napier-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/jrnapier)
 
 ## Start here
 
