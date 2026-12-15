@@ -4,22 +4,20 @@
 
 I build tools that make data and operational decisions easier to verify. My background spans production and database operations, digital asset management, reporting, metadata, taxonomy, analytics, and process improvement.
 
-The examples below show how I turn business requirements into clear checks, readable evidence, and next steps people can act on.
-
 **M.S. in Information Management · Certificate in Digital Curation · Dominican University**
 
 [Reviewer guide](professional-portfolio/reviewer-guide.md) · [Sample outputs](professional-portfolio/evidence/reviewer-output-examples.md) · [Professional project index](professional-portfolio/README.md) · [Portfolio website](https://jerry-napier-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/jrnapier)
 
 ## Start here
 
-Choose a project below or use the [reviewer guide](professional-portfolio/reviewer-guide.md) to compare a demo with its expected result.
+You can review the work directly on GitHub. [Find duplicate order IDs](professional-portfolio/evidence/reviewer-output-examples.md#data-contract-monitor), [trace a savings rate to its records](professional-portfolio/account-analytics/README.md#which-spend-counts-toward-the-savings-rate), or [compare backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios). Each example uses fictional data.
 
 | Project | Purpose and usefulness | Evidence to explore |
 | --- | --- | --- |
 | **Data Contract Monitor** | Check whether data meets explicit business expectations before it affects reporting | [Data quality case study](professional-portfolio/data-contract-monitor.md) · [Run Data Contract Monitor (ZIP)](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip) |
 | **Digital Asset Governance Audit** | Prioritize metadata and provenance issues for stewardship review | [Runnable analysis, synthetic example, and sample outputs](https://github.com/Jnapier2/digital-asset-governance-case-study#readme) |
-| **Account Analyst Portfolio Showcase** | Examine client spend, savings calculations, and incomplete records together | [Synthetic browser demonstration and instructions](professional-portfolio/account-analytics/README.md#explore-the-demonstration) |
-| **Workflow & Case Management Platform** | Give requests clear ownership, deadlines, and a traceable review process | [Case study](professional-portfolio/workflow-case-management-platform.md) · [Local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme) · [Synthetic product walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md) |
+| **Account Analyst Portfolio Showcase** | Examine client spend, savings calculations, and incomplete records together | [Browser demo instructions](professional-portfolio/account-analytics/README.md#explore-the-demonstration) |
+| **Workflow & Case Management Platform** | Give requests clear ownership, deadlines, and a traceable review process | [Workflow case study](professional-portfolio/workflow-case-management-platform.md) · [Local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme) · [Synthetic product walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md) |
 
 Extract the Data Contract Monitor ZIP and open `index.html` in a browser. The [reviewer guide](professional-portfolio/reviewer-guide.md) shows which projects you can try locally and which evidence you can read on GitHub.
 

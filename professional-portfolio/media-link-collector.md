@@ -18,7 +18,9 @@ It is useful when cataloging media on a site you own or have permission to inspe
 
 Open the [synthetic CSV export](evidence/media-link-collector-sample.csv) and [TXT export](evidence/media-link-collector-sample.txt). They come from a retained local fixture run, with loopback host addresses replaced for sharing. They demonstrate exported references, not playable media or successful crawling of those example addresses.
 
-The fixture includes a media reference with a query string. Preserving that query illustrates why deduplication must not silently discard information needed to identify a resource. Actual signed links may be sensitive and should remain private.
+The TXT file lists six references. The CSV shows one selected reference, `chapter-2.webm`, with its source page and the `og:video` field that identified it. Find the same URL in the TXT file to see which context the CSV adds.
+
+The first TXT reference includes a fictional query string. Preserving that query illustrates why deduplication must not silently discard information needed to identify a resource. Actual signed links may be sensitive and should remain private.
 
 ## Availability and evidence
 

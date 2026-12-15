@@ -6,11 +6,27 @@ This interactive browser demonstration brings client lookups, spend classificati
 
 **Public synthetic-data edition 1.0.1 · Source demonstration, not a production release.**
 
+## Which spend counts toward the savings rate?
+
+The rate divides savings by spend on complete records. These results come from the bundled 1.0.1 example. Amounts are fictional US dollars, and rates are rounded to one decimal place.
+
+| Filters | All spend | Eligible spend | Savings | Rate |
+| --- | ---: | ---: | ---: | ---: |
+| All records | $165,500 | $147,500 | $17,750 | 12.0% |
+| Client A, Review | $8,000 | $0 | Not available | Not available |
+| Client B, Digital | $23,000 | $23,000 | $2,000 | 8.7% |
+
+**Missing input.** In the Client A review, `DEMO-03` has no hard savings value. Its spend stays visible while the savings calculation waits for a complete record.
+
+**Genuine zero.** In Client B’s digital work, `DEMO-05` contributes $9,000 of eligible spend and $0 of savings. Together with `DEMO-11`, that gives $2,000 divided by $23,000. Dropping the zero would overstate the rate.
+
+[Check the calculation and fictional records](analytics.js) or follow the demo instructions below.
+
 ## What makes the design distinctive
 
 Missing values are treated differently from genuine zeroes. Incomplete records remain visible in a review queue but are excluded from both savings and the eligible spend denominator. The summary, client comparison, chart, and record table share one calculation implementation, and client totals reconcile with the filtered results.
 
-The result is an example of analytical judgment as well as presentation: explain who is included in a measure, keep exceptions visible, and make the totals traceable to the records behind them. All displayed outcomes are synthetic, not realized client savings.
+Reviewers can trace the total back to individual records and see which missing values need follow-up. All displayed outcomes use synthetic data.
 
 ## Explore the demonstration
 

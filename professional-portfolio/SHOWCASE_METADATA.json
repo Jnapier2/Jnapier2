@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7",
+  "schema_version": "1.8",
   "classification": "public",
   "collection": "Professional Portfolio Programs",
   "publisher": "Gateway Information Group LLC",
@@ -44,6 +44,10 @@
         "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
         "fixture_is_synthetic": true,
         "example_path": "professional-portfolio/evidence/data-contract-monitor-key-errors-report.json"
+      },
+      "historical_benchmark": {
+        "version": "0.1.2",
+        "evidence_path": "professional-portfolio/evidence/data-contract-monitor-benchmark-review.json"
       }
     },
     {
@@ -245,7 +249,11 @@
         "monitored uptime",
         "compatibility certification",
         "measured traffic or revenue growth"
-      ]
+      ],
+      "newer_scoped_verification": {
+        "review_date": "2026-11-11",
+        "scope": "Recorded offline profile rendering and a separate live sample of profiles and sitemap entries. No ranking or traffic measurement."
+      }
     },
     {
       "id": "media-link-collector",
@@ -258,7 +266,17 @@
       "verification": {
         "observation_date": "2026-10-07",
         "scope": "Exact retained artifact and synthetic-output inspection; dated launcher/browser evidence remains separate",
-        "public_application_download": false
+        "public_application_download": false,
+        "exports": [
+          {
+            "format": "txt",
+            "evidence_path": "professional-portfolio/evidence/media-link-collector-sample.txt"
+          },
+          {
+            "format": "csv",
+            "evidence_path": "professional-portfolio/evidence/media-link-collector-sample.csv"
+          }
+        ]
       },
       "excluded_claims": [
         "public application or source availability",
@@ -355,6 +373,20 @@
         "full Windows monitoring or endpoint-protection acceptance"
       ],
       "evidence_path": "professional-portfolio/evidence/memory-guard-windows-checks.json"
+    },
+    {
+      "id": "media-metadata-preservation",
+      "display_name": "Media Metadata Preservation & Reconciliation",
+      "version": "0.4.3",
+      "case_study_path": "professional-portfolio/media-metadata-preservation.md",
+      "public_deliverable_type": "case-study-documentation",
+      "status": "held from public source publication",
+      "reason": "The August 17, 2026 record documents an unresolved filesystem reconciliation issue.",
+      "source_rights": "Private implementation. Public documentation follows the profile repository rights notice.",
+      "verification": {
+        "review_date": "2026-09-13",
+        "scope": "Historical review of source, tests and retained records for the Music Renaming Project. No public executable or personal library."
+      }
     }
   ],
   "sanitization": {
@@ -370,6 +402,8 @@
     "proprietary_implementation": false
   },
   "copyright": "Copyright © 2026 Gateway Information Group LLC. All rights reserved.",
-  "reviewed_date": "2026-09-08",
-  "evidence_scope": "Historical version-specific qualification records; not a current runtime test or production certification."
+  "reviewed_date": "2026-12-14",
+  "evidence_scope": "Historical version-specific qualification records; not a current runtime test or production certification.",
+  "previous_review_date": "2026-09-08",
+  "review_scope": "Program index, case studies, public examples and linked release identities. Historical application checks retain their own dates and limits."
 }

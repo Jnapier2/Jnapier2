@@ -6,7 +6,8 @@ Start with a question you want the work to answer. Each example gives you an act
 | --- | --- | --- |
 | Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |
 | Read results on GitHub | [Inspect the demo outputs](evidence/reviewer-output-examples.md) or [compare inspection outcomes and facility risk](#analytics) | Open saved examples directly on GitHub. |
-| Inspect a saved planning report | [Compare backlog scenarios](#operational-planning) | Extract the report ZIP and open `index.html`. |
+| Compare capacity and demand | [See the six-week backlog table](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) | Read the estimates on GitHub or [inspect the saved report](#operational-planning). |
+| Check how savings are calculated | [Compare missing values with zero savings](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) | Read the worked example on GitHub or run the browser demo locally. |
 | Run an automation example | [Replay a fictional report](#reliable-automation) | Windows and Python 3.11 or newer. |
 
 ## Data quality
@@ -29,7 +30,7 @@ Open the [Operations Intelligence 0.4.1 offline report](https://github.com/Jnapi
 
 ## Reliable automation
 
-Run [Evidence Reconciliation on Windows](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/evidence-reconciliation/README.md). With Python 3.11 or newer, use the bundled fictional records to see an exact replay marked as a duplicate and a conflicting report flagged for review. [Windows demo downloads and checksums](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28)
+Open the instructions for [Evidence Reconciliation on Windows](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/evidence-reconciliation/README.md). With Python 3.11 or newer, run `python -I -B .\review.py` in the extracted demo folder. Compare the output with `sample-events.json`. The first report for `sample-A` records 12 units. Repeating 12 is a duplicate. A later report of 15 requires review and leaves the accepted value at 12. [Windows demo downloads and checksums](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28)
 
 ## Verify a download
 

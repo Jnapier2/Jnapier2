@@ -67,3 +67,24 @@ test('all filter combinations reconcile and stay bounded', () => {
     assert.ok(r.totals.count<=12); assert.ok(r.totals.savings<=r.totals.eligibleSpend);
   }
 });
+
+test('the public comparison reconciles to the shipped demo filters', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const page = fs.readFileSync(path.join(__dirname, '../professional-portfolio/account-analytics/README.md'), 'utf8');
+  const examples = [
+    ['All records', {}],
+    ['Client A, Review', {client: 'Client A', quality: 'Review'}],
+    ['Client B, Digital', {client: 'Client B', type: 'Digital'}],
+  ];
+  const dollars = n => '$' + n.toLocaleString('en-US');
+  for (const [label, filter] of examples) {
+    const t = a.analyze(a.rows, filter).totals;
+    const row = [label, dollars(t.spend), dollars(t.eligibleSpend),
+      t.complete ? dollars(t.savings) : 'Not available',
+      t.rate === null ? 'Not available' : (100 * t.rate).toFixed(1) + '%'];
+    const matches = page.split(/\r?\n/).filter(line => line.startsWith('| ' + label + ' |'));
+    assert.ok(matches.length === 1 && matches[0] === '| ' + row.join(' | ') + ' |',
+      'Expected one matching calculation row for ' + label);
+  }
+});

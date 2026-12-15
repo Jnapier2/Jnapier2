@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import csv
+from datetime import date
 import json
 import os
 import re
 import stat
+from statistics import median
 import subprocess
 import unittest
 from pathlib import Path, PurePosixPath
@@ -20,6 +23,7 @@ PORTFOLIO = ROOT / "professional-portfolio"
 PROGRAM_PAGES = (
     PORTFOLIO / "configuration-change-review.md",
     PORTFOLIO / "media-link-collector.md",
+    PORTFOLIO / "media-metadata-preservation.md",
     PORTFOLIO / "gateway-directory.md",
     PORTFOLIO / "gateway-website-search.md",
     PORTFOLIO / "website-opportunity-scanner.md",
@@ -34,6 +38,7 @@ PROGRAM_PAGES = (
 PUBLIC_FILES = (
     PORTFOLIO / "README.md",
     PORTFOLIO / "reviewer-guide.md",
+    PORTFOLIO / "evidence" / "reviewer-output-examples.md",
     *PROGRAM_PAGES,
     PORTFOLIO / "SHOWCASE_METADATA.json",
     PORTFOLIO / "evidence" / "configuration-review-example.json",
@@ -177,14 +182,122 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                         self.assertTrue(unquote(target.fragment) in fragments,
                                         f"Public link section missing from {resolved.relative_to(ROOT)}.")
 
+    def test_catalog_covers_the_program_table_and_case_files(self) -> None:
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        entries = [*metadata["projects"], *metadata["held_programs"]]
+        index = (PORTFOLIO / "README.md").read_text(encoding="utf-8")
+        table = index.split("## Explore the programs", 1)[1].split("\n## ", 1)[0]
+        rows = re.findall(r"^\| \[([^\]]+)\]\(([^)]+)\) \|", table, re.MULTILINE)
+        listed = [(name, f"professional-portfolio/{path}") for name, path in rows]
+        catalog = [(item["display_name"], item["case_study_path"]) for item in entries]
+        self.assertCountEqual(listed, catalog, "Program table and metadata disagree.")
+        files = {path for path in PORTFOLIO.glob("*.md")
+                 if path.name not in {"README.md", "reviewer-guide.md"}}
+        self.assertEqual(set(PROGRAM_PAGES), files)
+        self.assertCountEqual([path for _, path in catalog],
+                              [path.relative_to(ROOT).as_posix() for path in files])
+
+        held = {item["id"]: item for item in metadata["held_programs"]}
+        media = held["media-metadata-preservation"]
+        self.assertEqual(media["version"], "0.4.3")
+        self.assertEqual(media["public_deliverable_type"], "case-study-documentation")
+        self.assertEqual(media["status"], "held from public source publication")
+        self.assertIn("unresolved filesystem-reconciliation hold",
+                      (PORTFOLIO / "media-metadata-preservation.md").read_text(encoding="utf-8"))
+
+        reviewed = date.fromisoformat(metadata["reviewed_date"])
+        def dates(node):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    if key in {"reviewed_date", "review_date", "observation_date", "capture_date"}:
+                        yield date.fromisoformat(value)
+                    else:
+                        yield from dates(value)
+            elif isinstance(node, list):
+                for item in node:
+                    yield from dates(item)
+
+        self.assertLessEqual(max(dates(entries)), reviewed, "Catalog review predates its evidence.")
+
+    def test_local_evidence_has_one_catalog_owner(self) -> None:
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        linked = list(metadata_evidence_paths(metadata))
+        available = [p.relative_to(ROOT).as_posix() for p in (PORTFOLIO / "evidence").iterdir()
+                     if p.suffix in {".csv", ".json", ".txt"}]
+        self.assertCountEqual(linked, available, "Each data artifact needs one catalog owner.")
+
+    def test_configuration_capture_retains_values_and_repeat_run_is_idle(self) -> None:
+        def read(name):
+            return json.loads((PORTFOLIO / "evidence" / name).read_text(encoding="utf-8"))
+
+        review = read("configuration-review-example.json")
+        original = review["input"]["text"]
+        preview = review["preview"]["text"]
+        self.assertTrue(preview.startswith(original), "Preview changed the input prefix.")
+        additions = preview[len(original):].splitlines()
+        self.assertTrue(all(not line.strip() or line.startswith("#") for line in additions))
+        for field in ("MAX_WORKERS", "EXPORT_DIR", "TIMEOUT_SECONDS"):
+            self.assertEqual(preview.count(f"# {field}="), 1)
+        self.assertEqual(preview.count("RETRY_LIMIT="), 2)
+        for key in ("duplicate_field_flagged", "ambiguous_edit_refused", "repeat_preview_unchanged"):
+            self.assertIs(review["checks"][key], True)
+        update = read("configuration-update-fixture.json")
+        self.assertIs(update["fixture_is_synthetic"], True)
+        self.assertIs(update["first_run"]["existing_active_values_changed"], False)
+        self.assertEqual(update["repeat_run"], {"files_changed": 0, "files_created": 0},
+                         "Repeat run must leave files unchanged.")
+        self.assertIs(update["rollback"]["original_file_bytes_restored"], True)
+        self.assertIs(update["rollback"]["created_file_restored_to_absence"], True)
+
+    def test_media_selection_retains_query_and_provenance(self) -> None:
+        evidence = PORTFOLIO / "evidence"
+        urls = (evidence / "media-link-collector-sample.txt").read_text(encoding="utf-8").splitlines()
+        with (evidence / "media-link-collector-sample.csv").open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(urls), 6)
+        self.assertEqual(len(set(urls)), len(urls))
+        self.assertTrue(any(urlsplit(url).query == "sig=DEMO%2F123" for url in urls))
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["url"] in urls and rows[0]["url"].endswith("/chapter-2.webm"))
+        self.assertEqual(rows[0]["source_page"], "http://example.test/gallery/chapter-2")
+        self.assertEqual(rows[0]["evidence"], "og:video")
+
+    def test_historical_benchmark_is_separate_and_medians_reconcile(self) -> None:
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        project = next(item for item in metadata["projects"] if item["id"] == "data-contract-monitor")
+        benchmark = project["historical_benchmark"]
+        self.assert_portfolio_file(benchmark["evidence_path"], "professional-portfolio/evidence", {".json"})
+        capture = json.loads((ROOT / benchmark["evidence_path"]).read_text(encoding="utf-8"))
+        self.assertEqual(capture["version"], benchmark["version"])
+        self.assertEqual(capture["version"], "0.1.2")
+        self.assertEqual(capture["dataset"]["data"], "synthetic")
+        for run in ("packaged_evidence", "fresh_review"):
+            values = capture[run]["durations_seconds"]
+            self.assertEqual(len(values), capture[run]["trials"])
+            self.assertTrue(all(value > 0 for value in values))
+            self.assertEqual(median(values), capture[run]["median_seconds"])
+
+    def test_backlog_table_preserves_the_saved_planning_intervals(self) -> None:
+        # Reference values from evidence.json in the November 14 offline report.
+        page = (PORTFOLIO / "operations-intelligence-automation-platform.md").read_text(encoding="utf-8")
+        section = page.split("## Compare the backlog scenarios", 1)[-1].split("\n## ", 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith("| ")]
+        self.assertTrue(rows == [
+            "| Scenario | Estimated open requests | 80% planning interval |",
+            "| --- | ---: | ---: |",
+            "| Baseline | 71.0 | 35.4 to 106.6 |",
+            "| Demand up 10% | 118.1 | 82.5 to 153.7 |",
+            "| Capacity up 10% | 27.3 | 0.0 to 62.9 |",
+        ], "Backlog table differs from the saved planning intervals.")
+        for context in ("November 14, 2026", "six weeks", "fictional", "37 requests", "evidence.json"):
+            self.assertTrue(context in section, "Missing scenario context.")
+
     def test_metadata_matches_public_claims(self) -> None:
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.7")
+        self.assertEqual(metadata["schema_version"], "1.8")
         self.assertEqual(metadata["classification"], "public")
-        self.assertEqual(len(metadata["projects"]), 10)
-        self.assertEqual(len(metadata["held_programs"]), 2)
         items = [*metadata["projects"], *metadata["held_programs"]]
         ids = [item["id"] for item in items]
         case_paths = [item["case_study_path"] for item in items]
@@ -311,7 +424,8 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                                 self.assertTrue(featured["release_url"] in links,
                                                 "Reviewer page must link to the matching release notes.")
 
-        held = metadata["held_programs"][0]
+        held = next(item for item in metadata["held_programs"]
+                    if item["id"] == "pc-reliability-incident-intelligence-suite")
         self.assertEqual(held["id"], "pc-reliability-incident-intelligence-suite")
         self.assertEqual(held["version"], "0.3.1")
         self.assertEqual(held["automated_tests_passed"], 104)
@@ -431,11 +545,16 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertIs(report["synthetic"], True)
         self.assertEqual(report["scenario"], "key-errors")
         self.assertEqual(report["outcome"], "failed")
+        self.assertEqual(report["referenceTimeUtc"], "2026-12-01T12:00:00Z")
+        self.assertEqual(report["maxAgeHours"], 48)
         self.assertEqual(report["rowsChecked"], 3)
         self.assertEqual(report["errors"], 2)
         self.assertEqual(report["warnings"], 0)
         findings = report["findings"]
         self.assertTrue(all(set(value) == {"rule", "severity", "message", "rows"} for value in findings))
+        self.assertTrue([value["message"] for value in findings] == [
+            "An order is missing its ID.", "Multiple orders share the same ID.",
+        ], "Finding descriptions differ from the reviewed report.")
         self.assertEqual([(value["rule"], value["severity"], value["rows"]) for value in findings], [
             ("required-order-id", "error", [3]), ("unique-order-id", "error", [1, 2]),
         ])
@@ -452,10 +571,14 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertEqual(decision["role"], "administrator")
         self.assertEqual(decision["status"], "Answered")
         self.assertEqual(len(decision["citations"]), 1)
+        self.assertTrue(decision["answer"].startswith("Security reviewers and administrators can examine"))
         citation = decision["citations"][0]
         self.assertEqual(set(citation), {"id", "title", "version", "section"})
         self.assertEqual(citation["id"], "security-evidence-policy")
         self.assertEqual(citation["title"], "Vendor Evidence Handling")
+        self.assertEqual(citation["version"], "2.0")
+        self.assertEqual(citation["section"], "§3 · Evidence review")
+        self.assertEqual(decision["question"], "Who can review a vendor's security evidence?")
 
     def test_saved_outputs_are_reachable_without_a_zip(self) -> None:
         path = "evidence/reviewer-output-examples.md"

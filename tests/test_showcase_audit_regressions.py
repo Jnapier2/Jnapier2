@@ -51,6 +51,36 @@ class ShowcaseAuditRegressionTests(unittest.TestCase):
             keep_private=(private,),
         )
 
+    def test_catalog_cannot_drop_a_documentation_only_case(self):
+        metadata = portfolio.PORTFOLIO / "SHOWCASE_METADATA.json"
+
+        def remove_case(path, text):
+            if path != metadata:
+                return text
+            data = json.loads(text)
+            data["held_programs"] = [item for item in data["held_programs"]
+                                      if item["id"] != "media-metadata-preservation"]
+            return json.dumps(data)
+
+        self.check_rejection("test_catalog_covers_the_program_table_and_case_files",
+                             remove_case, "Program table and metadata disagree.")
+
+    def test_repeat_run_cannot_claim_an_unreported_write(self):
+        fixture = portfolio.PORTFOLIO / "evidence" / "configuration-update-fixture.json"
+        self.check_rejection(
+            "test_configuration_capture_retains_values_and_repeat_run_is_idle",
+            lambda path, text: text.replace('"files_changed": 0', '"files_changed": 1') if path == fixture else text,
+            "Repeat run must leave files unchanged.",
+        )
+
+    def test_wrong_planning_interval_is_rejected(self):
+        page = portfolio.PORTFOLIO / "operations-intelligence-automation-platform.md"
+        self.check_rejection(
+            "test_backlog_table_preserves_the_saved_planning_intervals",
+            lambda path, text: text.replace("0.0 to 62.9", "0.0 to 26.9") if path == page else text,
+            "Backlog table differs from the saved planning intervals.",
+        )
+
     def test_duplicate_project_ids_are_rejected(self):
         path = portfolio.PORTFOLIO / "SHOWCASE_METADATA.json"
 

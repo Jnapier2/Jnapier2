@@ -4,7 +4,7 @@ Practical tools for trusted data, accountable workflows, and informed decisions.
 
 This collection shows how I translate business and information-management challenges into software people can inspect and understand. The projects connect data quality with context, operational measures with follow-through, and automation with clear ownership and review.
 
-[Open the reviewer guide](reviewer-guide.md) for a specific report, notebook, or demo and what to look for in it.
+[Open the reviewer guide](reviewer-guide.md) for a specific report, notebook, or demo and what to look for in it. To start without a download, [follow a policy citation](evidence/reviewer-output-examples.md#policy-navigator) or [compare three backlog scenarios](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
 ## Explore the programs
 
@@ -36,7 +36,7 @@ This collection shows how I translate business and information-management challe
 
 [Account Analyst Portfolio Showcase](account-analytics/README.md) demonstrates client-level spend analysis, savings summaries, and missing-input review in the browser. Its [page](account-analytics/index.html) and [calculation module](account-analytics/analytics.js) use twelve synthetic records. Incomplete records stay visible without distorting the eligible savings calculation, and client totals reconcile with the filtered summary.
 
-The README explains how to run the demonstration locally. It is a separate adaptation of existing Excel portfolio work, not the original workbook or a hosted production service.
+The [worked savings example](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) shows how to reproduce the rate and run the demonstration locally. It is a separate adaptation of existing Excel portfolio work, not the original workbook or a hosted production service.
 
 ## Evidence and rights
 

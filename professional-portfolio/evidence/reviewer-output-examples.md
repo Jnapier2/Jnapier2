@@ -14,6 +14,11 @@ For **Who can review a vendor's security evidence?**, the Employee scenario with
 
 [Read the Administrator decision (JSON)](policy-navigator-reviewer-report.json) · [Policy Navigator case study](../policy-procedure-navigator.md) · [Policy Navigator reviewer release](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
 
+## Two more decisions to inspect
+
+- **Analytics.** [Which spend counts toward the savings rate?](../account-analytics/README.md#which-spend-counts-toward-the-savings-rate) Compare an incomplete record with a complete record that has zero savings.
+- **Operations.** [Would more capacity clear the backlog?](../operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) Compare a six-week estimate with its planning range before committing to a target.
+
 [Back to the reviewer guide](../reviewer-guide.md)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.
