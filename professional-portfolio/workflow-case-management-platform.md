@@ -6,7 +6,7 @@ Workflow & Case Management Platform turns incoming requests into assigned, time-
 
 [Explore the source](https://github.com/Jnapier2/workflow-case-management-platform) · [Synthetic walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md)
 
-Start with the Vendor Onboarding example. Inspect how a workflow revision defines the steps, then follow case ownership and the audit history through review.
+Start with **Vendor Onboarding** in the walkthrough. A purchasing team may revise its approval process while a request is already open. That case keeps its original workflow revision, so a reviewer can trace the decision to the rules in effect when the request began. [Follow the review steps](reviewer-guide.md#case-management).
 
 ## What it does
 

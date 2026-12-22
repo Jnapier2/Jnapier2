@@ -2,7 +2,7 @@
 
 **Information management · Data governance · Analytics · Reliable automation**
 
-I build tools that make data and operational decisions easier to verify. My background spans production and database operations, digital asset management, reporting, metadata, taxonomy, analytics, and process improvement.
+I build tools that help people decide which records to trust, what needs review, and who owns the next step. My background spans production and database operations, digital asset management, metadata, taxonomy, analytics, reporting, and process improvement.
 
 **M.S. in Information Management · Certificate in Digital Curation · Dominican University**
 
@@ -10,34 +10,24 @@ I build tools that make data and operational decisions easier to verify. My back
 
 ## Start here
 
-You can review the work directly on GitHub. [Find duplicate order IDs](professional-portfolio/evidence/reviewer-output-examples.md#data-contract-monitor), [trace a savings rate to its records](professional-portfolio/account-analytics/README.md#which-spend-counts-toward-the-savings-rate), or [compare backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios). Each example uses fictional data.
+Choose a question below to inspect a worked example or walkthrough on GitHub. The featured projects use fictional data.
 
-| Project | Purpose and usefulness | Evidence to explore |
-| --- | --- | --- |
-| **Data Contract Monitor** | Check whether data meets explicit business expectations before it affects reporting | [Data quality case study](professional-portfolio/data-contract-monitor.md) · [Run Data Contract Monitor (ZIP)](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip) |
-| **Digital Asset Governance Audit** | Prioritize metadata and provenance issues for stewardship review | [Runnable analysis, synthetic example, and sample outputs](https://github.com/Jnapier2/digital-asset-governance-case-study#readme) |
-| **Account Analyst Portfolio Showcase** | Examine client spend, savings calculations, and incomplete records together | [Browser demo instructions](professional-portfolio/account-analytics/README.md#explore-the-demonstration) |
-| **Workflow & Case Management Platform** | Give requests clear ownership, deadlines, and a traceable review process | [Workflow case study](professional-portfolio/workflow-case-management-platform.md) · [Local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme) · [Synthetic product walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md) |
+### Featured projects
 
-Extract the Data Contract Monitor ZIP and open `index.html` in a browser. The [reviewer guide](professional-portfolio/reviewer-guide.md) shows which projects you can try locally and which evidence you can read on GitHub.
+- **Digital Asset Governance Audit** · [Should these two catalog records be merged?](professional-portfolio/reviewer-guide.md#digital-asset-governance) See how a shared filename, a missing checksum, and different source histories affect review priority. [Audit and sample results](https://github.com/Jnapier2/digital-asset-governance-case-study#readme)
+- **Data Contract Monitor** · [Which orders could distort a report?](professional-portfolio/evidence/reviewer-output-examples.md#data-contract-monitor) Trace missing and duplicate order IDs to specific rows. [Data quality case study](professional-portfolio/data-contract-monitor.md) · [Run Data Contract Monitor (ZIP)](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip)
+- **Account Analyst Portfolio Showcase** · [Which spend belongs in the savings rate?](professional-portfolio/account-analytics/README.md#which-spend-counts-toward-the-savings-rate) Compare an incomplete record with a genuine zero and reconcile the totals. [Browser demo instructions](professional-portfolio/account-analytics/README.md#explore-the-demonstration)
+- **Workflow & Case Management Platform** · [Which approval rules apply to an open request?](professional-portfolio/workflow-case-management-platform.md) Follow ownership, deadlines, and workflow revisions through [Vendor Onboarding](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md). [Source and local setup](https://github.com/Jnapier2/workflow-case-management-platform#readme)
+
+For the Data Contract Monitor demo, extract the ZIP and open `index.html`. The [reviewer guide](professional-portfolio/reviewer-guide.md) also covers [policy citations](professional-portfolio/evidence/reviewer-output-examples.md#policy-navigator) and [backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
 ## Data, governance, and operations
 
 - **[Gateway ENV Updater](professional-portfolio/configuration-change-review.md)** — Makes settings changes reviewable while preserving existing values and keeping uncertain changes under human control. Inspect the captured synthetic preview; implementation remains private.
-- **[Data Contract Monitor](professional-portfolio/data-contract-monitor.md)** — Turns business expectations into repeatable data-quality checks, helping teams catch unreliable inputs before they affect reports, models, or operational decisions. [Run the synthetic contract checks](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip).
 - **[Data Governance & Lineage Portal](professional-portfolio/data-governance-lineage-portal.md)** — Connects business definitions, accountable owners, quality evidence, and data dependencies so reviewers can understand what a dataset means and what a proposed change could affect. Public case study; implementation remains private.
-- **[Workflow & Case Management Platform](professional-portfolio/workflow-case-management-platform.md)** — Gives requests a clear owner, a business-calendar deadline, and a traceable path through approvals and escalation. Combines visual process design with accountable follow-through. [Source](https://github.com/Jnapier2/workflow-case-management-platform).
 - **[Policy and Procedure Navigator](professional-portfolio/policy-procedure-navigator.md)** — Helps people find applicable policy guidance, inspect its supporting citations, and route unresolved questions for review. Considers permissions and document status instead of presenting every search result as an authoritative answer. [Try the interactive reviewer edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip).
 - **[Operations Intelligence & Automation Platform](professional-portfolio/operations-intelligence-automation-platform.md)** — Connects validated service data with explainable findings, scenario planning, and measurable follow-through. Makes assumptions and uncertainty visible rather than treating an observed pattern as proof of its cause. [Download the 0.4.1 offline demo](https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip).
 - **[PC Reliability & Incident Intelligence Suite](professional-portfolio/pc-reliability-incident-intelligence-suite.md)** — Explores a more useful approach to troubleshooting: reconstruct the incident, track recurrence, and check whether an intervention actually held. Documentation-only case study with a focused Windows launch check.
-
-## Featured projects
-
-- **[Account Analyst Portfolio Showcase](professional-portfolio/account-analytics/README.md)** — An interactive browser demonstration of client-level spend analysis, savings summaries, and data-quality review. Missing inputs remain visible and are kept out of eligible savings calculations; all records and results are synthetic.
-- **[BotOps Manager](https://github.com/Jnapier2/botops-manager)** — Brings independent automation projects into one Windows operations console for launching, monitoring, stopping, and reviewing their status. [Reliability case study](https://github.com/Jnapier2/automation-reliability-case-studies/blob/4550e0be05b1e8aba5f800a8140eca6e3e886dd7/docs/botops-control-plane-cohesion.md).
-- **[Digital Asset Governance Audit](https://github.com/Jnapier2/digital-asset-governance-case-study)** — Turns metadata quality, provenance, confidence, and duplicate signals into a prioritized stewardship queue, showing where reviewers should focus their attention. Uses synthetic data.
-- **[MediaTaggerBot](https://github.com/Jnapier2/media-tagger-bot)** — Makes media-library cleanup reviewable through evidence-based matching, proposed changes, verified renames, and rollback records.
-- **[Media Metadata Preservation & Reconciliation](professional-portfolio/media-metadata-preservation.md)** — Examines how metadata edits can preserve existing media information and how an audit detects changes outside the application. A documentation-only case study of the Music Renaming Project, with its unresolved reconciliation hold stated explicitly.
 
 ## Data and analysis
 
@@ -49,6 +39,7 @@ Extract the Data Contract Monitor ZIP and open `index.html` in a browser. The [r
 
 ## Automation and diagnostics
 
+- **[BotOps Manager](https://github.com/Jnapier2/botops-manager)** — Brings independent automation projects into one Windows operations console for launching, monitoring, stopping, and reviewing their status. [Reliability case study](https://github.com/Jnapier2/automation-reliability-case-studies/blob/4550e0be05b1e8aba5f800a8140eca6e3e886dd7/docs/botops-control-plane-cohesion.md).
 - **[Avalon Q Supervisor](https://github.com/Jnapier2/avalon-q-supervisor)** — Turns device telemetry into understandable health states and bounded recovery actions, giving operators a clearer view of equipment behavior.
 - **[NetLossDoctor](https://github.com/Jnapier2/net-loss-doctor)** — Brings connection, routing, DNS, latency, and Windows-event evidence together to investigate network problems without changing network configuration. [Try the 2.17.1 Windows release](https://github.com/Jnapier2/net-loss-doctor/releases/tag/v2.17.1-public) · [Inspect a synthetic diagnostic summary](https://github.com/Jnapier2/net-loss-doctor/blob/v2.17.1-public/examples/sample-diagnostic-summary.json).
 - **[Gateway LAN Link](https://github.com/Jnapier2/lan-router-comms)** — Supports authenticated messaging and resumable file exchange between trusted Windows computers without relying on a cloud service. The repository retains the LAN Router Comms alias.
@@ -56,8 +47,9 @@ Extract the Data Contract Monitor ZIP and open `index.html` in a browser. The [r
 
 ## Media and utility tools
 
-- **[Media Link Collector](professional-portfolio/media-link-collector.md)** — Organizes discovered media references with source context, bounded scope, resumable collection, and deliberate TXT/CSV export. Inspect the synthetic output example; application implementation remains private.
-
+- **[MediaTaggerBot](https://github.com/Jnapier2/media-tagger-bot)** — Makes media-library cleanup reviewable through evidence-based matching, proposed changes, verified renames, and rollback records.
+- **[Media Metadata Preservation & Reconciliation](professional-portfolio/media-metadata-preservation.md)** — Examines how metadata edits can preserve existing media information and how an audit detects changes outside the application. A documentation-only case study of the Music Renaming Project, with its unresolved reconciliation hold stated explicitly.
+- **[Media Link Collector](professional-portfolio/media-link-collector.md)** — Organizes discovered media references with source context, bounded scope, resumable collection, and deliberate TXT/CSV export. Compare the [synthetic CSV and TXT exports](professional-portfolio/media-link-collector.md#inspect-a-real-output-example).
 - **[Safe Video Downloader](https://github.com/Jnapier2/safe-video-downloader)** — Organizes authorized media retrieval around reviewable plans, duplicate controls, limited concurrent work, and verified output.
 - **[MP3 Downloader](https://github.com/Jnapier2/mp3-downloader)** — Converts authorized media into validated MP3 files with metadata review, bounded retries, and duplicate reconciliation.
 - **[Image Downloader](https://github.com/Jnapier2/image-downloader)** — Makes permitted image collection easier to manage through a recoverable queue, controlled concurrency, safe filenames, and session records. [Windows package and checksum](https://github.com/Jnapier2/image-downloader/releases/tag/v2026.08.09.1-security.1).
@@ -69,7 +61,7 @@ Extract the Data Contract Monitor ZIP and open `index.html` in a browser. The [r
 - **[Beta Earth](https://github.com/Jnapier2/beta-earth)** — A Windows role-playing game pairing tactical adventure with a separate survival journey, persistent saves, and an included digital library. [Explore the current experimental game](https://zappytap.itch.io/beta-earth-sovereignty-next) or inspect the repository's clearly labeled source sample.
 - **[QuipKite](https://github.com/Jnapier2/quipkite)** — Turns word choices into short illustrated stories, with resumable Solo play and keepsakes. [Play in the browser](https://zappytap.itch.io/quipkite-simulated-solo-preview) or [get the Windows game](https://store.steampowered.com/app/5345880/).
 - **[Crypto Market Rivals](games/crypto-market-rivals.md)** — A browser and Windows trading game using simulated funds, replayable scenarios, persistent careers, and decision feedback. [Play in the browser or find the Windows download](https://zappytap.itch.io/crypto-market-rivals).
-- **[Inbox From Hell](games/inbox-from-hell.md)** — A workplace-horror browser game built around branching support cases, persistent progression, and adjustable reading controls. [Play the hosted demonstration](https://inbox-from-hell-demo.netlify.app/).
+- **[Inbox From Hell](games/inbox-from-hell.md)** — A workplace-horror game where players weigh evidence against a rule, choose a reply, and review the consequences. [Play the hosted demonstration](https://inbox-from-hell-demo.netlify.app/).
 
 ## Financial learning tools
 

@@ -402,8 +402,8 @@
     "proprietary_implementation": false
   },
   "copyright": "Copyright © 2026 Gateway Information Group LLC. All rights reserved.",
-  "reviewed_date": "2026-12-14",
+  "reviewed_date": "2026-12-21",
   "evidence_scope": "Historical version-specific qualification records; not a current runtime test or production certification.",
-  "previous_review_date": "2026-09-08",
-  "review_scope": "Program index, case studies, public examples and linked release identities. Historical application checks retain their own dates and limits."
+  "previous_review_date": "2026-12-14",
+  "review_scope": "Program index, reviewer paths, linked GitHub releases and selected synthetic examples. Application checks retain their original dates and limits."
 }

@@ -25,6 +25,6 @@ The private source, tests, and retained project records were reviewed on Septemb
 
 The work demonstrates digital curation, metadata quality review, preservation-aware automation, and exception handling. No throughput, accuracy, time-savings, or production-success figures are claimed.
 
-[Return to projects](../README.md#featured-projects)
+[Return to media and utility tools](../README.md#media-and-utility-tools)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

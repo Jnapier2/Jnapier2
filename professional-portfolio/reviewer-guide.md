@@ -4,19 +4,53 @@ Start with a question you want the work to answer. Each example gives you an act
 
 | Review path | Start here | What you need |
 | --- | --- | --- |
+| Decide which catalog record needs review | [Compare two files with the same name](#digital-asset-governance) | Inspect the example on GitHub. Python is optional. |
+| Trace a vendor request | [Follow a case through approval](#case-management) | Read the workflow walkthrough on GitHub. |
 | Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |
 | Read results on GitHub | [Inspect the demo outputs](evidence/reviewer-output-examples.md) or [compare inspection outcomes and facility risk](#analytics) | Open saved examples directly on GitHub. |
 | Compare capacity and demand | [See the six-week backlog table](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) | Read the estimates on GitHub or [inspect the saved report](#operational-planning). |
 | Check how savings are calculated | [Compare missing values with zero savings](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) | Read the worked example on GitHub or run the browser demo locally. |
-| Run an automation example | [Replay a fictional report](#reliable-automation) | Windows and Python 3.11 or newer. |
+| Check an automation safeguard | [Inspect an update and rerun](configuration-change-review.md#review-a-newer-update-run) or [replay a fictional report](#reliable-automation) | Read the saved results on GitHub. The separate replay uses Windows and Python 3.11 or newer. |
+
+## Digital asset governance
+
+**Two records share a filename. Would you merge them?** In the [fictional catalog](https://github.com/Jnapier2/digital-asset-governance-case-study/blob/c9f26f2a42df2e99c5612e1f5ee04a0a7bf4e660/tests/fixtures/synthetic_catalog.csv), both entries are called `Asset Taxonomy.csv`. One came from a department share and the other from an archive import.
+
+| Record | Provenance | Checksum | Review priority |
+| --- | --- | --- | --- |
+| ASSET-003 | Verified | Present | Medium |
+| ASSET-004 | Unknown | Missing | High |
+
+**Check the archive import first.** Its source history needs confirmation, its confidence is low, and there is no checksum to compare. Keep both records while you verify the imported file. A shared name alone cannot establish that the contents match.
+
+The [Digital Asset Governance Audit](https://github.com/Jnapier2/digital-asset-governance-case-study#readme) accepted all eight synthetic rows as valid and still flagged seven for review. Validation checks the fields and values. The review queue shows where a person needs to investigate before making a change.
+
+<details>
+<summary>Reproduce the priorities with Python and compare a second pair</summary>
+
+Use the [reviewed project revision](https://github.com/Jnapier2/digital-asset-governance-case-study/tree/c9f26f2a42df2e99c5612e1f5ee04a0a7bf4e660) with Python 3.11 or newer. From its root, run the [audit script](https://github.com/Jnapier2/digital-asset-governance-case-study/blob/c9f26f2a42df2e99c5612e1f5ee04a0a7bf4e660/catalog_audit.py) against the bundled catalog.
+
+```shell
+python catalog_audit.py tests/fixtures/synthetic_catalog.csv --format json
+```
+
+Find `ASSET-004` in `review_queue.items` and compare its reasons with `ASSET-003`. Then compare `ASSET-001` and `ASSET-002`. Those filenames differ but their recorded checksums match. The audit flags both for comparison and leaves the catalog unchanged.
+
+</details>
+
+## Case management
+
+**What happens to an open case when the process changes?** In the [Vendor Onboarding walkthrough](https://github.com/Jnapier2/workflow-case-management-platform/blob/98d25d5bc0f0fb3cf46f0113daca03510893cc50/docs/PORTFOLIO_DEMO_GUIDE.md), start with **Visual Workflow Studio**. An open case keeps the workflow revision it started with, so a reviewer can still identify the rules behind an earlier decision.
+
+Follow the assigned owner in **Work Queues**, then look for the business calendar deadline, conditional approvals and audit history in the [Workflow & Case Management case study](workflow-case-management-platform.md) and walkthrough. These are steps for exploring the synthetic example.
 
 ## Data quality
 
-Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. The second run identifies the affected rows. Try the freshness and privacy scenarios, then download the current report as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
+Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. Compare the [saved order report](evidence/reviewer-output-examples.md#data-contract-monitor) with your result. Row 3 has no ID and rows 1 and 2 share an ID. Try the freshness and privacy scenarios, then download the current report as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
 
 ## Policy and governance
 
-Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Review **Who can review a vendor's security evidence?** as **Employee**, then as **Security reviewer**. Look for a withheld answer in the first review and a citation you can follow in the second. The **Administrator** scenario can download the current decision as JSON. [Policy Navigator case study](policy-procedure-navigator.md) · [Policy Navigator release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
+Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Review **Who can review a vendor's security evidence?** as **Employee**, then as **Security reviewer**. Look for a withheld answer in the first review and a citation you can follow in the second. In the **Administrator** scenario, download the current decision as JSON and compare it with the [saved Administrator decision](evidence/reviewer-output-examples.md#policy-navigator). Look for *Vendor Evidence Handling*, version 2.0, section 3. [Policy Navigator case study](policy-procedure-navigator.md) · [Policy Navigator release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
 
 ## Analytics
 

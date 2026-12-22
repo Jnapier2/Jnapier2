@@ -4,7 +4,7 @@
 
 Inbox From Hell is a dark workplace-comedy browser game set at a supernatural support desk. Players interpret unusual requests, compare the available evidence with office policy, and choose responses that shape later cases and progression.
 
-**[Play in the browser](https://inbox-from-hell-demo.netlify.app/)** · Hosted Netlify demonstration · Version 0.29.7 · Mature themes
+**[Play in the browser](https://inbox-from-hell-demo.netlify.app/)** · Hosted Netlify demonstration · Nightwire 0.43.0 · Mature themes
 
 ## What makes the experience distinctive
 
@@ -17,13 +17,17 @@ As a specialty develops, earned case tools offer more ways to investigate or man
 
 ## Try a case
 
-Open the browser player, read a request, compare its details with the current rule, then choose a reply and inspect the consequence. Then open **Desk journal → Filed cases** to revisit an answered email, the reply you chose, and the reason for its outcome. Try the reading controls to see how the presentation changes. The scenario and its institutions are fictional. Review the [storefront’s content notes](https://zappytap.itch.io/inbox-from-hell) before playing.
+Start with **How to play** on the welcome screen. It explains how to assess a fictional support request and how the game evaluates a reply. Close the guide with **Close desk panel**. Use Tab to find **Start shift** and Enter to begin.
 
-For keyboard review, use Tab to find **Start shift** and press Enter. If the desk opens a panel, use **Close desk panel**. Then Tab to **Read email & replies** and press Enter to open the reader.
+Read the message and check **Reference** for the current rule. Open **Replies** to compare the choices. After answering, read the carbon copy to see the grade and consequences. The [player FAQ](https://inbox-from-hell-demo.netlify.app/faq.html) explains how to revisit a filed case through **Desk hub → Desk journal** and how to adjust the reading experience.
+
+The game includes fictional adult horror involving grief, coercion, and institutional abuse. Presentation filters leave those themes in the text.
 
 ## Availability and evidence
 
-The Netlify player and FAQ reported **0.29.7** on November 25, 2026. This edition can recover earned progress after an interrupted save. Restoring a career preserves the Personnel Network progress already saved in that browser. The itch.io page describes its separate **0.29.5** edition. [Netlify player FAQ](https://inbox-from-hell-demo.netlify.app/faq.html) · [itch.io listing](https://zappytap.itch.io/inbox-from-hell)
+On December 21, 2026, the hosted player’s **How to play** panel and the [Netlify FAQ](https://inbox-from-hell-demo.netlify.app/faq.html) both identified version **0.43.0**. This check covered the welcome screen, guide, and published instructions. The [itch.io listing](https://zappytap.itch.io/inbox-from-hell) is a separate distribution.
+
+The November 25, 2026 Netlify review covered **0.29.7**. Its recovery features addressed interrupted saves and preserved previously earned Personnel Network progress when restoring a career.
 
 The November 19 check covered reloading a **0.29.1** career and continuing from its case report. [0.29.1 release note](https://zappytap.itch.io/inbox-from-hell/devlog/1790527/v0291-pick-up-where-you-left-off)
 

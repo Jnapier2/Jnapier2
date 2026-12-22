@@ -32,7 +32,7 @@ class ShowcaseAuditRegressionTests(unittest.TestCase):
                          "A guard emitted the injected test value.")
 
     def test_privacy_scan_covers_game_pages_and_redacts_matches(self):
-        hidden = "C:/Users/" + "NonexistentFixtureAccount/settings.json"
+        hidden = "/".join(["C:", "Users", "NonexistentFixtureAccount", "settings.json"])
         game = portfolio.ROOT / "games" / "scam-the-scammer.md"
         self.check_rejection(
             "test_public_files_contain_no_sensitive_residue",
@@ -40,6 +40,23 @@ class ShowcaseAuditRegressionTests(unittest.TestCase):
             "Sensitive pattern detected",
             keep_private=(hidden,),
         )
+
+    def test_privacy_scan_includes_test_sources_and_redacts_matches(self):
+        fixture = portfolio.ROOT / "tests" / "test_account_analytics.cjs"
+        hidden = "github_pat_" + "SYNTHETIC" * 4
+        self.check_rejection(
+            "test_public_files_contain_no_sensitive_residue",
+            lambda path, text: text + hidden if path == fixture else text,
+            "Sensitive pattern detected",
+            keep_private=(hidden,),
+        )
+
+    def test_privacy_scan_includes_extensionless_and_unfamiliar_text_files(self):
+        names = b"\0".join([b"README.md", b"sample.config.local", b"reference", b"tests/data.tsv", b""])
+        with patch.object(portfolio.subprocess, "check_output", return_value=names):
+            paths = portfolio.public_text_paths(portfolio.ROOT)
+        self.assertEqual({path.relative_to(portfolio.ROOT).as_posix() for path in paths},
+                         {"README.md", "sample.config.local", "reference", "tests/data.tsv"})
 
     def test_unsafe_url_is_rejected_without_echoing_it(self):
         profile = portfolio.ROOT / "README.md"

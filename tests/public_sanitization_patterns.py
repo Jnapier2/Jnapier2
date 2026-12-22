@@ -24,9 +24,9 @@ SENSITIVE_PATTERNS = {
         r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
     ),
     "private_digest": re.compile(r"\b[a-fA-F0-9]{64}\b"),
-    "internal_vault": re.compile(r"ChatGPT_Project_Vault", re.IGNORECASE),
+    "internal_vault": re.compile(r"ChatGPT[ _-]Project[ _-]Vault", re.IGNORECASE),
     "private_prompt_file": re.compile(
-        r"(?:GLOBAL_CUSTOM_INSTRUCTIONS|PASTE_THIS_IN_NEW_THREAD|PASTE_THIS_DURING_THREAD_UPGRADE)",
+        r"(?:GLOBAL[ _-]CUSTOM[ _-]INSTRUCTIONS|PASTE[ _-]THIS[ _-](?:IN[ _-]NEW[ _-]THREAD|DURING[ _-]THREAD[ _-]UPGRADE))",
         re.IGNORECASE,
     ),
     "operational_secret_assignment": re.compile(

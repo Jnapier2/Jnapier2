@@ -50,9 +50,10 @@ PUBLIC_FILES = (
     PORTFOLIO / "evidence" / "memory-guard-windows-checks.json",
     PORTFOLIO / "assets" / "data-contract-monitor-architecture.svg",
 )
-TEXT_SUFFIXES = {
-    ".bat", ".cmd", ".css", ".csv", ".html", ".ini", ".ipynb", ".js", ".json",
-    ".md", ".mjs", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".xml", ".yaml", ".yml",
+# Only reviewed public images may bypass text decoding. Pin the Git blob so
+# a replacement or added metadata requires another inspection.
+REVIEWED_IMAGES = {
+    "games/assets/scam-the-scammer-home.jpg": "44a5505c0a6986a2449634546735368fe3db00c8",
 }
 REVIEWER_PACKAGE_NAMES = {
     "data-contract-monitor": "Data-Contract-Monitor",
@@ -92,14 +93,7 @@ def public_text_paths(root: Path) -> list[Path]:
     names = subprocess.check_output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root
     ).decode("utf-8").split("\x00")
-    # The tests intentionally contain credential-shaped synthetic fixtures.
-    paths = {
-        root / name for name in names
-        if name and PurePosixPath(name).parts[0] != "tests"
-        and (PurePosixPath(name).suffix.lower() in TEXT_SUFFIXES
-             or PurePosixPath(name).name in {"LICENSE", "NOTICE", ".env", ".gitignore"})
-    }
-    return sorted(paths)
+    return sorted({root / name for name in names if name and name not in REVIEWED_IMAGES})
 
 
 def is_linked(path: Path) -> bool:
@@ -598,6 +592,9 @@ class ProfessionalPortfolioTests(unittest.TestCase):
     def test_featured_evidence_links_are_pinned_to_revisions(self) -> None:
         evidence = (
             ("README.md", "workflow-case-management-platform", "docs/PORTFOLIO_DEMO_GUIDE.md"),
+            ("professional-portfolio/README.md", "workflow-case-management-platform", "docs/PORTFOLIO_DEMO_GUIDE.md"),
+            ("professional-portfolio/reviewer-guide.md", "workflow-case-management-platform",
+             "docs/PORTFOLIO_DEMO_GUIDE.md"),
             ("README.md", "automation-reliability-case-studies", "docs/botops-control-plane-cohesion.md"),
             ("README.md", "windows-health-audit", "examples/synthetic-snapshot.json"),
             ("professional-portfolio/workflow-case-management-platform.md",
@@ -615,6 +612,41 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 self.assertTrue(matching and all(re.fullmatch(pattern, link) for link in matching),
                                 "Expected evidence links pinned to an exact GitHub commit.")
 
+    def test_return_links_lead_to_the_section_listing_the_project(self) -> None:
+        profile = (ROOT / "README.md").read_text(encoding="utf-8")
+        listings = {}
+        for section in re.split(r"(?m)(?=^#{2,3} )", profile):
+            first_line = section.partition("\n")[0]
+            for anchor in heading_fragments(first_line):
+                listings[anchor] = MARKDOWN_LINK.findall(section)
+        for folder in (PORTFOLIO, ROOT / "games"):
+            for page in folder.glob("*.md"):
+                links = MARKDOWN_LINK.findall(page.read_text(encoding="utf-8"))
+                for link in links:
+                    if link.startswith("../README.md#"):
+                        with self.subTest(page=page.name):
+                            section = link.partition("#")[2]
+                            self.assertTrue(page.relative_to(ROOT).as_posix() in listings.get(section, []),
+                                            "Return link must lead to the project's own listing.")
+
+    def test_stewardship_example_links_the_reviewed_input_and_source(self) -> None:
+        page = (PORTFOLIO / "reviewer-guide.md").read_text(encoding="utf-8")
+        section = page.split("## Digital asset governance", 1)[-1].split("\n## ", 1)[0]
+        links = MARKDOWN_LINK.findall(section)
+        source = "https://github.com/Jnapier2/digital-asset-governance-case-study"
+        revision = "c9f26f2a42df2e99c5612e1f5ee04a0a7bf4e660"
+        for target in ("tests/fixtures/synthetic_catalog.csv", "catalog_audit.py"):
+            self.assertTrue(f"{source}/blob/{revision}/{target}" in links, "Expected reviewed audit revision.")
+        self.assertIn(f"{source}/tree/{revision}", links)
+        # Compare both rows against the synthetic catalog and the audit's review_queue items.
+        self.assertTrue("| ASSET-003 | Verified | Present | Medium |" in section)
+        self.assertTrue("| ASSET-004 | Unknown | Missing | High |" in section)
+        self.assertIn("python catalog_audit.py tests/fixtures/synthetic_catalog.csv --format json", section)
+        for source_page, prefix in ((ROOT / "README.md", "professional-portfolio/"),
+                                    (PORTFOLIO / "README.md", "")):
+            targets = MARKDOWN_LINK.findall(source_page.read_text(encoding="utf-8"))
+            self.assertIn(prefix + "reviewer-guide.md#digital-asset-governance", targets)
+
     def test_public_marketing_leads_with_outcomes(self) -> None:
         overview = (PORTFOLIO / "README.md").read_text(encoding="utf-8")
         opening = overview[:800].lower()
@@ -624,11 +656,23 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertNotIn("backend strategy", opening)
         self.assertNotIn("tool orchestration", opening)
 
+    def test_reviewed_images_are_unchanged(self) -> None:
+        for name, expected in REVIEWED_IMAGES.items():
+            with self.subTest(image=name):
+                self.assert_unlinked_target(ROOT / name)
+                actual = subprocess.check_output(
+                    ["git", "hash-object", "--no-filters", "--", name], cwd=ROOT, text=True
+                ).strip()
+                self.assertEqual(actual, expected, "Recheck image content and metadata before publication.")
+
     def test_public_files_contain_no_sensitive_residue(self) -> None:
         for path in public_text_paths(ROOT):
             with self.subTest(path=path.relative_to(ROOT)):
                 self.assert_unlinked_target(path)
-                text = path.read_text(encoding="utf-8", errors="strict")
+                try:
+                    text = path.read_text(encoding="utf-8", errors="strict")
+                except UnicodeDecodeError:
+                    self.fail("Unreadable text or unreviewed binary. Inspect before publication.")
                 self.assertFalse("\x00" in text, "Public text contains a NUL byte.")
                 for label, pattern in SENSITIVE_PATTERNS.items():
                     with self.subTest(pattern=label):
