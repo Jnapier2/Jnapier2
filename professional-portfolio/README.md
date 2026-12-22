@@ -10,6 +10,7 @@ This collection shows how I translate business and information-management challe
 
 | Project | What it makes possible | Available deliverable |
 | --- | --- | --- |
+| [Media Production Governance in Excel](media-production-governance.md) | Trace campaign spending to individual production costs, spot localization overruns and reconcile open purchase orders with posted invoices | [Production report (PDF)](evidence/media-production-governance.pdf) and [interactive Excel workbook](evidence/media-production-budget.xlsx?raw=true) with fictional records |
 | [Gateway ENV Updater](configuration-change-review.md) | Review missing or ambiguous settings without silently changing working values | Case study, captured synthetic evidence, and a [separate Windows preview](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/configuration-change-preview/README.md) |
 | [Media Link Collector](media-link-collector.md) | Review discovered media references with source context, explicit scope, and selected exports | Case study and retained synthetic TXT/CSV output; implementation remains private |
 | [Media Metadata Preservation & Reconciliation](media-metadata-preservation.md) | Review proposed metadata changes, preserve existing information, and identify changes made outside the tool | Documentation-only case study with a documented reconciliation hold |

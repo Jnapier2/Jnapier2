@@ -6,6 +6,25 @@
   "published_date": "2026-09-01",
   "projects": [
     {
+      "id": "media-production-governance",
+      "display_name": "Media Production Governance in Excel",
+      "case_study_path": "professional-portfolio/media-production-governance.md",
+      "public_deliverable_type": "case-study-documentation",
+      "evidence_class": "Illustrative media production report and working Excel example with fictional year-to-date costs in USD",
+      "evidence_path": "professional-portfolio/evidence/media-production-governance.pdf",
+      "public_companion_demo": {
+        "type": "interactive-excel-workbook",
+        "example_path": "professional-portfolio/evidence/media-production-budget.xlsx",
+        "data": "Synthetic campaign costs and asset counts",
+        "scope": "Local recalculation with no live data connections"
+      },
+      "verification": {
+        "reviewed_date": "2026-12-21",
+        "method": "Reconciled campaign and category totals from the saved records. Reopened the workbook in a spreadsheet calculation engine and simulated invoice posting and a separate commitment reduction.",
+        "limits": "Desktop Excel and the original data refresh were not tested."
+      }
+    },
+    {
       "id": "data-contract-monitor",
       "display_name": "Data Contract Monitor",
       "version": "0.3.4",

@@ -11,6 +11,8 @@ import subprocess
 import unittest
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 try:
     from tests.public_sanitization_patterns import SENSITIVE_PATTERNS
@@ -21,6 +23,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 PORTFOLIO = ROOT / "professional-portfolio"
 PROGRAM_PAGES = (
+    PORTFOLIO / "media-production-governance.md",
     PORTFOLIO / "configuration-change-review.md",
     PORTFOLIO / "media-link-collector.md",
     PORTFOLIO / "media-metadata-preservation.md",
@@ -50,11 +53,15 @@ PUBLIC_FILES = (
     PORTFOLIO / "evidence" / "memory-guard-windows-checks.json",
     PORTFOLIO / "assets" / "data-contract-monitor-architecture.svg",
 )
-# Only reviewed public images may bypass text decoding. Pin the Git blob so
-# a replacement or added metadata requires another inspection.
-REVIEWED_IMAGES = {
+# Pin each individually reviewed binary. A change to its contents or metadata
+# requires a fresh review. All other files still go through the text scanner.
+REVIEWED_BINARIES = {
     "games/assets/scam-the-scammer-home.jpg": "44a5505c0a6986a2449634546735368fe3db00c8",
+    "professional-portfolio/assets/media-production-governance.png": "3ca490c17229b82583ccc96084bd5b7f4fb14a7f",
+    "professional-portfolio/evidence/media-production-governance.pdf": "e3701aa75af182bb8720227b737dd8770223c771",
+    "professional-portfolio/evidence/media-production-budget.xlsx": "b9318eb05caa685f077f9fd5bd5205d8afd7b321",
 }
+EVIDENCE_TYPES = {".csv", ".json", ".txt", ".pdf", ".xlsx"}
 REVIEWER_PACKAGE_NAMES = {
     "data-contract-monitor": "Data-Contract-Monitor",
     "policy-procedure-navigator": "Policy-Navigator",
@@ -93,7 +100,7 @@ def public_text_paths(root: Path) -> list[Path]:
     names = subprocess.check_output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root
     ).decode("utf-8").split("\x00")
-    return sorted({root / name for name in names if name and name not in REVIEWED_IMAGES})
+    return sorted({root / name for name in names if name and name not in REVIEWED_BINARIES})
 
 
 def is_linked(path: Path) -> bool:
@@ -217,7 +224,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
         linked = list(metadata_evidence_paths(metadata))
         available = [p.relative_to(ROOT).as_posix() for p in (PORTFOLIO / "evidence").iterdir()
-                     if p.suffix in {".csv", ".json", ".txt"}]
+                     if p.suffix in EVIDENCE_TYPES]
         self.assertCountEqual(linked, available, "Each data artifact needs one catalog owner.")
 
     def test_configuration_capture_retains_values_and_repeat_run_is_idle(self) -> None:
@@ -304,9 +311,10 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 case = ROOT / item["case_study_path"]
                 case_links = MARKDOWN_LINK.findall(case.read_text(encoding="utf-8"))
                 for target in metadata_evidence_paths(item):
-                    self.assert_portfolio_file(target, "professional-portfolio/evidence", {".csv", ".json", ".txt"})
+                    self.assert_portfolio_file(target, "professional-portfolio/evidence", EVIDENCE_TYPES)
                     relative = os.path.relpath(ROOT / target, case.parent)
-                    self.assertTrue(Path(relative).as_posix() in case_links,
+                    download = "?raw=true" if target.endswith(".xlsx") else ""
+                    self.assertTrue(Path(relative).as_posix() + download in case_links,
                                   "Metadata evidence must be linked from its project case study.")
         by_id = {item["id"]: item for item in metadata["projects"]}
 
@@ -656,14 +664,34 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertNotIn("backend strategy", opening)
         self.assertNotIn("tool orchestration", opening)
 
-    def test_reviewed_images_are_unchanged(self) -> None:
-        for name, expected in REVIEWED_IMAGES.items():
-            with self.subTest(image=name):
+    def test_media_budget_example_reconciles_to_workbook(self) -> None:
+        case = (PORTFOLIO / "media-production-governance.md").read_text(encoding="utf-8")
+        path = PORTFOLIO / "evidence" / "media-production-budget.xlsx"
+        self.assert_unlinked_target(path)
+        with ZipFile(path) as book:
+            self.assertIsNone(book.testzip())
+            sheets = ElementTree.fromstring(book.read("xl/workbook.xml")).findall(".//{*}sheet")
+            self.assertEqual([s.get("name") for s in sheets], ["Summary", "Records", "Mapping"])
+            self.assertTrue(all(s.get("state", "visible") == "visible" for s in sheets))
+            records = ElementTree.fromstring(book.read("xl/worksheets/sheet2.xml"))
+            cells = {cell.get("r"): cell.findtext("{*}v") for cell in records.findall(".//{*}c")}
+            # The workbook groups the four Seasonal production lines in rows 10-13.
+            lines = [[int(cells[f"{col}{row}"]) for col in "FGH"] for row in range(10, 14)]
+            self.assertEqual(lines[1], [21000, 18200, 4200])
+            balances = [approved - actual - pending for approved, actual, pending in lines]
+            self.assertEqual((balances[1], sum(balances)), (-1400, 2500))
+            self.assertEqual(sum(int(cells[f"E{row}"]) for row in range(10, 14)), 15)
+        for text in ("$2,500 remaining", "$1,400 over estimate", "G11", "H11", "$400 left"):
+            self.assertIn(text, case)
+
+    def test_reviewed_binaries_are_unchanged(self) -> None:
+        for name, expected in REVIEWED_BINARIES.items():
+            with self.subTest(artifact=name):
                 self.assert_unlinked_target(ROOT / name)
                 actual = subprocess.check_output(
                     ["git", "hash-object", "--no-filters", "--", name], cwd=ROOT, text=True
                 ).strip()
-                self.assertEqual(actual, expected, "Recheck image content and metadata before publication.")
+                self.assertEqual(actual, expected, "Recheck file content and metadata before publication.")
 
     def test_public_files_contain_no_sensitive_residue(self) -> None:
         for path in public_text_paths(ROOT):

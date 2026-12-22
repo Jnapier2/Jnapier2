@@ -16,6 +16,7 @@ For **Who can review a vendor's security evidence?**, the Employee scenario with
 
 ## More decisions to inspect
 
+- **Production finance.** [Can the producer book another voice-over session?](../media-production-governance.md) See how a campaign can stay within budget while localization runs over estimate.
 - **Digital curation.** [Should these catalog entries be merged?](../reviewer-guide.md#digital-asset-governance) Check what a shared filename tells you about two records with different source histories.
 - **Analytics.** [Which spend counts toward the savings rate?](../account-analytics/README.md#which-spend-counts-toward-the-savings-rate) Compare an incomplete record with a complete record that has zero savings.
 - **Operations.** [Would more capacity clear the backlog?](../operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) Compare a six-week estimate with its planning range before committing to a target.
