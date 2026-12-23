@@ -4,6 +4,7 @@ import csv
 from datetime import date
 import json
 import os
+import posixpath
 import re
 import stat
 from statistics import median
@@ -56,6 +57,7 @@ PUBLIC_FILES = (
 # Pin each individually reviewed binary. A change to its contents or metadata
 # requires a fresh review. All other files still go through the text scanner.
 REVIEWED_BINARIES = {
+    "professional-portfolio/downloads/account-analyst-1.0.2.zip": "8a52835fd2673a33c273762aa5b6025811eb5b6f",
     "games/assets/scam-the-scammer-home.jpg": "44a5505c0a6986a2449634546735368fe3db00c8",
     "professional-portfolio/assets/media-production-governance.png": "3ca490c17229b82583ccc96084bd5b7f4fb14a7f",
     "professional-portfolio/evidence/media-production-governance.pdf": "e3701aa75af182bb8720227b737dd8770223c771",
@@ -183,6 +185,44 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                         self.assertTrue(unquote(target.fragment) in fragments,
                                         f"Public link section missing from {resolved.relative_to(ROOT)}.")
 
+    def test_profile_reaches_case_pages_and_downloads(self) -> None:
+        """A valid link on an unreachable page does not give reviewers a path."""
+        files = {p.relative_to(ROOT).as_posix() for p in public_text_paths(ROOT)}
+        files.update(REVIEWED_BINARIES)
+        required = {name for name in files if (
+            name.startswith(("games/", "professional-portfolio/")) and name.endswith(".md")
+            or name.startswith(("professional-portfolio/evidence/", "professional-portfolio/downloads/"))
+            or name == "professional-portfolio/SHOWCASE_METADATA.json"
+        )}
+        pending = ["README.md"]
+        seen = set()
+        raw = "https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/"
+        while pending:
+            page = pending.pop()
+            if page in seen:
+                continue
+            seen.add(page)
+            if not page.endswith(".md"):
+                continue
+            self.assert_unlinked_target(ROOT / page)
+            for link in MARKDOWN_LINK.findall((ROOT / page).read_text(encoding="utf-8")):
+                if link.startswith(raw):
+                    target = unquote(link[len(raw):])
+                    self.assertTrue(target in files, "Raw download is missing from this checkout.")
+                else:
+                    try:
+                        url = urlsplit(link)
+                    except ValueError:
+                        self.fail("Invalid public link URL.")
+                    if url.scheme or url.netloc or not url.path:
+                        continue
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(page), unquote(url.path)))
+                    if target not in files:
+                        target = posixpath.normpath(posixpath.join(target, "README.md"))
+                if target in files:
+                    pending.append(target)
+        self.assertTrue(required <= seen, "Some case pages or evidence cannot be reached from the profile.")
+
     def test_catalog_covers_the_program_table_and_case_files(self) -> None:
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
         entries = [*metadata["projects"], *metadata["held_programs"]]
@@ -297,7 +337,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.8")
+        self.assertEqual(metadata["schema_version"], "1.9")
         self.assertEqual(metadata["classification"], "public")
         items = [*metadata["projects"], *metadata["held_programs"]]
         ids = [item["id"] for item in items]
@@ -681,7 +721,25 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             balances = [approved - actual - pending for approved, actual, pending in lines]
             self.assertEqual((balances[1], sum(balances)), (-1400, 2500))
             self.assertEqual(sum(int(cells[f"E{row}"]) for row in range(10, 14)), 15)
-        for text in ("$2,500 remaining", "$1,400 over estimate", "G11", "H11", "$400 left"):
+            # Check the implemented formulas before independently recomputing the scenarios.
+            formulas = {c.get("r"): c.findtext("{*}f") for c in records.findall(".//{*}c")}
+            self.assertEqual(formulas["J11"], 'IF(COUNT(G11:H11)=2,SUM(G11:H11),"Check input")')
+            self.assertEqual(formulas["K11"], 'IF(COUNT(F11,J11)=2,F11-J11,"Check input")')
+            estimate, posted, pending = lines[1]
+            other = sum(balances) - balances[1]
+            invoice = 2800
+            for actual, open_po, committed, line, campaign in (
+                (posted + invoice, pending - invoice, 22400, -1400, 2500),
+                (posted, pending - 1800, 20600, 400, 4300),
+                (posted + invoice, pending, 25200, -4200, -300),
+            ):
+                self.assertEqual(actual + open_po, committed)
+                self.assertEqual(estimate - committed, line)
+                self.assertEqual(other + line, campaign)
+                self.assertIn(f"`{actual}`", case)
+                self.assertIn(f"`{open_po}`", case)
+        for text in ("$2,500 remaining", "$1,400 over estimate", "G11", "H11", "$400 left",
+                     "$22,400", "$20,600", "$300 over budget"):
             self.assertIn(text, case)
 
     def test_reviewed_binaries_are_unchanged(self) -> None:

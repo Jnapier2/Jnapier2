@@ -31,6 +31,20 @@ class ShowcaseAuditRegressionTests(unittest.TestCase):
         self.assertFalse(any(value in message for value in keep_private for message in messages),
                          "A guard emitted the injected test value.")
 
+    def test_unreachable_evidence_and_missing_raw_download_are_rejected(self):
+        index = portfolio.PORTFOLIO / "README.md"
+        self.check_rejection(
+            "test_profile_reaches_case_pages_and_downloads",
+            lambda path, text: text.replace("(SHOWCASE_METADATA.json)", "(reviewer-guide.md)") if path == index else text,
+            "cannot be reached from the profile",
+        )
+        self.check_rejection(
+            "test_profile_reaches_case_pages_and_downloads",
+            lambda path, text: text + "\n[Demo](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/missing.zip)"
+            if path == index else text,
+            "Raw download is missing",
+        )
+
     def test_privacy_scan_covers_game_pages_and_redacts_matches(self):
         hidden = "/".join(["C:", "Users", "NonexistentFixtureAccount", "settings.json"])
         game = portfolio.ROOT / "games" / "scam-the-scammer.md"

@@ -1,14 +1,14 @@
 # Account Analyst Portfolio Showcase
 
-**Make client-level spend and savings easier to interpret—and incomplete records harder to overlook.**
+**A blank savings field and a recorded zero lead to different decisions.** An account manager needs to know which project to follow up on and which costs still belong in the savings rate.
 
-This interactive browser demonstration brings client lookups, spend classification, filtered savings summaries, and missing-input review into one experience. It shows how familiar spreadsheet analysis can become a more transparent decision-support tool without allowing incomplete records to distort the eligible savings calculation.
+I adapted a reporting workflow from my Excel portfolio into an offline browser demo. You can follow a project from its individual cost entries to the client total, see which amounts qualify and check the calculation before sharing a report.
 
-**Public synthetic-data edition 1.0.1 · Source demonstration, not a production release.**
+**Public synthetic-data edition 1.0.2 · Source demonstration, not a production release.**
 
 ## Which spend counts toward the savings rate?
 
-The rate divides savings by spend on complete records. These results come from the bundled 1.0.1 example. Amounts are fictional US dollars, and rates are rounded to one decimal place.
+The rate divides savings by spend on complete records. These results come from the bundled 1.0.2 example. Amounts are fictional US dollars, and rates are rounded to one decimal place.
 
 | Filters | All spend | Eligible spend | Savings | Rate |
 | --- | ---: | ---: | ---: | ---: |
@@ -30,11 +30,13 @@ Reviewers can trace the total back to individual records and see which missing v
 
 ## Explore the demonstration
 
-On the [showcase repository](../../), select **Code → Download ZIP**. Extract the ZIP and open `professional-portfolio/account-analytics/index.html` in a browser that permits local files. Keep `analytics.js` alongside it. The demo uses its bundled synthetic records without installation or credentials.
+[Download Account Analyst 1.0.2 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/account-analyst-1.0.2.zip). Extract the files together and open `index.html` in a browser that permits local files. Keep `analytics.js` alongside it. The demo uses only its bundled fictional records and needs no installation or sign-in.
+
+1. Choose **Missing input**. Client A has spend awaiting review. The missing value on `DEMO-03` leaves the rate unavailable.
+2. Choose **Genuine zero**. Client B’s digital projects include `DEMO-05`. Its spend stays in the calculation. Compare the equation above the totals with the table below.
+3. Choose **Reset filters** to reconcile all clients. Try **Print** in the browser to keep the filter selections with the calculation.
 
 To inspect the source on GitHub, open [the page markup](index.html) or [the calculation module](analytics.js). Keep browser and endpoint protections enabled.
-
-Filter by client, production type, or data quality. Choose **Client A** and **Review** to see a record whose missing input makes the savings summary unavailable. Select **Reset filters**, then find **DEMO-05** in the record table to see a complete record with genuine zero savings. Reloading discards filter choices.
 
 <details>
 <summary>Demonstration rules, provenance, and evaluation limits</summary>

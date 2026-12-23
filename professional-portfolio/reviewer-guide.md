@@ -10,7 +10,7 @@ Start with a question you want the work to answer. Each example gives you an act
 | Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |
 | Read results on GitHub | [Inspect the demo outputs](evidence/reviewer-output-examples.md) or [compare inspection outcomes and facility risk](#analytics) | Open saved examples directly on GitHub. |
 | Compare capacity and demand | [See the six-week backlog table](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) | Read the estimates on GitHub or [inspect the saved report](#operational-planning). |
-| Check how savings are calculated | [Compare missing values with zero savings](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) | Read the worked example on GitHub or run the browser demo locally. |
+| Check how savings are calculated | [Compare missing values with zero savings](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) | Read the example on GitHub or [download Account Analyst (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/account-analyst-1.0.2.zip), extract it and open `index.html`. |
 | Check an automation safeguard | [Inspect an update and rerun](configuration-change-review.md#review-a-newer-update-run) or [replay a fictional report](#reliable-automation) | Read the saved results on GitHub. The separate replay uses Windows and Python 3.11 or newer. |
 
 ## Digital asset governance
@@ -57,7 +57,7 @@ Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnap
 
 Read the [Chicago food inspections notebook and saved results](https://github.com/Jnapier2/chicago-food-inspections-analysis/blob/3c919b7e578069837de18d5537f1df0000ad1310/notebooks/chicago_food_inspections.ipynb). Compare inspection failures with facility risk by ZIP code. The two measures identify different areas for follow-up in the same historical extract. The [notebook setup and input snapshot](https://github.com/Jnapier2/chicago-food-inspections-analysis/tree/3c919b7e578069837de18d5537f1df0000ad1310) let you rerun the analysis.
 
-For an interactive example, follow the [account analytics browser demo instructions](account-analytics/README.md#explore-the-demonstration). Change the data-quality filter and see how a genuine zero and missing savings affect the eligible calculation differently. The records are fictional.
+For an interactive example, follow the [account analytics browser demo instructions](account-analytics/README.md#explore-the-demonstration). Choose **Missing input** to see why the rate is unavailable. Then choose **Genuine zero** and look for `DEMO-05`. Its spend counts even though its savings are zero. The records are fictional.
 
 ## Operational planning
 
@@ -69,7 +69,13 @@ Open the instructions for [Evidence Reconciliation on Windows](https://github.co
 
 ## Verify a download
 
-Download the named reviewer ZIP and its SHA-256 sidecar from the release's **Assets** list. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
+**Account Analyst** comes directly from this repository. The [package check](../tests/test_account_analytics_privacy.py) compares every file in the ZIP with the reviewed source and rights notice. If you have Git, run the command below from your download folder. Version 1.0.2 has Git blob ID `8a52835fd2673a33c273762aa5b6025811eb5b6f`.
+
+```shell
+git hash-object --no-filters account-analyst-1.0.2.zip
+```
+
+**For demos on GitHub Releases**, download the named reviewer ZIP and its SHA-256 sidecar from the release’s **Assets** list. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip'

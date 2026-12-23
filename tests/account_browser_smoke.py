@@ -39,10 +39,24 @@ try {
   check(document.querySelector("#groups tr").children[5].textContent === "Not available", "incomplete client savings");
   check(document.querySelectorAll("#bars meter").length === 0, "no meter for unavailable savings");
   check(document.querySelector("#bars strong").textContent === "Not available", "incomplete chart savings");
+  const first = text("status");
+  check(first.includes("Client A") && first.includes("$8,000") && first.includes("Review"), "review context");
+  check(first.includes("Savings rate unavailable") && text("record-caption").includes("Awaiting review: 1"), "review caption");
+  select("client", "Client C");
+  check(text("status") !== first && text("status").includes("Client C") && text("status").includes("$10,000"), "distinct status");
   select("type", "Motion"); check(text("count") === "0", "empty filter");
+  check(text("status").includes("Motion") && text("record-caption").includes("No projects"), "empty context");
   check(text("rate") === "Not available", "empty denominator");
   check(text("savings") === "Not available", "empty savings");
+  document.getElementById("zero").click();
+  check(text("status").includes("$2,000 savings ÷ $23,000 eligible spend = 8.7%") && text("count") === "2", "zero example");
+  check(text("records").includes("DEMO-05"), "zero record");
+  document.getElementById("missing").click();
+  check(text("status") === first && text("records").includes("DEMO-03"), "missing example");
+  select("quality", "Complete");
+  check(text("record-caption").includes("Awaiting review: 0"), "complete caption");
   document.getElementById("reset").click(); check(text("count") === "12", "reset");
+  check(text("record-caption").includes("Awaiting review: 2") && text("status").includes("All clients"), "reset context");
   const zero = [...document.querySelectorAll("#records tr")].find(row => row.cells[0].textContent === "DEMO-05");
   check(zero.cells[7].textContent === "$0" && zero.cells[9].textContent === "Complete", "genuine zero");
   for (const table of document.querySelectorAll(".table-wrap")) {
@@ -52,6 +66,7 @@ try {
     check(document.activeElement === table, "table takes focus");
   }
   select("client", "not-a-client"); check(text("count") === "Not available", "invalid input clears stale result");
+  check(text("record-caption").includes("No records available"), "clear stale caption");
   check(document.getElementById("records").children.length === 0, "invalid input clears records");
   document.getElementById("reset").click(); check(text("count") === "12", "reset after failure");
   check(text("error") === "", "error cleared");
@@ -81,6 +96,7 @@ VIEWPORT_HARNESS = r'''
 </script>
 <body>
   <iframe width="1280" height="1000" title="Desktop simulation" src="index.html"></iframe>
+  <iframe width="320" height="1000" title="Reflow simulation" src="index.html"></iframe>
   <iframe width="390" height="1000" title="Narrow-screen simulation" src="index.html"></iframe>
 </body>
 </html>
@@ -118,9 +134,9 @@ def main() -> int:
             "--window-size=1440,1000", "--virtual-time-budget=3000",
             f"--user-data-dir={work / 'profile'}", f"--disk-cache-dir={work / 'cache'}",
             harness.as_uri(),
-        ], capture_output=True, text=True, timeout=40)
+        ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=40)
         results = []
-        for width in (1280, 390):
+        for width in (1280, 390, 320):
             frame = re.search(rf'<iframe width="{width}"[^>]*>', run.stdout)
             attributes = frame[0] if frame else ""
             actual = re.search(r'data-viewport="(\d+)"', attributes)

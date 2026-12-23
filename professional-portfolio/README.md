@@ -35,13 +35,13 @@ This collection shows how I translate business and information-management challe
 
 ## Interactive analytics example
 
-[Account Analyst Portfolio Showcase](account-analytics/README.md) demonstrates client-level spend analysis, savings summaries, and missing-input review in the browser. Its [page](account-analytics/index.html) and [calculation module](account-analytics/analytics.js) use twelve synthetic records. Incomplete records stay visible without distorting the eligible savings calculation, and client totals reconcile with the filtered summary.
+[Account Analyst Portfolio Showcase](account-analytics/README.md) turns an Excel reporting question into a browser demo. Can you count a project with zero savings if another project has missing figures? [Check the worked example](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) against the fictional records or [download the offline demo (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/account-analyst-1.0.2.zip).
 
-The [worked savings example](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) shows how to reproduce the rate and run the demonstration locally. It is a separate adaptation of existing Excel portfolio work, not the original workbook or a hosted production service.
+Extract the ZIP and open `index.html`. Choose **Missing input**, then **Genuine zero**. The [page](account-analytics/index.html) shows which spend counts toward the rate, and the [calculation module](account-analytics/analytics.js) lets you trace each result. This example is a browser adaptation of earlier Excel work.
 
 ## Evidence and rights
 
-Historical test counts are version-specific qualification records, not a current production guarantee. Linked repositories provide dated checks, examples, and evaluation limitations. Documentation-only case studies do not include their private source or executable applications.
+The [project catalog (JSON)](SHOWCASE_METADATA.json) records deliverable types, versions and evidence paths. Historical test counts apply to the versions listed. Linked repositories provide dated checks, examples, and evaluation limitations. Documentation-only case studies do not include their private source or executable applications.
 
 Data Contract Monitor uses Apache-2.0. Workflow, Policy Navigator, and Operations Intelligence use their repositories' portfolio review licenses. The private case studies and synthetic analytics example follow the profile repository's rights notice. Public visibility does not itself grant an open-source license.
 

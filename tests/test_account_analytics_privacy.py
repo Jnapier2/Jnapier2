@@ -5,8 +5,11 @@ from __future__ import annotations
 
 from html.parser import HTMLParser
 from pathlib import Path
+import json
+import subprocess
 import re
 import unittest
+from zipfile import ZIP_STORED, ZipFile
 
 try:
     from tests.public_sanitization_patterns import SENSITIVE_PATTERNS
@@ -34,6 +37,54 @@ class Markup(HTMLParser):
 
 
 class AccountAnalyticsPrivacyTests(unittest.TestCase):
+    version = "1.0.2"
+    archive = f"professional-portfolio/downloads/account-analyst-{version}.zip"
+    download = "https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/" + archive
+
+    def test_offline_package_matches_reviewed_sources(self):
+        # Compare every member, including rights, to the separately scanned text files.
+        files = {"index.html": DEMO / "index.html", "analytics.js": DEMO / "analytics.js",
+                 "LICENSE.md": ROOT / "LICENSE.md"}
+        with ZipFile(ROOT / self.archive) as package:
+            self.assertFalse(package.comment)
+            self.assertEqual(package.namelist(), list(files))
+            for item in package.infolist():
+                self.assertEqual(item.compress_type, ZIP_STORED)
+                self.assertEqual(item.date_time, (1980, 1, 1, 0, 0, 0))
+                self.assertEqual((item.create_system, item.external_attr), (0, 32))
+                self.assertFalse(item.flag_bits or item.extra or item.comment)
+                expected = files[item.filename].read_bytes()
+                self.assertEqual(item.file_size, len(expected))
+                self.assertTrue(package.read(item) == expected, "Package differs from reviewed source.")
+            self.assertIsNone(package.testzip())
+
+    def test_version_and_download_agree_across_review_paths(self):
+        portfolio = DEMO.parent
+        metadata = json.loads((portfolio / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        examples = metadata["interactive_examples"]
+        self.assertEqual({x["case_study_path"] for x in examples},
+                         {p.relative_to(ROOT).as_posix() for p in portfolio.glob("*/README.md")})
+        self.assertEqual(len({x["id"] for x in examples}), len(examples))
+        item = next(x for x in examples if x["id"] == DEMO.name)
+        self.assertEqual(item["version"], self.version)
+        self.assertEqual(item["archive_path"], self.archive)
+        self.assertEqual(item["entry_path"], (DEMO / "index.html").relative_to(ROOT).as_posix())
+        self.assertIs(item["fixture_is_synthetic"], True)
+        self.assertEqual(item["type"], "offline browser demonstration")
+        self.assertIn(f'version: "{self.version}"', (DEMO / "analytics.js").read_text(encoding="utf-8"))
+        self.assertIn(f"v{self.version}", (DEMO / "index.html").read_text(encoding="utf-8"))
+        guide = (portfolio / "reviewer-guide.md").read_text(encoding="utf-8")
+        blob = subprocess.check_output(
+            ["git", "hash-object", "--no-filters", "--", self.archive], cwd=ROOT, text=True
+        ).strip()
+        self.assertIn(f"Version {self.version} has Git blob ID `{blob}`", guide)
+        self.assertIn(f"git hash-object --no-filters {Path(self.archive).name}", guide)
+        for page in (ROOT / "README.md", portfolio / "README.md", portfolio / "reviewer-guide.md", DEMO / "README.md"):
+            with self.subTest(page=page.name):
+                links = re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8"))
+                downloads = [link for link in links if "account-analyst-" in link and ".zip" in link]
+                self.assertTrue(downloads == [self.download], "Missing or stale Account Analyst download.")
+
     def test_exact_public_file_surface(self):
         self.assertEqual({p.name for p in DEMO.iterdir()}, {"README.md", "index.html", "analytics.js"})
         for p in DEMO.iterdir():
@@ -79,6 +130,8 @@ class AccountAnalyticsPrivacyTests(unittest.TestCase):
 
             self.assertIn(marker, text)
         for target in re.findall(r"\]\(([^)]+)\)", text):
+            if target == self.download:
+                continue
             self.assertTrue((DEMO / target).resolve().is_relative_to(ROOT))
             self.assertTrue((DEMO / target).exists())
 

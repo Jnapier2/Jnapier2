@@ -1,4 +1,4 @@
-/* Account Analyst Portfolio Showcase — public synthetic-data edition 1.0.1.
+/* Account Analyst Portfolio Showcase — public synthetic-data edition 1.0.2.
  * Copyright © 2026 Gateway Information Group LLC. All rights reserved.
  * One calculation implementation, used by the browser and regression tests.
  */
@@ -56,7 +56,7 @@ const AccountAnalytics = (() => {
     };
     return {rows: selected, totals: summarize(selected), clients: Object.keys(regions).map(client => ({client, ...summarize(selected.filter(r => r.client === client))}))};
   }
-  return Object.freeze({version: "1.0.1", rows, regions, thresholds, analyze});
+  return Object.freeze({version: "1.0.2", rows, regions, thresholds, analyze});
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = AccountAnalytics;
 
@@ -75,7 +75,17 @@ if (typeof document !== "undefined") {
       const filter = Object.fromEntries(["client", "type", "quality"].map(key => [key, document.getElementById(key).value]));
       const result = AccountAnalytics.analyze(AccountAnalytics.rows, filter), t = result.totals;
       put("count", t.count); put("spend", money(t.spend)); put("savings", savingsLabel(t)); put("rate", percent(t.rate)); put("review", t.review); put("low", t.low);
-      put("status", `${t.count} synthetic projects shown. ${t.complete} complete; ${t.review} need review. Savings rate uses ${money(t.eligibleSpend)} of complete-record spend, not all spend.`);
+      const scope = [filter.client === "All" ? "All clients" : filter.client,
+        filter.type === "All" ? "All production types" : filter.type,
+        filter.quality === "All" ? "All quality levels" : filter.quality].join(" · ");
+      const rate = t.rate === null ? "Savings rate unavailable. No eligible spend."
+        : `${money(t.savings)} savings ÷ ${money(t.eligibleSpend)} eligible spend = ${percent(t.rate)}.`;
+      const summary = t.count ? `${money(t.spend)} reviewed. ${t.complete} complete, ${t.review} awaiting review. ${rate}`
+        : "No matching records. Savings rate unavailable. Change a filter or reset the view.";
+      put("status", `${scope}. ${summary}`);
+      put("record-caption", t.count
+        ? `${t.count} matching ${t.count === 1 ? "project" : "projects"}. Awaiting review: ${t.review}. Only complete records count toward savings.`
+        : "No projects match these filters.");
       const body = document.getElementById("records"); body.replaceChildren();
       result.rows.forEach(r => tableRow(body, [r.id, r.client, r.type, r.region, money(r.spend), money(r.hard), money(r.soft), r.savings === null ? "Excluded" : money(r.savings), r.low ? "Yes" : "No", r.quality]));
       if (!result.rows.length) tableRow(body, ["No matching records", "", "", "", "", "", "", "", "", ""]);
@@ -100,11 +110,20 @@ if (typeof document !== "undefined") {
     } catch (err) {
       ["count", "spend", "savings", "rate", "review", "low"].forEach(id => put(id, "Not available"));
       ["records", "groups", "bars"].forEach(id => document.getElementById(id).replaceChildren());
-      put("status", "No current result: the selected input could not be validated.");
+      put("record-caption", "No records available. Check the selected filters.");
+      put("status", "No current result. The selected input could not be validated.");
       put("error", "Demo could not calculate. Reset filters or reload the page to restore the bundled synthetic example.");
     }
   }
   ["client", "type", "quality"].forEach(id => document.getElementById(id).addEventListener("change", render));
-  document.getElementById("reset").addEventListener("click", () => { ["client", "type", "quality"].forEach(id => {document.getElementById(id).value = "All";}); render(); });
+  function showView(client, type, quality) {
+    document.getElementById("client").value = client;
+    document.getElementById("type").value = type;
+    document.getElementById("quality").value = quality;
+    render();
+  }
+  document.getElementById("missing").addEventListener("click", () => showView("Client A", "All", "Review"));
+  document.getElementById("zero").addEventListener("click", () => showView("Client B", "Digital", "All"));
+  document.getElementById("reset").addEventListener("click", () => showView("All", "All", "All"));
   render();
 }

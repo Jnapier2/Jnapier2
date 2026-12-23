@@ -35,6 +35,8 @@ Try each scenario in a copy of the workbook. Start with `Records!G11` at `18200`
 | A $2,800 dubbing invoice posts against the PO | Set `G11` to `21000` and `H11` to `1400` | Committed cost stays at $22,400. The line remains $1,400 over estimate. |
 | The vendor confirms a $1,800 reduction in the open commitment | Restore `G11` to `18200` and set `H11` to `2400` | Committed cost falls to $20,600. The line now has $400 left. |
 
+**Catch a double count.** Restore the starting values, then post the invoice by changing only `G11` to `21000`. Leaving `H11` at `4200` counts the same invoice twice. The campaign appears **$300 over budget**. Reduce `H11` to `1400` and the campaign returns to **$2,500 remaining**. The producer can now separate a posting error from the real voice-over overrun.
+
 Restore the starting values to repeat the exercise. **Summary** also flags missing inputs, duplicate record IDs and unmapped cost codes.
 
 The PDF is a snapshot. The workbook recalculates locally with fictional year-to-date figures in USD. It contains no live data connections. Paid media placements are outside the scope of this example.

@@ -4,13 +4,30 @@ See what each demo returns before downloading it. These saved JSON outputs come 
 
 ## Data Contract Monitor
 
-The **Missing and duplicate order IDs** example fails two rules. It points to row 3 for the missing ID and rows 1 and 2 for the duplicate. The clean example passes. The report records the rule, severity, and affected rows without copying raw input values.
+**Can these orders go into a report?** Run each sample in the [offline demo](../reviewer-guide.md#data-quality). A failed rule points to a specific correction. A warning asks the reviewer to make a judgment about the data.
+
+| Sample | Result | What to check |
+| --- | --- | --- |
+| Clean orders | Passed | No rule flagged a row in this sample. |
+| Missing and duplicate order IDs | Failed | Row 3 has no ID. Rows 1 and 2 share one. Check the source before counting orders. |
+| Order outside the freshness window | Failed | The sample uses a fixed reference time. Check which order is more than 48 hours old. |
+| Unexpected contact field | Needs review | The sample contract does not include the email field. Confirm whether it belongs in the report. |
+
+The saved report below records the two ID errors by rule, severity and row number. It omits the raw order values.
 
 [Read the order validation report (JSON)](data-contract-monitor-key-errors-report.json) · [Data Contract Monitor case study](../data-contract-monitor.md) · [Data Contract Monitor reviewer release](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
 
 ## Policy Navigator
 
-For **Who can review a vendor's security evidence?**, the Employee scenario withholds the answer. The Security reviewer and Administrator scenarios return a cited answer. The saved Administrator decision cites *Vendor Evidence Handling*, version 2.0, section 3. The roles illustrate a workflow with fictional policies.
+**Who can review a vendor’s security evidence?** In the [offline demo](../reviewer-guide.md#policy-and-governance), keep this question selected and change the role. The fictional policies illustrate separate controls for viewing an answer and exporting a decision.
+
+| Selected role | Answer | Decision export |
+| --- | --- | --- |
+| Employee | Withheld, with no citations | Unavailable |
+| Security reviewer | Answered with a citation | Unavailable |
+| Administrator | Answered with a citation | Available |
+
+The saved Administrator decision cites *Vendor Evidence Handling*, version 2.0, section 3. Now ask **How long must vendor evidence be retained?** Even the Administrator gets **Needs review**. A role can grant access, but the documents still have to support the answer.
 
 [Read the Administrator decision (JSON)](policy-navigator-reviewer-report.json) · [Policy Navigator case study](../policy-procedure-navigator.md) · [Policy Navigator reviewer release](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
 
