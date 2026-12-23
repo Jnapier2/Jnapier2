@@ -4,7 +4,7 @@ Copyright © 2026 Gateway Information Group LLC. All rights reserved.
 
 ## Scope
 
-This policy covers the profile README and the public project framework stored in this repository. Security issues in a linked project should be reported through that project's own `SECURITY.md` or private reporting channel.
+This policy covers the profile, project catalog, review framework, case studies, sample files, downloads and tests in this repository. For a report about a download, include the public filename and version in the private report. Security issues in a linked project should be reported through that project's own `SECURITY.md` or private reporting channel.
 
 ## Reporting a sensitive issue
 

@@ -1,6 +1,6 @@
 # Review the portfolio
 
-Start with a question you want the work to answer. Each example gives you an action and the result to look for.
+Choose a question below. For a direct comparison of interactive demos and saved reports, [check the edition guide](../PROJECT_FRAMEWORK.md#choose-an-edition).
 
 | Review path | Start here | What you need |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Follow the assigned owner in **Work Queues**, then look for the business calenda
 
 ## Data quality
 
-Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. Compare the [saved order report](evidence/reviewer-output-examples.md#data-contract-monitor) with your result. Row 3 has no ID and rows 1 and 2 share an ID. Try the freshness and privacy scenarios, then download the current report as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
+Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. Compare the [saved order report](evidence/reviewer-output-examples.md#data-contract-monitor) with your result. Row 3 has no ID and rows 1 and 2 share an ID. Try the freshness and privacy scenarios, then download the current report as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1)
 
 ## Policy and governance
 
@@ -75,10 +75,10 @@ Open the instructions for [Evidence Reconciliation on Windows](https://github.co
 git hash-object --no-filters account-analyst-1.0.2.zip
 ```
 
-**For demos on GitHub Releases**, download the named reviewer ZIP and its SHA-256 sidecar from the release’s **Assets** list. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
+**For demos on GitHub Releases**, download the ZIP linked in the case study and its matching `.sha256` file. For the captured 0.4.1 reports, choose the filenames ending in `_docs.1.zip` and `_docs.1.zip.sha256`. Earlier files share the release page. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip'
 ```
 
 The check compares file bytes with the published checksum. Each case study records the scope of its software verification and the terms for evaluation.

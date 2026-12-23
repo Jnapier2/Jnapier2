@@ -1,6 +1,6 @@
 {
   "project": "Data Contract Monitor",
-  "reviewerEdition": "1.0.0",
+  "reviewerEdition": "1.0.1",
   "synthetic": true,
   "scenario": "key-errors",
   "referenceTimeUtc": "2026-12-01T12:00:00Z",

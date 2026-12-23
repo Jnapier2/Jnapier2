@@ -12,7 +12,11 @@ Try a fictional question, follow its citations, and compare simulated role outco
 
 The captured reports compare a cited vendor-approval answer, the same fictional security question under two roles, and the results of an administrator export. Those results come from the November 14, 2026 check. Extract the report ZIP and open `index.html` to inspect them. The 0.3.2 setup link is for the historical source application.
 
-## What it does
+## What you can run
+
+The interactive ZIP simulates roles against bundled questions and policies. A change of role lets you compare answers and export permissions on the same question. These controls illustrate a review process without signing anyone into a real account.
+
+## Source application capabilities
 
 Answers link to document and section citations. The navigator considers access permissions, classification, effective dates, expiration, and draft status. Review queues and workflow templates support clarification, exceptions, and policy updates rather than leaving an unanswered question without a route forward.
 
@@ -36,5 +40,7 @@ Use that snapshot to inspect the source. For a runnable evaluation, follow the c
 The included content is synthetic. The project is a reviewable portfolio demonstration, not legal advice, a production policy authority, or a substitute for enterprise access management. The repository's portfolio review license applies.
 
 </details>
+
+[Program index](README.md) · [Reviewer guide](reviewer-guide.md) · [GitHub profile](../README.md)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

@@ -4,7 +4,7 @@
 
 Data Contract Monitor helps teams identify unreliable data before it reaches a report, model, or operating process. It translates readable business expectations into repeatable checks for schema changes, invalid values, stale records, duplicate keys, broken references, and unreviewed sensitive fields.
 
-Start with the [Interactive Reviewer Edition 1.0.0 ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
+Start with the [Interactive Reviewer Edition 1.0.1 ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1)
 
 Run checks on the bundled fictional orders and download the findings. You can also [compare the four outcomes](evidence/reviewer-output-examples.md#data-contract-monitor) or [read a saved validation report (JSON)](evidence/data-contract-monitor-key-errors-report.json). The captured 0.4.1 reports show the earlier Windows evidence.
 
@@ -14,13 +14,17 @@ The 0.4.1 reviewer demo lets you compare two captured results on fictional order
 
 Use the interactive edition for hands-on portfolio review. The historical v0.3.4 source and application ZIP have dependency pins affected by published advisories. [Archived release and dependency guidance](https://github.com/Jnapier2/data-contract-monitor#inspect-validation-evidence)
 
-## What it does
+## What you can run
 
-It validates CSV, Excel, JSON, and JSON Lines inputs against an explicit contract, with optional Parquet support. Reviewers can examine required fields, types, ranges, patterns, allowed values, uniqueness, freshness, aggregate reconciliation, and reference existence. Results are available in readable reports and structured formats for further analysis.
+The interactive ZIP checks bundled fictional orders. Select a scenario, run the checks and export the findings. It has no file upload. The 0.4.1 ZIP contains saved results for inspection.
+
+## Historical application capabilities
+
+The 0.3.4 application validates CSV, Excel, JSON, and JSON Lines inputs against an explicit contract, with optional Parquet support. Reviewers can examine required fields, types, ranges, patterns, allowed values, uniqueness, freshness, aggregate reconciliation, and reference existence. Results are available in readable reports and structured formats for further analysis.
 
 ## What makes the design distinctive
 
-The same contract and result model support different review interfaces, keeping the meaning of a check consistent. Exact and bounded streaming profiles make it clear when a result is complete and when an approximation is intentional. The emphasis is not simply on finding an error, but on explaining which expectation failed and leaving evidence that can be reviewed.
+In the application, the same contract and result model support different review interfaces, keeping the meaning of a check consistent. Exact and bounded streaming profiles make it clear when a result is complete and when an approximation is intentional. The emphasis is not simply on finding an error, but on explaining which expectation failed and leaving evidence that can be reviewed.
 
 ## Why it is useful
 
@@ -49,5 +53,7 @@ Historical v0.1.2 synthetic measurements remain available in the [benchmark revi
 This is evaluation software, not a production certification, distributed processing service, or data-loss-prevention guarantee. Included examples are synthetic.
 
 </details>
+
+[Program index](README.md) · [Reviewer guide](reviewer-guide.md) · [GitHub profile](../README.md)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

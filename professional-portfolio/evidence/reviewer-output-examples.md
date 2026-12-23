@@ -1,6 +1,6 @@
 # Sample outputs from the reviewer editions
 
-See what each demo returns before downloading it. These saved JSON outputs come from the published **Interactive Reviewer Edition 1.0.0** releases and use fictional examples.
+See what each demo returns before downloading it. These fictional examples come from Data Contract Monitor **1.0.1** and Policy Navigator **1.0.0**. Both are interactive reviewer editions.
 
 ## Data Contract Monitor
 
@@ -15,7 +15,7 @@ See what each demo returns before downloading it. These saved JSON outputs come 
 
 The saved report below records the two ID errors by rule, severity and row number. It omits the raw order values.
 
-[Read the order validation report (JSON)](data-contract-monitor-key-errors-report.json) · [Data Contract Monitor case study](../data-contract-monitor.md) · [Data Contract Monitor reviewer release](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0)
+[Read the order validation report (JSON)](data-contract-monitor-key-errors-report.json) · [Data Contract Monitor case study](../data-contract-monitor.md) · [Data Contract Monitor reviewer release](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1)
 
 ## Policy Navigator
 

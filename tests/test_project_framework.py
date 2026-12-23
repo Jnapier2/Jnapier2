@@ -12,7 +12,7 @@ except ModuleNotFoundError:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_VERSION = "1.8.0"
+PUBLIC_VERSION = "1.9.0"
 PUBLIC_FILES = (
     ROOT / "PROJECT_FRAMEWORK.md",
     ROOT / "PROJECT_FRAMEWORK_CHECKLIST.md",

@@ -44,4 +44,6 @@ The described normal collection is local and read-only. The suite does not uploa
 
 </details>
 
+[Program index](README.md) · [Reviewer guide](reviewer-guide.md) · [GitHub profile](../README.md)
+
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

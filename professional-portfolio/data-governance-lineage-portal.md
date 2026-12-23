@@ -26,7 +26,7 @@ The design supports data discovery, stewardship, and impact review. It gives bus
 | Item | Recorded state |
 | --- | --- |
 | Version | 0.3.0 |
-| Windows status | Field-confirmed Windows-working known-good save state |
+| Windows status | Windows operation confirmed for this version during the recorded field check |
 | Automated suite | 84/84 source tests passed |
 | Release identity | 140/140 managed files verified before and after testing |
 | Diagnostic checks | Doctor 10/10 passed with no advisories |
@@ -43,5 +43,7 @@ Version **0.3.2** adds a fallback for systems without the configured local time-
 The case study does not claim production deployment, enterprise authentication, or high availability. It describes the design and previously verified behavior without distributing private catalog records or implementation details.
 
 </details>
+
+[Program index](README.md) · [Reviewer guide](reviewer-guide.md) · [GitHub profile](../README.md)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

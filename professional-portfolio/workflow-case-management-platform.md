@@ -31,4 +31,6 @@ The repository uses synthetic examples and a first-party portfolio review licens
 
 </details>
 
+[Program index](README.md) · [Reviewer guide](reviewer-guide.md) · [GitHub profile](../README.md)
+
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

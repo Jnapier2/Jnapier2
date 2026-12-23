@@ -8,7 +8,7 @@ Operations Intelligence & Automation Platform turns service-request data into va
 
 ## Compare the backlog scenarios
 
-How much work could remain open after six weeks? The November 14, 2026 demonstration used fictional service requests. The two alternatives change demand or capacity one at a time.
+How much work could remain open after six weeks? The ZIP contains saved reports. Open `index.html` after extraction to compare the scenarios and inspect the assumptions. The November 14, 2026 demonstration used fictional service requests. The two alternatives change demand or capacity one at a time.
 
 | Scenario | Estimated open requests | 80% planning interval |
 | --- | ---: | ---: |
@@ -20,7 +20,7 @@ Higher demand leaves the largest estimated backlog. More capacity brings the est
 
 **Check the figures.** Extract the 0.4.1 ZIP and open `index.html`. Compare the workload summary with `scenarios.html` and the `scenarios` entries in `evidence.json`. The table shows the saved estimates to one decimal place. These are planning scenarios for a fictional workload. The separately runnable application uses the 0.3.1 setup instructions.
 
-## What it does
+## Source application capabilities
 
 Data-contract checks hold back blocking defects before measures are calculated. The platform examines service performance, backlog, timeliness, quality, and process variants. Scenario planning makes assumptions, uncertainty, and capacity constraints visible, while before-and-after measures support follow-up on proposed actions.
 
@@ -42,5 +42,7 @@ Version 0.3.1 (`OIAP-0.3.1-20260831-FIELDLOG1`) passed 33/33 application tests, 
 The demonstration uses synthetic data and does not establish production authentication or deployment. Optional external analysis is disabled by default and is limited to deliberately approved aggregate evidence. Observational findings do not prove causation. The repository's portfolio review license applies.
 
 </details>
+
+[Program index](README.md) · [Reviewer guide](reviewer-guide.md) · [GitHub profile](../README.md)
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

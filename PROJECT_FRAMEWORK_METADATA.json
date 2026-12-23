@@ -1,7 +1,7 @@
 {
   "asset_id": "GIG-RPDF-PUBLIC",
   "canonical_name": "Reliable Project Delivery Framework",
-  "public_version": "1.8.0",
+  "public_version": "1.9.0",
   "status": "current",
   "classification": "public",
   "artifact_type": "documentation-overview",
@@ -30,8 +30,14 @@
     "third_party_notices": "Preserve third-party rights and licenses in linked projects."
   },
   "verification": {
-    "method": "Documentation checks cover UTF-8, links, metadata consistency, rights notices, and sensitive-residue exclusions. They do not establish software functionality or deployment readiness.",
+    "method": "Checks cover document versions, links, the edition guide, catalog identities, recorded examples and public file boundaries. Application evidence remains specific to each deliverable.",
     "package_claim": false,
     "runtime_claim": false
+  },
+  "edition_guide": {
+    "catalog": "professional-portfolio/SHOWCASE_METADATA.json",
+    "section": "choose-an-edition",
+    "catalog_schema": "1.10",
+    "updated": "2026-12-23"
   }
 }

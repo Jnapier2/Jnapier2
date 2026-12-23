@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "1.10",
   "classification": "public",
   "collection": "Professional Portfolio Programs",
   "publisher": "Gateway Information Group LLC",
@@ -45,7 +45,7 @@
         "distributed processing service",
         "data-loss-prevention certification"
       ],
-      "public_deliverable_type": "runnable-source",
+      "public_deliverable_type": "historical-source",
       "reviewer_demo": {
         "version": "0.4.1",
         "type": "offline captured-results demonstration",
@@ -53,21 +53,26 @@
         "fixture_is_synthetic": true,
         "capture_date": "2026-11-14",
         "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip",
-        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip.sha256"
+        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip.sha256",
+        "archive_asset_id": 789533088,
+        "checksum_asset_id": 789533087
       },
       "featured_reviewer_edition": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "type": "runnable offline reviewer edition",
-        "release_url": "https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.0",
-        "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip",
-        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.0/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
+        "release_url": "https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1",
+        "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip",
+        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip.sha256",
         "fixture_is_synthetic": true,
-        "example_path": "professional-portfolio/evidence/data-contract-monitor-key-errors-report.json"
+        "example_path": "professional-portfolio/evidence/data-contract-monitor-key-errors-report.json",
+        "archive_asset_id": 927743196,
+        "checksum_asset_id": 927743504
       },
       "historical_benchmark": {
         "version": "0.1.2",
         "evidence_path": "professional-portfolio/evidence/data-contract-monitor-benchmark-review.json"
-      }
+      },
+      "source_status": "Historical source for inspection only. Dependency advisories affect the 0.3.4 application. Use the interactive reviewer edition for hands-on evaluation."
     },
     {
       "id": "data-governance-lineage-portal",
@@ -75,7 +80,7 @@
       "version": "0.3.0",
       "case_study_path": "professional-portfolio/data-governance-lineage-portal.md",
       "source_rights": "proprietary first-party source; public case study only",
-      "evidence_class": "Windows-working known-good save state with exact-release identity, Doctor, database, and clean-release requalification evidence",
+      "evidence_class": "Recorded Windows operation, release identity, diagnostics, database checks and clean-release verification",
       "verification": {
         "source_tests_passed": 84,
         "managed_files_verified": 140,
@@ -153,7 +158,9 @@
         "fixture_is_synthetic": true,
         "capture_date": "2026-11-14",
         "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip",
-        "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip.sha256"
+        "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip.sha256",
+        "archive_asset_id": 789533301,
+        "checksum_asset_id": 789533299
       },
       "featured_reviewer_edition": {
         "version": "1.0.0",
@@ -162,7 +169,9 @@
         "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip",
         "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
         "fixture_is_synthetic": true,
-        "example_path": "professional-portfolio/evidence/policy-navigator-reviewer-report.json"
+        "example_path": "professional-portfolio/evidence/policy-navigator-reviewer-report.json",
+        "archive_asset_id": 844339213,
+        "checksum_asset_id": 844339210
       }
     },
     {
@@ -196,7 +205,9 @@
         "fixture_is_synthetic": true,
         "capture_date": "2026-11-14",
         "download_url": "https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip",
-        "sha256_url": "https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip.sha256"
+        "sha256_url": "https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip.sha256",
+        "archive_asset_id": 789621698,
+        "checksum_asset_id": 789621695
       }
     },
     {
@@ -318,7 +329,12 @@
       "public_companion_demo": {
         "type": "offline-windows-demo",
         "url": "https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/configuration-change-preview/README.md",
-        "scope": "Separate fictional settings preview. No configuration writes."
+        "scope": "Separate fictional settings preview. No configuration writes.",
+        "release_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28",
+        "download_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/configuration-change-preview-windows.zip",
+        "sha256_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/configuration-change-preview-windows.zip.sha256",
+        "archive_asset_id": 805509497,
+        "checksum_asset_id": 805509502
       },
       "public_deliverable_type": "case-study-documentation",
       "reviewed_date": "2026-10-31",
@@ -433,8 +449,8 @@
     "proprietary_implementation": false
   },
   "copyright": "Copyright © 2026 Gateway Information Group LLC. All rights reserved.",
-  "reviewed_date": "2026-12-22",
-  "evidence_scope": "Historical version-specific qualification records; not a current runtime test or production certification.",
-  "previous_review_date": "2026-12-21",
-  "review_scope": "Program index, reviewer paths, linked GitHub releases and selected synthetic examples. Application checks retain their original dates and limits."
+  "reviewed_date": "2026-12-23",
+  "evidence_scope": "Historical results apply to the named versions. Captured reports contain saved output. Interactive reviewer editions run with bundled examples.",
+  "previous_review_date": "2026-12-22",
+  "review_scope": "Project index, edition labels, links to evidence, release file identities and selected synthetic examples. Prior application checks retain their original dates and limits."
 }

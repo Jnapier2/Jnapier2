@@ -337,7 +337,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.9")
+        self.assertEqual(metadata["schema_version"], "1.10")
         self.assertEqual(metadata["classification"], "public")
         items = [*metadata["projects"], *metadata["held_programs"]]
         ids = [item["id"] for item in items]
@@ -477,6 +477,12 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertIn("Historical", metadata["evidence_scope"])
         for item in [*metadata["projects"], *metadata["held_programs"]]:
             expected = "runnable-source" if item.get("repository_url") else "case-study-documentation"
+            if item["id"] == "data-contract-monitor":
+                expected = "historical-source"
+                self.assertIn("inspection only", item["source_status"])
+                self.assertIn("advisories", item["source_status"])
+                self.assertIn("inspection only due to dependency advisories",
+                              (PORTFOLIO / "README.md").read_text(encoding="utf-8"))
             self.assertEqual(item["public_deliverable_type"], expected)
             if expected == "case-study-documentation":
                 self.assertNotIn("build", item)
@@ -518,7 +524,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         for marker in (
             "## Recorded verification",
             "Version | 0.3.0",
-            "Windows-working known-good save state",
+            "Windows operation confirmed for this version during the recorded field check",
             "84/84 source tests",
             "140/140 managed files",
             "Doctor 10/10",
