@@ -1,13 +1,21 @@
 # Portfolio Review Checklist
 
-**Public edition:** v1.9.0
+**Public edition:** v1.10.0
 
 - [ ] The project identifies its audience and practical purpose.
 - [ ] A reviewer can find the stated source, demonstration, report, or case study.
 - [ ] Synthetic data and illustrative results are labeled.
 - [ ] Version-specific test results state their scope and limitations.
+- [ ] The case study, sample output and release link refer to the same edition.
+- [ ] The [download and checksum](professional-portfolio/reviewer-guide.md#verify-a-download) match the selected file.
 - [ ] Setup instructions and relevant usage restrictions are available.
 - [ ] Rights, attribution, and source availability are clear.
+
+## Check the release files
+
+From a local copy of this repository, run `python -B tests/review_releases.py` with Python 3.11 or newer. The [read-only check](tests/review_releases.py) compares the [catalog](professional-portfolio/SHOWCASE_METADATA.json) with GitHub’s release records. It checks the file identities, sizes, SHA-256 digests and release status without downloading or running the demos.
+
+An incomplete check can mean GitHub was unavailable or a file changed. Verify the selected edition before relying on the result. Use the [download instructions](professional-portfolio/reviewer-guide.md#verify-a-download) to check the actual ZIP on your computer.
 
 ## Try the checklist on a savings report
 

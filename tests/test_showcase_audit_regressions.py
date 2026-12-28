@@ -33,9 +33,24 @@ class ShowcaseAuditRegressionTests(unittest.TestCase):
 
     def test_unreachable_evidence_and_missing_raw_download_are_rejected(self):
         index = portfolio.PORTFOLIO / "README.md"
+        # A second route through the checklist keeps the catalog reachable if the index link breaks.
+        checklist = portfolio.ROOT / "PROJECT_FRAMEWORK_CHECKLIST.md"
+        routes = {index: "(SHOWCASE_METADATA.json)", checklist: "(professional-portfolio/SHOWCASE_METADATA.json)"}
+        for remaining, target in routes.items():
+            other = next(path for path in routes if path != remaining)
+            original = Path.read_text
+
+            def omit_one(path, *args, **kwargs):
+                text = original(path, *args, **kwargs)
+                return text.replace(routes[other], "(README.md)") if path == other else text
+
+            with self.subTest(route=remaining.name), patch.object(Path, "read_text", omit_one):
+                self.assertIn(target, remaining.read_text(encoding="utf-8"))
+                portfolio.ProfessionalPortfolioTests().test_profile_reaches_case_pages_and_downloads()
+
         self.check_rejection(
             "test_profile_reaches_case_pages_and_downloads",
-            lambda path, text: text.replace("(SHOWCASE_METADATA.json)", "(reviewer-guide.md)") if path == index else text,
+            lambda path, text: text.replace(routes[path], "(README.md)") if path in routes else text,
             "cannot be reached from the profile",
         )
         self.check_rejection(

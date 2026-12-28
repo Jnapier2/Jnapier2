@@ -61,25 +61,117 @@ def check_recovery(record):
 
 
 def edition_row(project):
-    """Derive the two edition columns from each catalog record."""
+    """Keep the example, application and saved report on the same project row."""
     name = project["display_name"]
     case = project["case_study_path"]
     if "archive_path" in project:
-        live = f'[Browser demo {project["version"]} (ZIP)]({RAW}{project["archive_path"]})'
-        saved = f"[Worked savings calculation]({case}#which-spend-counts-toward-the-savings-rate)"
+        example = f"[Check the savings rate]({case}#which-spend-counts-toward-the-savings-rate)"
+        files = f'[Account Analyst {project["version"]} (ZIP)]({RAW}{project["archive_path"]})'
     elif "reviewer_demo" in project:
         demo = project["reviewer_demo"]
-        live = "Saved scenarios only"
+        label = {
+            "data-contract-monitor": ("Trace order errors", "Order validation", "data-contract-monitor"),
+            "policy-procedure-navigator": ("Compare access by role", "Policy review", "policy-navigator"),
+            "operations-intelligence-platform": ("Compare backlog estimates", "Backlog", None),
+        }
+        action, topic, section = label[project["id"]]
+        if section:
+            example = f"[{action}](professional-portfolio/evidence/reviewer-output-examples.md#{section})"
+        else:
+            example = f"[{action}]({case}#compare-the-backlog-scenarios)"
+        files = ""
         if "featured_reviewer_edition" in project:
             interactive = project["featured_reviewer_edition"]
-            live = f'[Browser demo {interactive["version"]} (ZIP)]({interactive["download_url"]})'
-        saved = f'[Captured reports {demo["version"]} (ZIP)]({demo["download_url"]})'
+            files = f'[{topic} demo {interactive["version"]} (ZIP)]({interactive["download_url"]}) · '
+        kind = "reports" if section else "report"
+        files += f'[{topic} {kind} {demo["version"]} (ZIP)]({demo["download_url"]})'
     elif project.get("public_companion_demo", {}).get("type") == "interactive-excel-workbook":
-        live = f'[Adjust an invoice (XLSX)]({RAW}{project["public_companion_demo"]["example_path"]})'
-        saved = f'[Production report (PDF)]({project["evidence_path"]})'
+        example = f'[Trace the overrun (PDF)]({project["evidence_path"]})'
+        files = f'[Adjust an invoice (XLSX)]({RAW}{project["public_companion_demo"]["example_path"]})'
     else:
         return None
-    return f"| [{name}]({case}) | {live} | {saved} |"
+    return f"| [{name}]({case}) | {example} | {files} |"
+
+
+def check_examples(data, page):
+    """Validate each sample within its own section, including the link back to the demo."""
+    sections = page.split("\n## ")
+    introduction = sections.pop(0)
+    expected = {
+        "data-contract-monitor": ("Data Contract Monitor", "data-quality"),
+        "policy-procedure-navigator": ("Policy Navigator", "policy-and-governance"),
+    }
+    for project in data["projects"]:
+        demo = project.get("featured_reviewer_edition")
+        if not demo:
+            continue
+        name, setup = expected.pop(project["id"])
+        matches = [section for section in sections if section.startswith(name + "\n")]
+        if len(matches) != 1 or f'{name} **{demo["version"]}**' not in introduction:
+            raise ValueError("Missing or mismatched sample edition.")
+        links = MARKDOWN_LINK.findall(matches[0])
+        targets = [
+            "../reviewer-guide.md#" + setup,
+            demo["example_path"].removeprefix("professional-portfolio/evidence/"),
+            "../" + project["case_study_path"].removeprefix("professional-portfolio/"),
+            demo["release_url"],
+        ]
+        if sorted(links) != sorted(targets):
+            raise ValueError("Sample, case study and release links must agree within each section.")
+    if expected:
+        raise ValueError("Missing reviewer edition.")
+
+
+def check_windows(data, guide):
+    # The standalone replay is a companion to the guide, not a second configuration app.
+    section = guide.partition("\n## Reliable automation\n")[2].split("\n## ", 1)[0]
+    if data["supporting_demos"][0]["guide_section"] != "reliable-automation":
+        raise ValueError("Missing guide section for the standalone replay.")
+    for slug, demo in release.windows_demos(data).items():
+        name = slug.replace("-", " ").title()
+        download = f'[{name} (Windows ZIP)]({demo["download_url"]})'
+        paragraph = [p for p in section.split("\n\n") if download in p]
+        if (len(paragraph) != 1 or MARKDOWN_LINK.findall(paragraph[0])[:2] != [demo["download_url"], demo["url"]]
+                or demo["release_url"] not in MARKDOWN_LINK.findall(section)):
+            raise ValueError("Match each Windows download to its own setup instructions.")
+    # Reconstruct accepted values from the published fictional input sequence.
+    accepted = {}
+    rows = []
+    for record, units in (("sample-A", 12), ("sample-A", 12), ("sample-A", 15), ("sample-B", 4)):
+        if record not in accepted:
+            decision = "Accept the first report" if not accepted else "Accept the independent report"
+            accepted[record] = units
+        elif accepted[record] == units:
+            decision = "Ignore the duplicate"
+        else:
+            decision = "Flag the conflict for review"
+        rows.append(f"| {record} | {units} | {decision} | {accepted[record]} |")
+    if rows != [line for line in section.splitlines() if line.startswith("| sample-")]:
+        raise ValueError("Replayed event decisions disagree with the example.")
+
+
+def check_actions(workflow):
+    """Guard the simple block syntax used by this workflow, including named steps."""
+    pins = {"checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "setup-python": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"}
+    uses = re.findall(r"(?m)^\s*(?:-\s+)?uses:\s+(\S+)", workflow)
+    expected = [f"actions/{name}@{pins[name]}" for name in ("checkout", "checkout", "setup-python")]
+    if (sorted(uses) != sorted(expected)
+            or len(re.findall(r"""\buses["']?\s*:""", workflow)) != len(expected)):
+        raise ValueError("Check actions against the reviewed commit pins.")
+    if (len(re.findall(r"""\bpermissions["']?\s*:""", workflow)) != 1
+            or workflow.count("persist-credentials: false") != 2):
+        raise ValueError("Check workflow and job permissions.")
+    triggers = "on:\n  push:\n  pull_request:\n  workflow_dispatch:\n"
+    matrix = re.findall(r"(?m)^        python-version: \[([^\n]+)\]$", workflow)
+    if (triggers not in workflow or len(matrix) != 1
+            or [part.strip() for part in matrix[0].split(",")] != ['"3.11"', '"3.13"', '"3.14"']):
+        raise ValueError("Check the trigger and the Python versions that run the release review.")
+    condition = ("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' "
+                 "&& matrix.python-version == '3.14'")
+    command = "run: python -B tests/review_releases.py"
+    if workflow.count("tests/review_releases.py") != 1 or f"        if: {condition}\n        {command}\n" not in workflow:
+        raise ValueError("Live checks must stay on the manual main-branch step.")
 
 
 def check_routes(item, case, profile, index):
@@ -186,21 +278,20 @@ class CatalogIntegrationTests(unittest.TestCase):
                     self.assertTrue(demo["download_url"] in case, "Catalog ZIP not offered on its case page.")
         self.assertGreater(len(targets), 0)
 
+    def test_samples_resolve_within_their_project_sections(self):
+        self.verify(check_examples, self.data, read(PORTFOLIO / "evidence/reviewer-output-examples.md"))
+
+    def test_windows_replay_and_settings_preview(self):
+        self.verify(check_windows, self.data, read(PORTFOLIO / "reviewer-guide.md"))
+
     def test_workflow_remains_read_only_and_actions_are_pinned(self):
         workflow = read(ROOT / ".github/workflows/framework.yml")
         self.assertRegex(workflow, r"(?m)^permissions:\n  contents: read\n\n")
         self.assertNotIn("pull_request_target", workflow)
-        actions = re.findall(r"(?m)^\s*-\s+uses:\s+(\S+)", workflow)
-        self.assertTrue(actions)
-        for action in actions:
-            self.assertTrue(re.fullmatch(r"actions/(checkout|setup-python)@[0-9a-f]{40}", action))
-        self.assertEqual(workflow.count("persist-credentials: false"),
-                         sum(a.startswith("actions/checkout@") for a in actions))
+        self.verify(check_actions, workflow)
         self.assertIn("python -m unittest discover -s tests", workflow)
         self.assertIn("node --test tests/test_account_analytics.cjs", workflow)
         self.assertIn("tests/account_browser_smoke.py", workflow)
-        self.assertEqual(workflow.count("tests/review_releases.py"), 1)
-        self.assertIn("github.event_name == 'workflow_dispatch'", workflow)
 
 
 if __name__ == "__main__":

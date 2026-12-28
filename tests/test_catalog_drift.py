@@ -5,10 +5,16 @@ import unittest
 
 try:
     from tests import review_releases as release
-    from tests.test_catalog_integration import SAFETY_FIELDS, check_recovery, check_routes, read, validate_catalog
+    from tests.test_catalog_integration import (
+        SAFETY_FIELDS, check_actions, check_examples, check_recovery, check_routes,
+        check_windows, read, validate_catalog,
+    )
 except ImportError:
     import review_releases as release
-    from test_catalog_integration import SAFETY_FIELDS, check_recovery, check_routes, read, validate_catalog
+    from test_catalog_integration import (
+        SAFETY_FIELDS, check_actions, check_examples, check_recovery, check_routes,
+        check_windows, read, validate_catalog,
+    )
 
 
 class CatalogDriftTests(unittest.TestCase):
@@ -20,11 +26,16 @@ class CatalogDriftTests(unittest.TestCase):
             "interactive_examples": [{"id": "first", "case_study_path": "one.md", "display_name": "One"}],
             "held_programs": [{"id": "second", "case_study_path": "two.md", "display_name": "Two"}],
         }
-        self.targets = {("sample", "v1"): {"fixtures/sample.zip": 100, "fixtures/sample.zip.sha256": 101},
-                        ("second", "v2"): {"fixtures/other.zip": 102, "fixtures/other.zip.sha256": 103}}
+        self.targets = {}
+        for i, name in enumerate(("sample", "second")):
+            self.targets[name, f"v{i + 1}"] = {
+                f"fixtures/{name}.zip{suffix}": release.Asset(
+                    100 + 2 * i + j, 12 + j, "sha256:" + str(j + 1) * 64, False)
+                for j, suffix in enumerate(("", ".sha256"))
+            }
 
     def test_ambiguous_values_are_rejected_without_echoing_input(self):
-        for raw in ('{"claim":{"n":2,"n":1}}', '{"claim":NaN}', '{"claim":Infinity}'):
+        for raw in ('{"claim":{"n":2,"n":1}}', '{"claim":NaN}', '{"claim":Infinity}', '{"claim":1e999}'):
             with self.assertRaises(ValueError) as caught:
                 release.decode(raw)
             self.assertNotIn("claim", str(caught.exception))
@@ -67,16 +78,70 @@ class CatalogDriftTests(unittest.TestCase):
     def test_release_inspection_ignores_old_assets_but_detects_replacement(self):
         targets = self.targets
         (_, tag), expected = next(iter(targets.items()))
-        files = [{"browser_download_url": url, "id": i, "name": url.rsplit("/", 1)[1],
-                  "state": "uploaded", "size": 12, "digest": "sha256:" + "0" * 64}
-                 for url, i in expected.items()]
-        example = {"draft": False, "tag_name": tag, "assets": files + [{"browser_download_url": "old.zip"}]}
+        files = [{"browser_download_url": url, "id": pin.identity, "name": url.rsplit("/", 1)[1],
+                  "state": "uploaded", "size": pin.size, "digest": pin.digest}
+                 for url, pin in expected.items()]
+        example = {"draft": False, "prerelease": False, "tag_name": tag,
+                   "assets": files + [{"browser_download_url": "old.zip"}]}
         release.compare_release(tag, expected, example)
         for changes in ({"assets": files[:-1]}, {"assets": files + files}, {"draft": True},
                         {"tag_name": "other"}, {"assets": [dict(files[0], id=1), *files[1:]]},
-                        {"assets": [dict(files[0], size=0), *files[1:]]}):
+                        {"prerelease": True}, {"assets": [dict(files[0], size=0), *files[1:]]},
+                        {"assets": [dict(files[0], size=13), files[1]]},
+                        {"assets": [dict(files[0], size=12.0), files[1]]},
+                        {"assets": [dict(files[0], digest=files[0]["digest"][:-1] + "a"), files[1]]},
+                        {"assets": [files[0], dict(files[1], digest=files[0]["digest"])]}):
             with self.assertRaises(ValueError):
                 release.compare_release(tag, expected, {**example, **changes})
+
+    def test_wrong_section_or_edition_breaks_sample_links(self):
+        data = release.decode(read(release.CATALOG))
+        page = read(release.CATALOG.parent / "evidence/reviewer-output-examples.md")
+        editions = [p["featured_reviewer_edition"] for p in data["projects"] if "featured_reviewer_edition" in p]
+        first, second = [item["example_path"].split("/")[-1] for item in editions]
+        swapped = page.replace(first, "swap.json").replace(second, first).replace("swap.json", second)
+        for broken in (swapped, page.replace(f'**{editions[0]["version"]}**', "**unknown**", 1)):
+            with self.assertRaisesRegex(ValueError, "sample|Sample"):
+                check_examples(data, broken)
+
+    def test_both_windows_files_are_required_and_paired_with_instructions(self):
+        data = release.decode(read(release.CATALOG))
+        page = read(release.CATALOG.parent / "reviewer-guide.md")
+        replay = data["supporting_demos"][0]
+        preview = next(p["public_companion_demo"] for p in data["projects"] if p["id"] == "gateway-env-updater")
+        for key in ("url", "download_url"):
+            a, b = replay[key], preview[key]
+            swapped = page.replace(a, "temporary").replace(b, a).replace("temporary", b)
+            with self.assertRaises(ValueError):
+                check_windows(data, swapped)
+        with self.assertRaises(ValueError):
+            check_windows(data, page.replace("Flag the conflict for review | 12", "Flag the conflict for review | 15"))
+        with self.assertRaises(ValueError):
+            release.public_releases({**data, "supporting_demos": []})
+        replay["url"] = replay["url"].replace("/blob/", "/blob/other/")
+        with self.assertRaises(ValueError):
+            release.public_releases(data)
+
+    def test_invalid_integrity_records_fail_before_requests(self):
+        data = release.decode(read(release.CATALOG))
+        replay = data["supporting_demos"][0]
+        for bad in ({"archive_asset_id": True}, {"checksum_bytes": -1}, {"prerelease": 0},
+                    {"archive_integrity": "sha256-abc"}, {"checksum_integrity": "sha256-" + "Z" * 43 + "="}):
+            with self.assertRaises(ValueError):
+                release.public_releases({**data, "supporting_demos": [{**replay, **bad}]})
+
+    def test_workflow_detects_named_unpinned_steps_and_wrong_branch(self):
+        workflow = read(release.ROOT / ".github/workflows/framework.yml")
+        for changed in (
+            workflow.replace("  workflow_dispatch:\n", ""),
+            workflow.replace(', "3.14"', ""),
+            workflow.replace("refs/heads/main", "refs/heads/other"),
+            workflow.replace("== '3.14'", "== '3.11'"),
+            workflow.replace("    steps:", "    permissions: write-all\n    steps:", 1),
+            workflow.replace("    steps:", "    steps:\n      - name: Other\n        uses: actions/checkout@main", 1),
+        ):
+            with self.assertRaises(ValueError):
+                check_actions(changed)
 
     def test_denial_stops_subsequent_reads(self):
         attempts = []

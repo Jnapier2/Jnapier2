@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.10",
+  "schema_version": "1.11",
   "classification": "public",
   "collection": "Professional Portfolio Programs",
   "publisher": "Gateway Information Group LLC",
@@ -55,7 +55,12 @@
         "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip",
         "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip.sha256",
         "archive_asset_id": 789533088,
-        "checksum_asset_id": 789533087
+        "checksum_asset_id": 789533087,
+        "prerelease": true,
+        "archive_bytes": 9930,
+        "archive_integrity": "sha256-cOf/z5xrghJJAYgc+pSNIbF/OLxGGPh1aV2MqLWRIX0=",
+        "checksum_bytes": 119,
+        "checksum_integrity": "sha256-TTAdYUOmDwHsoDJ4Pzp8Y49p7oGK31nuzG7M6TB16YU="
       },
       "featured_reviewer_edition": {
         "version": "1.0.1",
@@ -66,7 +71,12 @@
         "fixture_is_synthetic": true,
         "example_path": "professional-portfolio/evidence/data-contract-monitor-key-errors-report.json",
         "archive_asset_id": 927743196,
-        "checksum_asset_id": 927743504
+        "checksum_asset_id": 927743504,
+        "prerelease": false,
+        "archive_bytes": 11284,
+        "archive_integrity": "sha256-uRdYZkzdjuzBsfWFzDQE9iUTQSBAbGTXZyOXvch1Xf4=",
+        "checksum_bytes": 127,
+        "checksum_integrity": "sha256-T006EsUMWAvDEXJTEZRZjNCTMQ2W3IJA0xPISmuJFNg="
       },
       "historical_benchmark": {
         "version": "0.1.2",
@@ -160,7 +170,12 @@
         "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip",
         "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip.sha256",
         "archive_asset_id": 789533301,
-        "checksum_asset_id": 789533299
+        "checksum_asset_id": 789533299,
+        "prerelease": true,
+        "archive_bytes": 5698,
+        "archive_integrity": "sha256-b3AxV7GFSEJOEIbu0yZvmnFcJQ/OZJApJ/LtCTYI+Tw=",
+        "checksum_bytes": 113,
+        "checksum_integrity": "sha256-B4rhlhFj7oX34DEWqUfMS61kqyajHWTr/YTlAilAays="
       },
       "featured_reviewer_edition": {
         "version": "1.0.0",
@@ -171,7 +186,12 @@
         "fixture_is_synthetic": true,
         "example_path": "professional-portfolio/evidence/policy-navigator-reviewer-report.json",
         "archive_asset_id": 844339213,
-        "checksum_asset_id": 844339210
+        "checksum_asset_id": 844339210,
+        "prerelease": false,
+        "archive_bytes": 6869,
+        "archive_integrity": "sha256-7QEp6abrJGEjeLTQ7Nbkkt/7srKeDntd2g3WWSylXmo=",
+        "checksum_bytes": 122,
+        "checksum_integrity": "sha256-mVajY7muJ0JyUQffiiwiOsZarWgvOziKlooyXicT3TQ="
       }
     },
     {
@@ -207,7 +227,12 @@
         "download_url": "https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip",
         "sha256_url": "https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip.sha256",
         "archive_asset_id": 789621698,
-        "checksum_asset_id": 789621695
+        "checksum_asset_id": 789621695,
+        "prerelease": true,
+        "archive_bytes": 3843,
+        "archive_integrity": "sha256-58do4EIEpaaT8cGAiFdqwb2OEkgIhUc+RPEgl9CKSFI=",
+        "checksum_bytes": 121,
+        "checksum_integrity": "sha256-4IxJqr5VoSG0BaNRG9WHfFr++WvCkb96YzsJfPVStl0="
       }
     },
     {
@@ -334,7 +359,12 @@
         "download_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/configuration-change-preview-windows.zip",
         "sha256_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/configuration-change-preview-windows.zip.sha256",
         "archive_asset_id": 805509497,
-        "checksum_asset_id": 805509502
+        "checksum_asset_id": 805509502,
+        "prerelease": false,
+        "archive_bytes": 3879,
+        "archive_integrity": "sha256-tkMdujUqIBn4jEVuue1Gc+c4tJPYg0hgouRPLucMvnQ=",
+        "checksum_bytes": 107,
+        "checksum_integrity": "sha256-z2zJjVQbFrrWkmFIMnVtfV2PjRYcvUDbXXXKF7adAQs="
       },
       "public_deliverable_type": "case-study-documentation",
       "reviewed_date": "2026-10-31",
@@ -449,8 +479,28 @@
     "proprietary_implementation": false
   },
   "copyright": "Copyright © 2026 Gateway Information Group LLC. All rights reserved.",
-  "reviewed_date": "2026-12-23",
+  "reviewed_date": "2026-12-28",
   "evidence_scope": "Historical results apply to the named versions. Captured reports contain saved output. Interactive reviewer editions run with bundled examples.",
-  "previous_review_date": "2026-12-22",
-  "review_scope": "Project index, edition labels, links to evidence, release file identities and selected synthetic examples. Prior application checks retain their original dates and limits."
+  "previous_review_date": "2026-12-23",
+  "review_scope": "Navigation, public release files, links to worked examples and the distinction between interactive and captured results. Prior application checks retain their original dates and limits.",
+  "supporting_demos": [
+    {
+      "id": "evidence-reconciliation",
+      "display_name": "Evidence Reconciliation",
+      "guide_section": "reliable-automation",
+      "type": "offline-windows-demo",
+      "url": "https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/evidence-reconciliation/README.md",
+      "release_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28",
+      "download_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/evidence-reconciliation-windows.zip",
+      "sha256_url": "https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/evidence-reconciliation-windows.zip.sha256",
+      "scope": "Replay fictional events and flag conflicting totals without replacing the accepted value.",
+      "archive_asset_id": 805509496,
+      "checksum_asset_id": 805509498,
+      "prerelease": false,
+      "archive_bytes": 4835,
+      "archive_integrity": "sha256-CTjv2idNsvOZZ6IWfdHdG/K9TSxlc6SP0Hsb086h8R0=",
+      "checksum_bytes": 102,
+      "checksum_integrity": "sha256-i7KAdbfcy9/0le+7NcJp4asByeSGm0ijHVF7fHnsdz8="
+    }
+  ]
 }

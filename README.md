@@ -10,7 +10,7 @@ I build tools that help people decide which records to trust, what needs review,
 
 ## Start here
 
-Each featured project starts with a decision you can investigate on GitHub using fictional data. Follow a record, check a calculation or trace an approval directly on the page.
+Follow a record, check a calculation or trace an approval using fictional data. The [edition guide](PROJECT_FRAMEWORK.md#choose-an-edition) pairs each worked example with the files you can try.
 
 ### Featured projects
 
@@ -38,7 +38,7 @@ For either browser demo above, extract the ZIP and open `index.html`. The [revie
 - **[Gateway Directory](professional-portfolio/gateway-directory.md)** — Connects resource discovery with source evidence, access requirements, and practical next steps. Explore the public filters and matching JSON listings; implementation remains private.
 - **[Website Opportunity Scanner](professional-portfolio/website-opportunity-scanner.md)** — Turns public website pages into prioritized findings with supporting page evidence and practical next steps. Explore an illustrative report and hosted preview; implementation remains private.
 - **[Chicago Food Inspection Outcomes](https://github.com/Jnapier2/chicago-food-inspections-analysis)** — Reproducible analysis of public inspection records that keeps inspection outcomes distinct from facility-risk categories, supporting a more careful interpretation of the data. [Inspect the notebook and saved results](https://github.com/Jnapier2/chicago-food-inspections-analysis/blob/3c919b7e578069837de18d5537f1df0000ad1310/notebooks/chicago_food_inspections.ipynb).
-- **[Automation Reliability Case Studies](https://github.com/Jnapier2/automation-reliability-case-studies)** — Case studies on how automation handles interruptions, uncertain state, and recovery. Two offline demos show settings review and evidence reconciliation in action. [Try the Windows demos](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28).
+- **[Automation Reliability Case Studies](https://github.com/Jnapier2/automation-reliability-case-studies)** — A report arrives twice, then arrives again with a different total. [Follow the four decisions](professional-portfolio/reviewer-guide.md#reliable-automation) to see which value stands and which needs review. A second demo previews a settings change without applying it. [Try the Windows demos](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28).
 
 ## Automation and diagnostics
 
@@ -79,6 +79,6 @@ I am interested in analytics, data governance, information management, operation
 
 ## Availability and evidence
 
-Use the [edition guide](PROJECT_FRAMEWORK.md#choose-an-edition) to choose between interactive examples and saved reports. The [professional project index](professional-portfolio/README.md) lists source, demos and case studies. Synthetic results illustrate how the tools work. Historical checks apply to the versions listed. See each repository for licensing and usage terms.
+The [professional project index](professional-portfolio/README.md) lists source, demos and case studies. Synthetic results illustrate how the tools work. Historical checks apply to the versions listed. See each repository for licensing and usage terms.
 
 Copyright © 2026 Gateway Information Group LLC. All rights reserved.

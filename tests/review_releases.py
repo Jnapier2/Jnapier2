@@ -5,8 +5,11 @@ Copyright © 2026 Gateway Information Group LLC. All rights reserved.
 """
 from __future__ import annotations
 
+import base64
+from dataclasses import dataclass
 import http.client
 import json
+import math
 import re
 import sys
 import time
@@ -33,34 +36,93 @@ def invalid_number(_):
     raise ValueError("Non-finite JSON value.")
 
 
+def finite_number(value):
+    number = float(value)
+    if not math.isfinite(number):
+        invalid_number(value)
+    return number
+
+
 def decode(text):
-    return json.loads(text, object_pairs_hook=unique_fields, parse_constant=invalid_number)
+    return json.loads(text, object_pairs_hook=unique_fields, parse_constant=invalid_number,
+                      parse_float=finite_number)
+
+
+@dataclass(frozen=True)
+class Asset:
+    identity: int
+    size: int
+    digest: str
+    prerelease: bool
+
+
+def reviewed_asset(demo, slot):
+    identity = demo[slot + "_asset_id"]
+    size = demo[slot + "_bytes"]
+    integrity = demo[slot + "_integrity"]
+    prerelease = demo["prerelease"]
+    if (type(identity) is not int or identity <= 0 or type(size) is not int or size <= 0
+            or type(prerelease) is not bool or not isinstance(integrity, str)
+            or not re.fullmatch(r"sha256-[A-Za-z0-9+/]{43}=", integrity)):
+        raise ValueError("Invalid public file identity or integrity record.")
+    # Catalog uses SHA-256 integrity notation. GitHub returns the same digest in hex.
+    digest = base64.b64decode(integrity[7:], validate=True)
+    if base64.b64encode(digest).decode("ascii") != integrity[7:]:
+        raise ValueError("Noncanonical public digest.")
+    return Asset(identity, size, "sha256:" + digest.hex(), prerelease)
+
+
+def demos(catalog):
+    for project in catalog["projects"]:
+        for kind in ("reviewer_demo", "featured_reviewer_edition", "public_companion_demo"):
+            if kind not in project:
+                continue
+            demo = project[kind]
+            if kind == "public_companion_demo" and demo["type"] == "interactive-excel-workbook":
+                continue
+            yield demo
+    yield from catalog["supporting_demos"]
+
+
+def windows_demos(catalog):
+    extras = catalog["supporting_demos"]
+    if [item["id"] for item in extras] != ["evidence-reconciliation"]:
+        raise ValueError("Check the standalone replay identity.")
+    settings = next((item.get("public_companion_demo") for item in catalog["projects"]
+                     if item["id"] == "gateway-env-updater"), None)
+    if not settings or settings.get("release_url") != extras[0]["release_url"]:
+        raise ValueError("Both Windows demos must be present on the reviewed release.")
+    items = {"configuration-change-preview": settings, "evidence-reconciliation": extras[0]}
+    for slug, demo in items.items():
+        tag_url = demo["release_url"]
+        readme = tag_url.replace("/releases/tag/", "/blob/") + f"/demos/{slug}/README.md"
+        if (demo["type"] != "offline-windows-demo" or demo["url"] != readme
+                or not demo["download_url"].endswith(f"/{slug}-windows.zip")):
+            raise ValueError("Windows instructions and release file must share a tag and demo name.")
+    return items
 
 
 def public_releases(catalog):
+    windows_demos(catalog)
     releases = {}
     identities = set()
-    for project in catalog["projects"]:
-        for kind in ("reviewer_demo", "featured_reviewer_edition", "public_companion_demo"):
-            demo = project.get(kind)
-            if not demo or (kind == "public_companion_demo" and demo["type"] == "interactive-excel-workbook"):
-                continue
-            match = TAG_URL.fullmatch(demo["release_url"])
-            if not match or match[2] in (".", ".."):
-                raise ValueError("Invalid public release location.")
-            repo, tag = match.groups()
-            prefix = f"https://github.com/Jnapier2/{repo}/releases/download/{tag}/"
-            url = demo["download_url"]
-            if (not url.startswith(prefix) or not re.fullmatch(r"[\w.-]+\.zip", url[len(prefix):])
-                    or demo["sha256_url"] != url + ".sha256"):
-                raise ValueError("Mismatched release, download or checksum.")
-            expected = releases.setdefault((repo, tag), {})
-            for key, address in (("archive_asset_id", url), ("checksum_asset_id", url + ".sha256")):
-                identity = demo[key]
-                if type(identity) is not int or identity <= 0 or identity in identities or address in expected:
-                    raise ValueError("Missing or duplicate public asset identity.")
-                identities.add(identity)
-                expected[address] = identity
+    for demo in demos(catalog):
+        match = TAG_URL.fullmatch(demo["release_url"])
+        if not match or match[2] in (".", ".."):
+            raise ValueError("Invalid public release location.")
+        repo, tag = match.groups()
+        prefix = f"https://github.com/Jnapier2/{repo}/releases/download/{tag}/"
+        url = demo["download_url"]
+        if (not url.startswith(prefix) or not re.fullmatch(r"[a-zA-Z0-9_.-]+\.zip", url[len(prefix):])
+                or demo["sha256_url"] != url + ".sha256"):
+            raise ValueError("Mismatched release, download or checksum.")
+        expected = releases.setdefault((repo, tag), {})
+        for slot, address in (("archive", url), ("checksum", url + ".sha256")):
+            asset = reviewed_asset(demo, slot)
+            if asset.identity in identities or address in expected:
+                raise ValueError("Duplicate public asset identity.")
+            identities.add(asset.identity)
+            expected[address] = asset
     if not 0 < len(releases) <= MAX_RELEASES:
         raise ValueError("Check the number of catalog releases before requesting GitHub data.")
     return releases
@@ -75,10 +137,13 @@ def compare_release(tag, expected, release):
         address = asset["browser_download_url"]
         if address not in expected:
             continue
-        if (address in seen or asset.get("id") != expected[address] or asset.get("state") != "uploaded"
-                or asset.get("name") != address.rsplit("/", 1)[1] or asset.get("size", 0) <= 0
-                or not re.fullmatch(r"sha256:[a-f0-9]{64}", asset.get("digest") or "")):
-            raise ValueError("Reviewed file was replaced or has incomplete metadata.")
+        pin = expected[address]
+        if (address in seen or release.get("prerelease") is not pin.prerelease
+                or type(asset.get("id")) is not int or asset["id"] != pin.identity
+                or type(asset.get("size")) is not int or asset["size"] != pin.size
+                or asset.get("digest") != pin.digest or asset.get("state") != "uploaded"
+                or asset.get("name") != address.rsplit("/", 1)[1]):
+            raise ValueError("Reviewed file or release status changed.")
         seen.add(address)
     if seen != expected.keys():
         raise ValueError("Reviewed ZIP or checksum is missing.")
@@ -115,7 +180,7 @@ if __name__ == "__main__":
         catalog = decode(CATALOG.read_text(encoding="utf-8"))
         releases = public_releases(catalog)
         count = check(releases, read_release, time.sleep)
-    except (ValueError, KeyError, TypeError, AttributeError, OSError, http.client.HTTPException):
+    except (ValueError, OverflowError, RecursionError, KeyError, TypeError, AttributeError, OSError, http.client.HTTPException):
         sys.exit("Release review incomplete. Check public availability, quota and catalog asset identities. "
                  "No retry or update was attempted.")
     print(f"Verified metadata for {count} files across {len(releases)} public GitHub releases.")

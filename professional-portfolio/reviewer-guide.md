@@ -65,7 +65,20 @@ Open the [Operations Intelligence 0.4.1 offline report](https://github.com/Jnapi
 
 ## Reliable automation
 
-Open the instructions for [Evidence Reconciliation on Windows](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/evidence-reconciliation/README.md). With Python 3.11 or newer, run `python -I -B .\review.py` in the extracted demo folder. Compare the output with `sample-events.json`. The first report for `sample-A` records 12 units. Repeating 12 is a duplicate. A later report of 15 requires review and leaves the accepted value at 12. [Windows demo downloads and checksums](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28)
+**Should a repeated report change the accepted total?** In the fictional Windows example, sample A arrives three times. A duplicate should leave the count alone. A conflicting report should prompt a review.
+
+| Event | Reported units | Decision | Accepted units for this record |
+| --- | ---: | --- | ---: |
+| sample-A | 12 | Accept the first report | 12 |
+| sample-A | 12 | Ignore the duplicate | 12 |
+| sample-A | 15 | Flag the conflict for review | 12 |
+| sample-B | 4 | Accept the independent report | 4 |
+
+**Check the result yourself.** Extract [Evidence Reconciliation (Windows ZIP)](https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/evidence-reconciliation-windows.zip). In its folder, run `python -I -B .\review.py` with Python 3.11 or newer. Compare `sample-events.json` with the output. Only `sample-A` appears under `needs_review`. The demo keeps its state for one run. [Evidence Reconciliation instructions](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/evidence-reconciliation/README.md)
+
+**Try a settings change.** [Configuration Change Preview (Windows ZIP)](https://github.com/Jnapier2/automation-reliability-case-studies/releases/download/windows-demos-2026-11-28/configuration-change-preview-windows.zip) shows what would change if a job limit went from two to three. The protected execution mode stays off limits. [Check the preview instructions](https://github.com/Jnapier2/automation-reliability-case-studies/blob/windows-demos-2026-11-28/demos/configuration-change-preview/README.md) or [read the configuration case study](configuration-change-review.md#try-the-windows-preview).
+
+[Windows demo downloads and checksums](https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/windows-demos-2026-11-28)
 
 ## Verify a download
 
@@ -81,7 +94,7 @@ git hash-object --no-filters account-analyst-1.0.2.zip
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip'
 ```
 
-The check compares file bytes with the published checksum. Each case study records the scope of its software verification and the terms for evaluation.
+If the values differ, stop and check the filename and edition before opening the file. A match confirms the file agrees with the published checksum. Each case study records the scope of its software verification and the terms for evaluation.
 
 [Full program index](README.md) · [GitHub profile](../README.md)
 

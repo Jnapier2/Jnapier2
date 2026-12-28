@@ -1,5 +1,9 @@
 # Reliable Project Delivery Framework — Public Changelog
 
+## v1.10.0 — 2026-12-28
+
+The [edition guide](PROJECT_FRAMEWORK.md#choose-an-edition) pairs each download with a result you can inspect on GitHub. The [Windows example](professional-portfolio/reviewer-guide.md#reliable-automation) follows a repeated report through a conflicting update. File checks now compare the size, SHA-256 digest and publication status of both the ZIP and its checksum with the reviewed catalog.
+
 ## v1.9.0 — 2026-12-23
 
 The [edition guide](PROJECT_FRAMEWORK.md#choose-an-edition) connects each download to its case study and distinguishes interactive examples from captured results. The [review checklist](PROJECT_FRAMEWORK_CHECKLIST.md) now includes a worked comparison of a missing value with a recorded zero. The documentation version and application versions are independent.

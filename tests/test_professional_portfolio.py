@@ -337,7 +337,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.10")
+        self.assertEqual(metadata["schema_version"], "1.11")
         self.assertEqual(metadata["classification"], "public")
         items = [*metadata["projects"], *metadata["held_programs"]]
         ids = [item["id"] for item in items]
@@ -656,6 +656,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             ("professional-portfolio/memory-reliability.md",
              "automation-reliability-case-studies", "docs/diagnostic-archive-accountability.md"),
         )
+        revisions = {}
         for page, repository, artifact in evidence:
             with self.subTest(page=page, artifact=artifact):
                 links = MARKDOWN_LINK.findall((ROOT / page).read_text(encoding="utf-8"))
@@ -663,6 +664,9 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 matching = [link for link in links
                             if link.startswith(prefix) and link.endswith("/" + artifact)]
                 pattern = re.escape(prefix) + r"[a-f0-9]{40}/" + re.escape(artifact)
+                for url in matching:
+                    self.assertTrue(url == revisions.setdefault((repository, artifact), url),
+                                    "The same walkthrough points to different revisions.")
                 self.assertTrue(matching and all(re.fullmatch(pattern, link) for link in matching),
                                 "Expected evidence links pinned to an exact GitHub commit.")
 
