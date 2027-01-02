@@ -109,6 +109,20 @@
           "queue_remaining": 0
         }
       ]
+    },
+    "file_handling": {
+      "export": {
+        "folder_type": "Windows directory junction",
+        "target_before": "Empty",
+        "outcome": "Stopped",
+        "target_after": "Empty"
+      },
+      "ambiguous_records": {
+        "difference": "Capitalization only",
+        "same_file_on_windows": true,
+        "move": "Blocked",
+        "contents_unchanged": true
+      }
     }
   }
 }

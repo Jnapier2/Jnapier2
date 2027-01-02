@@ -62,8 +62,8 @@ PUBLIC_FILES = (
 # Pin each individually reviewed binary. A change to its contents or metadata
 # requires a fresh review. All other files still go through the text scanner.
 REVIEWED_BINARIES = {
-    "professional-portfolio/assets/recovery-review.png": "0a2017f9b170115ccef317861ee81fc4477106c2",
-    "professional-portfolio/downloads/recovery-review-1.0.0.zip": "9c626879fba1eded880b4e4a47db969084181eb4",
+    "professional-portfolio/assets/recovery-review.png": "7e54de85e8de2574cc5b8fe94f97c079925b0765",
+    "professional-portfolio/downloads/recovery-review-1.1.0.zip": "f053ba878aff2fcbcbffba2f6c9e6cf3c3626393",
     "professional-portfolio/downloads/account-analyst-1.0.2.zip": "8a52835fd2673a33c273762aa5b6025811eb5b6f",
     "games/assets/scam-the-scammer-home.jpg": "44a5505c0a6986a2449634546735368fe3db00c8",
     "professional-portfolio/assets/media-production-governance.png": "3ca490c17229b82583ccc96084bd5b7f4fb14a7f",
@@ -355,15 +355,33 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             self.assertIn("connect-src 'none'", bundle.read("index.html").decode())
             records = json.loads(bundle.read("cases.js").decode().split(" = ", 1)[1].strip().removesuffix(";"))
         self.assertEqual([item["label"] for item in records],
-                         ["Missing image", "Rename reversal", "File conflict", "Restart", "Recovery"])
+                         ["Missing image", "Rename reversal", "File conflict", "Restart", "Recovery",
+                          "Export location", "Duplicate names", "Different run"])
         self.assertEqual([item["options"][item["answer"]] for item in records],
                          ["Fetch only the missing image", "Undo the filename change",
-                          "Stop and preserve the replacement", "Keep it open", "Move it to history"])
+                          "Stop and preserve the replacement", "Keep it open", "Move it to history",
+                          "Stop the export", "Pause and reconcile the records", "Keep it open"])
         self.assertIn(data["media_tagger"]["after_edit"]["filename"], str(records[1]["evidence"]))
         image = data["image_collection"]
         self.assertIn(image["test_build"], page)
         self.assertEqual(image["update"], dict(initial_saved=2, removed=1, fetched_on_update=1,
                                                skipped_on_update=1))
+        handling = image["file_handling"]
+        export = handling["export"]
+        self.assertEqual(export, dict(folder_type="Windows directory junction", target_before="Empty",
+                                      outcome="Stopped", target_after="Empty"))
+        self.assertIn(export["folder_type"], str(records[5]["evidence"]))
+        self.assertIn("The export stopped and the target folder stayed empty.", page)
+        self.assertEqual(handling["ambiguous_records"], dict(difference="Capitalization only",
+                         same_file_on_windows=True, move="Blocked", contents_unchanged=True))
+        first, second, _ = (value for _, value in records[6]["evidence"])
+        self.assertNotEqual(first, second)
+        self.assertEqual(first.casefold(), second.casefold())
+        other, = (r for r in data["incident_review"]["observations"]
+                  if r["example"] == records[7]["label"])
+        self.assertEqual(other["observed"], "Open")
+        self.assertEqual(manifest["date"], demo["reviewed_date"])
+        self.assertIn("Review differences", page)
         queue = image["queue"]
         self.assertCountEqual([r["condition"] for r in queue["runs"]],
                               ["Standard run", "Competing disk writes", "Delayed writes"])

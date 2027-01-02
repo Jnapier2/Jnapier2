@@ -22,7 +22,7 @@ Follow a record, check a calculation or trace an approval using fictional data. 
 
 For either browser demo above, extract the ZIP and open `index.html`. The [reviewer guide](professional-portfolio/reviewer-guide.md) also covers [policy citations](professional-portfolio/evidence/reviewer-output-examples.md#policy-navigator) and [backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
-**Recovery in practice** · [Try Recovery Review 1.0.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.0.0.zip) or [inspect the results on GitHub](professional-portfolio/evidence/recovery-decisions.md). Decide how to restore a missing image, when to stop a rename and whether a restarted job still needs attention.
+**Recovery in practice** · [Try Recovery Review 1.1.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.1.0.zip) or [inspect the results on GitHub](professional-portfolio/evidence/recovery-decisions.md). A support report points to the wrong folder. A file has changed since review. Decide when to proceed and when to protect the original.
 
 **Browse by area** · [Governance and operations](README.md#data-governance-and-operations) · [Analysis](README.md#data-and-analysis) · [Automation](README.md#automation-and-diagnostics) · [Media](README.md#media-and-utility-tools) · [Games](README.md#games-and-interactive-projects) · [Financial learning](README.md#financial-learning-tools)
 

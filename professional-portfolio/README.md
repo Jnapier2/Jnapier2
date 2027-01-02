@@ -6,7 +6,7 @@ This collection shows how I translate business and information-management challe
 
 [Open the reviewer guide](reviewer-guide.md) for a specific report, notebook, or demo and what to look for in it. To start without a download, [follow a policy citation](evidence/reviewer-output-examples.md#policy-navigator) or [compare three backlog scenarios](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
-[What counts as recovery?](evidence/recovery-decisions.md) Review missing files, conflicting edits and incident reports. [Try Recovery Review 1.0.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.0.0.zip) to compare your decisions with recorded results.
+[What counts as recovery?](evidence/recovery-decisions.md) Review redirected exports, conflicting edits and incident reports. [Try Recovery Review 1.1.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.1.0.zip) to compare your decisions with recorded results.
 
 ## Explore the programs
 

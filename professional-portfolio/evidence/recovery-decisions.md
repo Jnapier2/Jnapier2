@@ -6,9 +6,19 @@ One file goes missing from a collection. A colleague replaces a file just before
 
 ## Try the decisions
 
-[Try Recovery Review 1.0.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.0.0.zip). Extract the ZIP, open `index.html` and choose an action in each case. Compare it with the recorded result, then try the alternative. The exercise uses fictional data and runs offline. It never contacts a service or changes your files.
+[Try Recovery Review 1.1.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.1.0.zip). Extract the ZIP, open `index.html` and choose an action in each case. Use **Review differences** to return to decisions that differed from the recorded results. Change an answer to compare the alternatives. The exercise uses fictional data and runs offline. It never contacts a service or changes your files.
 
-![Recovery Review showing how an update retrieved one missing image and skipped the existing copy](../assets/recovery-review.png)
+![Recovery Review showing the decision to stop an export when the destination points elsewhere](../assets/recovery-review.png)
+
+## Should the export proceed?
+
+A support analyst needs a diagnostic report. The folder has the expected name, but it opens somewhere else. Saving the report there could put it in the wrong hands.
+
+In a Windows test of Image Downloader 2026.10.05.5, the export folder was a directory junction pointing to an empty test folder. **The export stopped and the target folder stayed empty.** The analyst could check the destination before trying again.
+
+A separate check tested a conflict in the file inventory. Two records differed only in capitalization. Windows identified them as the same file. The move stopped and the original contents stayed intact.
+
+Both examples used synthetic data on January 2, 2027. The folder test covers a Windows directory junction only. The names in the duplicate records example are illustrative.
 
 ## What if an image goes missing?
 
