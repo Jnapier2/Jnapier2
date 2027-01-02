@@ -88,6 +88,14 @@ Open the [Operations Intelligence 0.4.1 offline report](https://github.com/Jnapi
 git hash-object --no-filters account-analyst-1.0.2.zip
 ```
 
+**Check a release offline.** From a trusted copy of this repository, use Python 3.11 or later to [verify a ZIP and its checksum](../tests/review_download.py). Save both files locally with their original names. Use a folder outside shared drives and cloud sync. If the pair is in your local Downloads folder, run this in PowerShell from the repository root.
+
+```powershell
+python -B tests/review_download.py "$HOME/Downloads/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip"
+```
+
+A match identifies the repository and release tag. The check compares both files with the catalog and reads the ZIP members without extracting or running them. It does not test the application or scan for malware.
+
 **For demos on GitHub Releases**, download the ZIP linked in the case study and its matching `.sha256` file. For the captured 0.4.1 reports, choose the filenames ending in `_docs.1.zip` and `_docs.1.zip.sha256`. Earlier files share the release page. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
 
 ```powershell

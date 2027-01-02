@@ -489,7 +489,7 @@
   "reviewed_date": "2027-01-02",
   "evidence_scope": "Historical results apply to the named versions. Captured reports contain saved output. Interactive reviewer editions run with bundled examples.",
   "previous_review_date": "2026-12-28",
-  "review_scope": "Public edition coverage, reader navigation, workbook scenarios and the backlog chart. Application checks retain their original dates and limits.",
+  "review_scope": "Public edition coverage, local download checks, reader navigation, workbook scenarios and the backlog chart. Application checks retain their original dates and limits.",
   "supporting_demos": [
     {
       "id": "evidence-reconciliation",

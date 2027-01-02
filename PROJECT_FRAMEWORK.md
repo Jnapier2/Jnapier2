@@ -1,10 +1,12 @@
 # Reliable Project Delivery Framework
 
-**Public edition:** v1.11.0 · **Type:** Documentation
+**Public edition:** v1.12.0 · **Type:** Documentation
 
 A reviewer should be able to trace a decision from an input to a result and see where the evidence ends. Start with a case study, then choose a file if you want to try the example.
 
 ## Choose an edition
+
+Already have a download? [Check its edition offline](professional-portfolio/reviewer-guide.md#verify-a-download) before opening the demo.
 
 You can inspect each decision on GitHub before downloading anything. All examples use fictional records. To try a browser demo, extract the ZIP and open `index.html`. GitHub labels the 0.4.1 reports as prereleases. They show saved results and cannot run a new analysis.
 

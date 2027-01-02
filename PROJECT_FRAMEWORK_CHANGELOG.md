@@ -1,5 +1,9 @@
 # Reliable Project Delivery Framework — Public Changelog
 
+## v1.12.0 — 2027-01-02
+
+The [download check](professional-portfolio/reviewer-guide.md#verify-a-download) compares the ZIP and checksum you saved with the reviewed catalog. It identifies the matching release and checks archive members offline. The [release check](PROJECT_FRAMEWORK_CHECKLIST.md#check-the-release-files) still checks GitHub’s current file records.
+
 ## v1.11.0 — 2027-01-02
 
 The [backlog chart](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) shows how much uncertainty remains when capacity increases. The [invoice example](professional-portfolio/media-production-governance.md#reconcile-a-dubbing-invoice) pairs each change with its effect on the production line and campaign. The release check flags missing editions before looking up the files on GitHub.

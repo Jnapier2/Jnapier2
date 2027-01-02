@@ -1,6 +1,6 @@
 # Portfolio Review Checklist
 
-**Public edition:** v1.11.0
+**Public edition:** v1.12.0
 
 - [ ] The project identifies its audience and practical purpose.
 - [ ] A reviewer can find the stated source, demonstration, report, or case study.
@@ -10,6 +10,10 @@
 - [ ] The [download and checksum](professional-portfolio/reviewer-guide.md#verify-a-download) match the selected file.
 - [ ] Setup instructions and relevant usage restrictions are available.
 - [ ] Rights, attribution, and source availability are clear.
+
+## Check the files you downloaded
+
+Use the [offline check](professional-portfolio/reviewer-guide.md#verify-a-download) to match a demo ZIP and its checksum against this repository. A matching pair confirms which edition you have, even if a release page lists several downloads. The check reads the archive without extracting or running the demo.
 
 ## Check the release files
 
