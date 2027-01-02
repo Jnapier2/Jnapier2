@@ -4,19 +4,19 @@
 
 Data Contract Monitor helps teams identify unreliable data before it reaches a report, model, or operating process. It translates readable business expectations into repeatable checks for schema changes, invalid values, stale records, duplicate keys, broken references, and unreviewed sensitive fields.
 
-Start with the [Interactive Reviewer Edition 1.0.1 ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1)
+Start with the [Public Edition 0.4.1 ZIP](https://github.com/Jnapier2/data-contract-monitor/releases/download/public-edition-v0.4.1/Data-Contract-Monitor-Public-Edition-0.4.1.zip) · [Release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/public-edition-v0.4.1)
 
-Run checks on the bundled fictional orders and download the findings. You can also [compare the four outcomes](evidence/reviewer-output-examples.md#data-contract-monitor) or [read a saved validation report (JSON)](evidence/data-contract-monitor-key-errors-report.json). The captured 0.4.1 reports show the earlier Windows evidence.
+Extract the ZIP and open `index.html`. Run **Missing and duplicate order IDs**, then choose **Correct sample and recheck**. Review the rules that cleared and download the result without the raw order values. You can also [compare the four outcomes](evidence/reviewer-output-examples.md#data-contract-monitor) or [read a saved validation report (JSON)](evidence/data-contract-monitor-key-errors-report.json).
 
 [Captured 0.4.1 reports](https://github.com/Jnapier2/data-contract-monitor/releases/download/v0.4.1-reviewer-demo/Data_Contract_Monitor_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/v0.4.1-reviewer-demo) · [Historical 0.3.4 release record](https://github.com/Jnapier2/data-contract-monitor/releases/tag/v0.3.4)
 
-The 0.4.1 reviewer demo lets you compare two captured results on fictional orders. Read the failing report to see how it separates key errors, freshness issues, and a privacy warning. Extract the ZIP and open `index.html` to inspect the saved results.
+The separate report ZIP preserves the November 14, 2026 results for a wider contract. The Public Edition also includes these records. Filter the failing run by severity to see how a missing value can trigger more than one rule.
 
 Use the interactive edition for hands-on portfolio review. The historical v0.3.4 source and application ZIP have dependency pins affected by published advisories. [Archived release and dependency guidance](https://github.com/Jnapier2/data-contract-monitor#inspect-validation-evidence)
 
 ## What you can run
 
-The interactive ZIP checks bundled fictional orders. Select a scenario, run the checks and export the findings. It has no file upload. The 0.4.1 ZIP contains saved results for inspection.
+The Public Edition runs offline with bundled fictional orders. Try the stale order to see how a one-second correction brings it to the 48-hour limit. Changes stay in the current tab. The demo does not accept file uploads.
 
 ## Historical application capabilities
 

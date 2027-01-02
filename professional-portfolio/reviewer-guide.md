@@ -47,11 +47,11 @@ Follow the assigned owner in **Work Queues**, then look for the business calenda
 
 ## Data quality
 
-Open the [Data Contract Monitor Interactive Reviewer Edition](https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. Compare the [saved order report](evidence/reviewer-output-examples.md#data-contract-monitor) with your result. Row 3 has no ID and rows 1 and 2 share an ID. Try the freshness and privacy scenarios, then download the current report as JSON. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1)
+Open the [Data Contract Monitor Public Edition 0.4.1](https://github.com/Jnapier2/data-contract-monitor/releases/download/public-edition-v0.4.1/Data-Contract-Monitor-Public-Edition-0.4.1.zip). Extract the ZIP and open `index.html`. Run **Clean orders**, then **Missing and duplicate order IDs**. Compare the [saved order report](evidence/reviewer-output-examples.md#data-contract-monitor) with your result. Row 3 has no ID and rows 1 and 2 share an ID. Select **Correct sample and recheck**. Confirm both rules clear and download the corrected JSON. The separate recorded findings below the orders table illustrate a wider contract. [Data Contract Monitor case study](data-contract-monitor.md) · [Data Contract Monitor release notes and checksum](https://github.com/Jnapier2/data-contract-monitor/releases/tag/public-edition-v0.4.1)
 
 ## Policy and governance
 
-Open the [Policy Navigator Interactive Reviewer Edition](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip). Extract the ZIP and open `index.html`. Review **Who can review a vendor's security evidence?** as **Employee**, then as **Security reviewer**. Look for a withheld answer in the first review and a citation you can follow in the second. In the **Administrator** scenario, download the current decision as JSON and compare it with the [saved Administrator decision](evidence/reviewer-output-examples.md#policy-navigator). Look for *Vendor Evidence Handling*, version 2.0, section 3. [Policy Navigator case study](policy-procedure-navigator.md) · [Policy Navigator release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
+Open the [Policy Navigator Public Edition 0.4.1](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/public-edition-v0.4.1/Policy-Navigator-Public-Edition-0.4.1.zip). Extract the ZIP and open `index.html`. Review **Who can review a vendor's security evidence?** as **Employee**, then as **Security reviewer**. Compare the decision cards. The employee receives no answer, while the security reviewer can follow a citation but cannot export the decision. In the **Administrator** scenario, download the current decision as JSON and compare it with the [saved Administrator decision](evidence/reviewer-output-examples.md#policy-navigator). Look for *Vendor Evidence Handling*, version 2.0, section 3. [Policy Navigator case study](policy-procedure-navigator.md) · [Policy Navigator release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/public-edition-v0.4.1)
 
 ## Analytics
 
@@ -91,7 +91,7 @@ git hash-object --no-filters account-analyst-1.0.2.zip
 **Check a release offline.** From a trusted copy of this repository, use Python 3.11 or later to [verify a ZIP and its checksum](../tests/review_download.py). Save both files locally with their original names. Use a folder outside shared drives and cloud sync. If the pair is in your local Downloads folder, run this in PowerShell from the repository root.
 
 ```powershell
-python -B tests/review_download.py "$HOME/Downloads/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip"
+python -B tests/review_download.py "$HOME/Downloads/Data-Contract-Monitor-Public-Edition-0.4.1.zip"
 ```
 
 A match identifies the repository and release tag. The check compares both files with the catalog and reads the ZIP members without extracting or running them. It does not test the application or scan for malware.
@@ -99,7 +99,7 @@ A match identifies the repository and release tag. The check compares both files
 **For demos on GitHub Releases**, download the ZIP linked in the case study and its matching `.sha256` file. For the captured 0.4.1 reports, choose the filenames ending in `_docs.1.zip` and `_docs.1.zip.sha256`. Earlier files share the release page. Compare the first value in the sidecar with the PowerShell output. For example, run this from the Data Contract Monitor download folder.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Data-Contract-Monitor-Public-Edition-0.4.1.zip'
 ```
 
 If the values differ, stop and check the filename and edition before opening the file. A match confirms the file agrees with the published checksum. Each case study records the scope of its software verification and the terms for evaluation.

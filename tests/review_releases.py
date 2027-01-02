@@ -99,12 +99,18 @@ def demos(catalog):
             seen.add(role)
             if kind != "public_companion_demo":
                 tag = ("v" + demo["version"] + "-reviewer-demo" if kind == "reviewer_demo"
-                       else "reviewer-edition-v" + demo["version"])
+                       else "public-edition-v" + demo["version"])
                 repository = "https://github.com/Jnapier2/" + project["id"]
                 if (project["repository_url"] != repository
                         or demo["release_url"] != repository + "/releases/tag/" + tag
                         or demo["fixture_is_synthetic"] is not True):
                     raise ValueError("Project, edition and release tag disagree.")
+            if kind == "featured_reviewer_edition":
+                captured = project.get("reviewer_demo", {})
+                if (demo["type"] != "runnable offline public edition"
+                        or demo["prerelease"] is not False
+                        or demo["version"] != captured.get("version")):
+                    raise ValueError("Check the public edition version, release status and recorded evidence.")
             yield demo
     if seen != REQUIRED_EDITIONS:
         raise ValueError("A reviewed edition is missing from the catalog.")

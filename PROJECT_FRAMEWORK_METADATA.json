@@ -1,7 +1,7 @@
 {
   "asset_id": "GIG-RPDF-PUBLIC",
   "canonical_name": "Reliable Project Delivery Framework",
-  "public_version": "1.12.0",
+  "public_version": "1.13.0",
   "status": "current",
   "classification": "public",
   "artifact_type": "documentation-overview",
@@ -44,7 +44,7 @@
   "edition_guide": {
     "catalog": "professional-portfolio/SHOWCASE_METADATA.json",
     "section": "choose-an-edition",
-    "catalog_schema": "1.12",
+    "catalog_schema": "1.13",
     "updated": "2027-01-02"
   }
 }

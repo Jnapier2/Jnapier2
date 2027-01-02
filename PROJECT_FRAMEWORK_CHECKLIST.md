@@ -1,6 +1,6 @@
 # Portfolio Review Checklist
 
-**Public edition:** v1.12.0
+**Public edition:** v1.13.0
 
 - [ ] The project identifies its audience and practical purpose.
 - [ ] A reviewer can find the stated source, demonstration, report, or case study.
@@ -23,6 +23,8 @@ An incomplete check can mean GitHub was unavailable or a file changed. Verify th
 
 ## Check a result against its inputs
 
+- [Recheck sample orders](professional-portfolio/reviewer-guide.md#data-quality). Which rows change after you restore distinct order IDs?
+- [Compare the simulated roles](professional-portfolio/reviewer-guide.md#policy-and-governance). Who can see a cited answer, and who can export it?
 - [Compare the planning intervals](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios). Which scenario puts even the low end above the starting backlog?
 - [Reconcile a dubbing invoice](professional-portfolio/media-production-governance.md#reconcile-a-dubbing-invoice). Which change actually frees up funds for the campaign?
 

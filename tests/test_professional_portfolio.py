@@ -353,7 +353,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.12")
+        self.assertEqual(metadata["schema_version"], "1.13")
         self.assertEqual(metadata["classification"], "public")
         items = [*metadata["projects"], *metadata["held_programs"]]
         ids = [item["id"] for item in items]
@@ -449,12 +449,14 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 if project_id in REVIEWER_PACKAGE_NAMES:
                     featured = project["featured_reviewer_edition"]
                     version = featured["version"]
-                    self.assertRegex(version, r"^[1-9]\d*\.\d+\.\d+$")
-                    self.assertEqual(featured["type"], "runnable offline reviewer edition")
+                    self.assertEqual(version, demo["version"])
+                    self.assertEqual(version, "0.4.1")
+                    self.assertIs(featured["prerelease"], False)
+                    self.assertEqual(featured["type"], "runnable offline public edition")
                     self.assertIs(featured["fixture_is_synthetic"], True)
                     release_base = f'{project["repository_url"]}/releases'
-                    tag = f"reviewer-edition-v{version}"
-                    archive = f"{REVIEWER_PACKAGE_NAMES[project_id]}-Interactive-Reviewer-Edition-{version}.zip"
+                    tag = f"public-edition-v{version}"
+                    archive = f"{REVIEWER_PACKAGE_NAMES[project_id]}-Public-Edition-{version}.zip"
                     self.assertTrue(featured["release_url"] == f"{release_base}/tag/{tag}",
                                     "Featured edition release URL differs from the expected tag.")
                     self.assertTrue(featured["download_url"] == f"{release_base}/download/{tag}/{archive}",
@@ -474,7 +476,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                         for links in linked_rows:
                             downloads = {
                                 link for link in links
-                                if "/releases/download/" in link and ("-reviewer-demo/" in link or "/reviewer-edition-v" in link)
+                                if "/releases/download/" in link
                             }
                             self.assertTrue(downloads == {featured["download_url"]},
                                             "Reviewer page must link to its project's featured download.")
@@ -601,11 +603,15 @@ class ProfessionalPortfolioTests(unittest.TestCase):
     def test_data_contract_output_matches_reviewed_example(self) -> None:
         version, report = self.reviewer_output("data-contract-monitor")
         self.assertEqual(set(report), {
-            "project", "reviewerEdition", "synthetic", "scenario", "referenceTimeUtc",
+            "project", "version", "edition", "corrected", "resolvedRules",
+            "synthetic", "scenario", "referenceTimeUtc",
             "maxAgeHours", "rowsChecked", "outcome", "errors", "warnings", "findings",
         })
         self.assertEqual(report["project"], "Data Contract Monitor")
-        self.assertEqual(report["reviewerEdition"], version)
+        self.assertEqual(report["version"], version)
+        self.assertEqual(report["edition"], "Public Edition")
+        self.assertIs(report["corrected"], False)
+        self.assertEqual(report["resolvedRules"], [])
         self.assertIs(report["synthetic"], True)
         self.assertEqual(report["scenario"], "key-errors")
         self.assertEqual(report["outcome"], "failed")
@@ -625,9 +631,10 @@ class ProfessionalPortfolioTests(unittest.TestCase):
 
     def test_policy_output_matches_reviewed_example(self) -> None:
         version, report = self.reviewer_output("policy-procedure-navigator")
-        self.assertEqual(set(report), {"project", "edition", "synthetic", "decision"})
+        self.assertEqual(set(report), {"project", "edition", "version", "synthetic", "decision"})
         self.assertEqual(report["project"], "Policy Navigator")
-        self.assertEqual(report["edition"], version)
+        self.assertEqual(report["edition"], "Public Edition")
+        self.assertEqual(report["version"], version)
         self.assertIs(report["synthetic"], True)
         decision = report["decision"]
         self.assertEqual(set(decision), {"questionId", "question", "role", "status", "answer", "citations"})

@@ -1,6 +1,7 @@
 {
   "project": "Policy Navigator",
-  "edition": "1.0.0",
+  "edition": "Public Edition",
+  "version": "0.4.1",
   "synthetic": true,
   "decision": {
     "questionId": "evidence-access",

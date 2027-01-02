@@ -139,6 +139,16 @@ class CatalogDriftTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "edition and release tag"):
             release.public_releases(data)
 
+    def test_saved_reports_cannot_replace_the_public_edition_at_the_same_version(self):
+        data = release.decode(read(release.CATALOG))
+        project = next(p for p in data["projects"] if p["id"] == "data-contract-monitor")
+        edition = project["featured_reviewer_edition"]
+        for broken in (project["reviewer_demo"], dict(edition, prerelease=True),
+                       dict(edition, type=project["reviewer_demo"]["type"])):
+            project["featured_reviewer_edition"] = broken
+            with self.assertRaises(ValueError):
+                release.public_releases(data)
+
     def test_duplicate_editions_and_mislabeled_fixtures_are_rejected(self):
         data = release.decode(read(release.CATALOG))
         item = next(p for p in data["projects"] if p["id"] == "operations-intelligence-platform")

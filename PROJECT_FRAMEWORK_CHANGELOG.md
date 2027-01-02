@@ -1,5 +1,9 @@
 # Reliable Project Delivery Framework — Public Changelog
 
+## v1.13.0 — 2027-01-02
+
+The [Public Edition demos](PROJECT_FRAMEWORK.md#choose-an-edition) pair interactive examples with separately recorded findings. Reviewers can correct sample orders, compare simulated policy decisions and [inspect both JSON outputs](professional-portfolio/evidence/reviewer-output-examples.md) on GitHub.
+
 ## v1.12.0 — 2027-01-02
 
 The [download check](professional-portfolio/reviewer-guide.md#verify-a-download) compares the ZIP and checksum you saved with the reviewed catalog. It identifies the matching release and checks archive members offline. The [release check](PROJECT_FRAMEWORK_CHECKLIST.md#check-the-release-files) still checks GitHub’s current file records.

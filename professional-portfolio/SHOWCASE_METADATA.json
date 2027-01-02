@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.12",
+  "schema_version": "1.13",
   "classification": "public",
   "collection": "Professional Portfolio Programs",
   "publisher": "Gateway Information Group LLC",
@@ -63,26 +63,26 @@
         "checksum_integrity": "sha256-TTAdYUOmDwHsoDJ4Pzp8Y49p7oGK31nuzG7M6TB16YU="
       },
       "featured_reviewer_edition": {
-        "version": "1.0.1",
-        "type": "runnable offline reviewer edition",
-        "release_url": "https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1",
-        "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip",
-        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/reviewer-edition-v1.0.1/Data-Contract-Monitor-Interactive-Reviewer-Edition-1.0.1.zip.sha256",
+        "version": "0.4.1",
+        "type": "runnable offline public edition",
+        "release_url": "https://github.com/Jnapier2/data-contract-monitor/releases/tag/public-edition-v0.4.1",
+        "download_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/public-edition-v0.4.1/Data-Contract-Monitor-Public-Edition-0.4.1.zip",
+        "sha256_url": "https://github.com/Jnapier2/data-contract-monitor/releases/download/public-edition-v0.4.1/Data-Contract-Monitor-Public-Edition-0.4.1.zip.sha256",
         "fixture_is_synthetic": true,
         "example_path": "professional-portfolio/evidence/data-contract-monitor-key-errors-report.json",
-        "archive_asset_id": 927743196,
-        "checksum_asset_id": 927743504,
+        "archive_asset_id": 988819478,
+        "checksum_asset_id": 988819681,
         "prerelease": false,
-        "archive_bytes": 11284,
-        "archive_integrity": "sha256-uRdYZkzdjuzBsfWFzDQE9iUTQSBAbGTXZyOXvch1Xf4=",
-        "checksum_bytes": 127,
-        "checksum_integrity": "sha256-T006EsUMWAvDEXJTEZRZjNCTMQ2W3IJA0xPISmuJFNg="
+        "archive_bytes": 14675,
+        "archive_integrity": "sha256-L3LFkLTuQbrre0c7SysaCnugHqCaaSWms2o3CQu38sQ=",
+        "checksum_bytes": 113,
+        "checksum_integrity": "sha256-LRBOxvbxbZRY0wodaTMrLA9OgHoOtDWR3jq7nsozG/Q="
       },
       "historical_benchmark": {
         "version": "0.1.2",
         "evidence_path": "professional-portfolio/evidence/data-contract-monitor-benchmark-review.json"
       },
-      "source_status": "Historical source for inspection only. Dependency advisories affect the 0.3.4 application. Use the interactive reviewer edition for hands-on evaluation."
+      "source_status": "Historical source for inspection only. Dependency advisories affect the 0.3.4 application. Use the Public Edition for hands-on evaluation."
     },
     {
       "id": "data-governance-lineage-portal",
@@ -178,20 +178,20 @@
         "checksum_integrity": "sha256-B4rhlhFj7oX34DEWqUfMS61kqyajHWTr/YTlAilAays="
       },
       "featured_reviewer_edition": {
-        "version": "1.0.0",
-        "type": "runnable offline reviewer edition",
-        "release_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0",
-        "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip",
-        "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip.sha256",
+        "version": "0.4.1",
+        "type": "runnable offline public edition",
+        "release_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/public-edition-v0.4.1",
+        "download_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/public-edition-v0.4.1/Policy-Navigator-Public-Edition-0.4.1.zip",
+        "sha256_url": "https://github.com/Jnapier2/policy-procedure-navigator/releases/download/public-edition-v0.4.1/Policy-Navigator-Public-Edition-0.4.1.zip.sha256",
         "fixture_is_synthetic": true,
         "example_path": "professional-portfolio/evidence/policy-navigator-reviewer-report.json",
-        "archive_asset_id": 844339213,
-        "checksum_asset_id": 844339210,
+        "archive_asset_id": 988820664,
+        "checksum_asset_id": 988820915,
         "prerelease": false,
-        "archive_bytes": 6869,
-        "archive_integrity": "sha256-7QEp6abrJGEjeLTQ7Nbkkt/7srKeDntd2g3WWSylXmo=",
-        "checksum_bytes": 122,
-        "checksum_integrity": "sha256-mVajY7muJ0JyUQffiiwiOsZarWgvOziKlooyXicT3TQ="
+        "archive_bytes": 9608,
+        "archive_integrity": "sha256-1GxHhAp3JS/YjlqIV8YrBbd26x9Q9VXP4Rk5nbp9NFc=",
+        "checksum_bytes": 108,
+        "checksum_integrity": "sha256-RwFwZwIIEvrRf4ebS6dm31YQJJLI0XxFh25WPfDRjYw="
       }
     },
     {
@@ -487,9 +487,9 @@
   },
   "copyright": "Copyright © 2026 Gateway Information Group LLC. All rights reserved.",
   "reviewed_date": "2027-01-02",
-  "evidence_scope": "Historical results apply to the named versions. Captured reports contain saved output. Interactive reviewer editions run with bundled examples.",
+  "evidence_scope": "Historical results apply to their named versions. Public Editions run bundled examples offline and display a separate set of recorded results. Captured report ZIPs contain saved output only.",
   "previous_review_date": "2026-12-28",
-  "review_scope": "Public edition coverage, local download checks, reader navigation, workbook scenarios and the backlog chart. Application checks retain their original dates and limits.",
+  "review_scope": "Data Contract Monitor and Policy Navigator Public Editions, Windows browser downloads, sample reports, edition links and file checks. Historical application checks retain their original dates and limits.",
   "supporting_demos": [
     {
       "id": "evidence-reconciliation",

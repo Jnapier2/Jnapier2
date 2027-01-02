@@ -4,17 +4,17 @@
 
 Policy and Procedure Navigator helps people locate relevant policy material, understand its supporting evidence, and take a controlled next step. It combines cited answers with permission checks, document-status checks, and structured follow-up when the available material cannot support a reliable conclusion.
 
-Start with the [Interactive Reviewer Edition 1.0.0 ZIP](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip) · [Release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
+Start with the [Public Edition 0.4.1 ZIP](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/public-edition-v0.4.1/Policy-Navigator-Public-Edition-0.4.1.zip) · [Release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/public-edition-v0.4.1)
 
-Try a fictional question, follow its citations, and compare simulated role outcomes. The Administrator scenario unlocks a local decision download. You can also [compare the roles on GitHub](evidence/reviewer-output-examples.md#policy-navigator) or [read a saved Administrator decision (JSON)](evidence/policy-navigator-reviewer-report.json).
+Extract the ZIP and open `index.html`. Review a fictional question to compare all three roles side by side. Follow a citation to its section or try the retention question to see when the evidence runs out. You can also [compare the roles on GitHub](evidence/reviewer-output-examples.md#policy-navigator) or [read a saved Administrator decision (JSON)](evidence/policy-navigator-reviewer-report.json).
 
 [Captured 0.4.1 reports](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/v0.4.1-reviewer-demo) · [0.3.2 setup and SQLite check](https://github.com/Jnapier2/policy-procedure-navigator#explore-the-reviewer-demo)
 
-The captured reports compare a cited vendor-approval answer, the same fictional security question under two roles, and the results of an administrator export. Those results come from the November 14, 2026 check. Extract the report ZIP and open `index.html` to inspect them. The 0.3.2 setup link is for the historical source application.
+The captured reports compare a cited vendor-approval answer, the same fictional security question under two roles, and the results of an administrator export. Those results come from the November 14, 2026 check. Choose **Recorded case** in the Public Edition to compare the original citation lists, or open `index.html` in the separate report ZIP. The 0.3.2 setup link is for the historical source application.
 
 ## What you can run
 
-The interactive ZIP simulates roles against bundled questions and policies. A change of role lets you compare answers and export permissions on the same question. These controls illustrate a review process without signing anyone into a real account.
+The Public Edition runs offline. A simulated security reviewer can see a cited answer to the evidence question. Only the simulated Administrator can download that decision as JSON. Changing a role clears the previous result. All excerpts are fictional and visible to anyone with the ZIP.
 
 ## Source application capabilities
 

@@ -1,6 +1,6 @@
-# Sample outputs from the reviewer editions
+# Sample outputs from the Public Editions
 
-See what each demo returns before downloading it. These fictional examples come from Data Contract Monitor **1.0.1** and Policy Navigator **1.0.0**. Both are interactive reviewer editions.
+See what each demo returns before downloading it. The examples come from Data Contract Monitor **0.4.1** and Policy Navigator **0.4.1**. Both Public Editions run offline with fictional records.
 
 ## Data Contract Monitor
 
@@ -13,9 +13,9 @@ See what each demo returns before downloading it. These fictional examples come 
 | Order outside the freshness window | Failed | The sample uses a fixed reference time. Check which order is more than 48 hours old. |
 | Unexpected contact field | Needs review | The sample contract does not include the email field. Confirm whether it belongs in the report. |
 
-The saved report below records the two ID errors by rule, severity and row number. It omits the raw order values.
+The saved report below records the two ID errors by rule, severity and row number. It omits the raw order values. Choose **Correct sample and recheck** in the demo to see both rule IDs move into the corrected report’s `resolvedRules` list.
 
-[Read the order validation report (JSON)](data-contract-monitor-key-errors-report.json) · [Data Contract Monitor case study](../data-contract-monitor.md) · [Data Contract Monitor reviewer release](https://github.com/Jnapier2/data-contract-monitor/releases/tag/reviewer-edition-v1.0.1)
+[Read the order validation report (JSON)](data-contract-monitor-key-errors-report.json) · [Data Contract Monitor case study](../data-contract-monitor.md) · [Data Contract Monitor Public Edition release](https://github.com/Jnapier2/data-contract-monitor/releases/tag/public-edition-v0.4.1)
 
 ## Policy Navigator
 
@@ -29,7 +29,7 @@ The saved report below records the two ID errors by rule, severity and row numbe
 
 The saved Administrator decision cites *Vendor Evidence Handling*, version 2.0, section 3. Now ask **How long must vendor evidence be retained?** Even the Administrator gets **Needs review**. A role can grant access, but the documents still have to support the answer.
 
-[Read the Administrator decision (JSON)](policy-navigator-reviewer-report.json) · [Policy Navigator case study](../policy-procedure-navigator.md) · [Policy Navigator reviewer release](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/reviewer-edition-v1.0.0)
+[Read the Administrator decision (JSON)](policy-navigator-reviewer-report.json) · [Policy Navigator case study](../policy-procedure-navigator.md) · [Policy Navigator Public Edition release](https://github.com/Jnapier2/policy-procedure-navigator/releases/tag/public-edition-v0.4.1)
 
 ## More decisions to inspect
 
