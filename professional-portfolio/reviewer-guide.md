@@ -9,7 +9,7 @@ Choose a question below. For a direct comparison of interactive demos and saved 
 | Trace a vendor request | [Follow a case through approval](#case-management) | Read the workflow walkthrough on GitHub. |
 | Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |
 | Read results on GitHub | [Inspect the demo outputs](evidence/reviewer-output-examples.md) or [compare inspection outcomes and facility risk](#analytics) | Open saved examples directly on GitHub. |
-| Compare capacity and demand | [See the six-week backlog table](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) | Read the estimates on GitHub or [inspect the saved report](#operational-planning). |
+| Compare capacity and demand | [Compare the six-week estimates and ranges](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) | Check which range stays above the starting backlog or [inspect the saved report](#operational-planning). |
 | Check how savings are calculated | [Compare missing values with zero savings](account-analytics/README.md#which-spend-counts-toward-the-savings-rate) | Read the example on GitHub or [download Account Analyst (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/account-analyst-1.0.2.zip), extract it and open `index.html`. |
 | Check an automation safeguard | [Inspect an update and rerun](configuration-change-review.md#review-a-newer-update-run) or [replay a fictional report](#reliable-automation) | Read the saved results on GitHub. The separate replay uses Windows and Python 3.11 or newer. |
 

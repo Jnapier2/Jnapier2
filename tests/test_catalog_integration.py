@@ -10,10 +10,10 @@ import unittest
 
 try:
     from tests import review_releases as release
-    from tests.test_professional_portfolio import MARKDOWN_LINK, public_text_paths
+    from tests.test_professional_portfolio import navigation_links, public_text_paths, visible_markdown
 except ImportError:
     import review_releases as release
-    from test_professional_portfolio import MARKDOWN_LINK, public_text_paths
+    from test_professional_portfolio import navigation_links, public_text_paths, visible_markdown
 
 
 ROOT = release.ROOT
@@ -109,7 +109,7 @@ def check_examples(data, page):
         matches = [section for section in sections if section.startswith(name + "\n")]
         if len(matches) != 1 or f'{name} **{demo["version"]}**' not in introduction:
             raise ValueError("Missing or mismatched sample edition.")
-        links = MARKDOWN_LINK.findall(matches[0])
+        links = navigation_links(matches[0])
         targets = [
             "../reviewer-guide.md#" + setup,
             demo["example_path"].removeprefix("professional-portfolio/evidence/"),
@@ -131,8 +131,8 @@ def check_windows(data, guide):
         name = slug.replace("-", " ").title()
         download = f'[{name} (Windows ZIP)]({demo["download_url"]})'
         paragraph = [p for p in section.split("\n\n") if download in p]
-        if (len(paragraph) != 1 or MARKDOWN_LINK.findall(paragraph[0])[:2] != [demo["download_url"], demo["url"]]
-                or demo["release_url"] not in MARKDOWN_LINK.findall(section)):
+        if (len(paragraph) != 1 or navigation_links(paragraph[0])[:2] != [demo["download_url"], demo["url"]]
+                or demo["release_url"] not in navigation_links(section)):
             raise ValueError("Match each Windows download to its own setup instructions.")
     # Reconstruct accepted values from the published fictional input sequence.
     accepted = {}
@@ -176,7 +176,7 @@ def check_actions(workflow):
 
 def check_routes(item, case, profile, index):
     title = case.splitlines()[0].removeprefix("# ").split(" — ")[0]
-    links = set(MARKDOWN_LINK.findall(case))
+    links = set(navigation_links(case))
     if title.casefold() != item["display_name"].casefold():
         raise ValueError("Case title disagrees with the catalog.")
     if item["case_study_path"] not in {link.partition("#")[0] for link in profile}:
@@ -220,8 +220,8 @@ class CatalogIntegrationTests(unittest.TestCase):
         self.assertEqual(self.data["publisher"], "Gateway Information Group LLC")
 
     def test_every_catalog_entry_has_consistent_navigation(self):
-        profile = set(MARKDOWN_LINK.findall(read(ROOT / "README.md")))
-        index = set(MARKDOWN_LINK.findall(read(PORTFOLIO / "README.md")))
+        profile = set(navigation_links(read(ROOT / "README.md")))
+        index = set(navigation_links(read(PORTFOLIO / "README.md")))
         for item in entries(self.data):
             with self.subTest(project=item["id"]):
                 case_path = item["case_study_path"]
@@ -241,8 +241,8 @@ class CatalogIntegrationTests(unittest.TestCase):
                          f'## v{doc["public_version"]} — {guide["updated"]}')
         for page in (ROOT / "README.md", PORTFOLIO / "README.md", PORTFOLIO / "reviewer-guide.md"):
             prefix = "" if page.parent == ROOT else "../"
-            self.assertIn(prefix + "PROJECT_FRAMEWORK.md#" + guide["section"], MARKDOWN_LINK.findall(read(page)))
-        table = read(ROOT / "PROJECT_FRAMEWORK.md").split("## Choose an edition\n", 1)[1].split("\n## ", 1)[0]
+            self.assertIn(prefix + "PROJECT_FRAMEWORK.md#" + guide["section"], navigation_links(read(page)))
+        table = visible_markdown(read(ROOT / "PROJECT_FRAMEWORK.md")).split("## Choose an edition\n", 1)[1].split("\n## ", 1)[0]
         rows = [line for line in table.splitlines() if line.startswith("| [")]
         expected = [row for item in entries(self.data) if (row := edition_row(item))]
         self.assertTrue(sorted(rows) == sorted(expected), "Edition guide is out of sync with the catalog.")
@@ -271,7 +271,7 @@ class CatalogIntegrationTests(unittest.TestCase):
     def test_release_assets_have_distinct_identities_and_exact_links(self):
         targets = release.public_releases(self.data)
         for item in self.data["projects"]:
-            case = set(MARKDOWN_LINK.findall(read(ROOT / item["case_study_path"])))
+            case = set(navigation_links(read(ROOT / item["case_study_path"])))
             for key in ("reviewer_demo", "featured_reviewer_edition", "public_companion_demo"):
                 demo = item.get(key, {})
                 if "download_url" in demo:

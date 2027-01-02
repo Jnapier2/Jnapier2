@@ -1,6 +1,6 @@
 # Portfolio Review Checklist
 
-**Public edition:** v1.10.0
+**Public edition:** v1.11.0
 
 - [ ] The project identifies its audience and practical purpose.
 - [ ] A reviewer can find the stated source, demonstration, report, or case study.
@@ -13,9 +13,14 @@
 
 ## Check the release files
 
-From a local copy of this repository, run `python -B tests/review_releases.py` with Python 3.11 or newer. The [read-only check](tests/review_releases.py) compares the [catalog](professional-portfolio/SHOWCASE_METADATA.json) with GitHub’s release records. It checks the file identities, sizes, SHA-256 digests and release status without downloading or running the demos.
+From a local copy of this repository, run `python -B tests/review_releases.py` with Python 3.11 or newer. The [read-only check](tests/review_releases.py) compares the [catalog](professional-portfolio/SHOWCASE_METADATA.json) with GitHub’s release records. It first checks for missing or misplaced editions. It then checks the file identities, sizes, SHA-256 digests and release status without downloading or running the demos.
 
 An incomplete check can mean GitHub was unavailable or a file changed. Verify the selected edition before relying on the result. Use the [download instructions](professional-portfolio/reviewer-guide.md#verify-a-download) to check the actual ZIP on your computer.
+
+## Check a result against its inputs
+
+- [Compare the planning intervals](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios). Which scenario puts even the low end above the starting backlog?
+- [Reconcile a dubbing invoice](professional-portfolio/media-production-governance.md#reconcile-a-dubbing-invoice). Which change actually frees up funds for the campaign?
 
 ## Try the checklist on a savings report
 

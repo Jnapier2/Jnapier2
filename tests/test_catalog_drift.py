@@ -122,6 +122,32 @@ class CatalogDriftTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release.public_releases(data)
 
+    def test_each_required_download_is_present_before_network_access(self):
+        for project, kind in sorted(release.REQUIRED_EDITIONS):
+            with self.subTest(project=project, kind=kind):
+                data = release.decode(read(release.CATALOG))
+                item = next(p for p in data["projects"] if p["id"] == project)
+                del item[kind]
+                with self.assertRaises(ValueError):
+                    release.public_releases(data)
+
+    def test_edition_cannot_move_to_another_project_even_with_the_same_version(self):
+        data = release.decode(read(release.CATALOG))
+        projects = {p["id"]: p for p in data["projects"]}
+        first, second = projects["data-contract-monitor"], projects["policy-procedure-navigator"]
+        first["reviewer_demo"], second["reviewer_demo"] = second["reviewer_demo"], first["reviewer_demo"]
+        with self.assertRaisesRegex(ValueError, "edition and release tag"):
+            release.public_releases(data)
+
+    def test_duplicate_editions_and_mislabeled_fixtures_are_rejected(self):
+        data = release.decode(read(release.CATALOG))
+        item = next(p for p in data["projects"] if p["id"] == "operations-intelligence-platform")
+        with self.assertRaisesRegex(ValueError, "duplicate release edition"):
+            release.public_releases({**data, "projects": data["projects"] + [item]})
+        item["reviewer_demo"]["fixture_is_synthetic"] = False
+        with self.assertRaises(ValueError):
+            release.public_releases(data)
+
     def test_invalid_integrity_records_fail_before_requests(self):
         data = release.decode(read(release.CATALOG))
         replay = data["supporting_demos"][0]

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="374" viewBox="0 0 760 374" role="img" aria-labelledby="title description">
+  <metadata>Copyright © 2027 Gateway Information Group LLC. All rights reserved.</metadata>
+  <title id="title">Open requests after six weeks</title>
+  <desc id="description">The starting backlog is 37 requests. The baseline and higher-capacity intervals cross 37. The entire higher-demand interval is above 37. Exact results follow in the table.</desc>
+  <rect width="760" height="374" rx="14" fill="#F6F9FC"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#112E46">
+    <text x="26" y="41" font-size="24" font-weight="700">Open requests after six weeks</text>
+    <text x="730" y="40" font-size="16" text-anchor="end" fill="#415B70">Fictional workload</text>
+    <g font-size="16">
+      <circle cx="34" cy="76" r="7" fill="#112E46"/>
+      <text x="51" y="82">Estimate</text>
+      <path d="M171 76h42 M171 69v14 M213 69v14" stroke="#112E46" stroke-width="3"/>
+      <text x="225" y="82">80% planning interval</text>
+      <path d="M466 76h41" stroke="#465972" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="519" y="82">Start · 37 requests</text>
+    </g>
+    <rect x="12" y="107" width="736" height="219" rx="10" fill="#FFFFFF"/>
+    <path d="M22 180H733 M22 253H733" stroke="#E2E9EF"/>
+    <g font-size="16" fill="#415B70" text-anchor="middle">
+      <line x1="212" y1="107" x2="212" y2="326" stroke="#D9E2EB"/>
+      <text x="212" y="353">0</text>
+      <line x1="332" y1="107" x2="332" y2="326" stroke="#D9E2EB"/>
+      <text x="332" y="353">40</text>
+      <line x1="452" y1="107" x2="452" y2="326" stroke="#D9E2EB"/>
+      <text x="452" y="353">80</text>
+      <line x1="572" y1="107" x2="572" y2="326" stroke="#D9E2EB"/>
+      <text x="572" y="353">120</text>
+      <line x1="692" y1="107" x2="692" y2="326" stroke="#D9E2EB"/>
+      <text x="692" y="353">160</text>
+    </g>
+    <line id="start" x1="323" y1="107" x2="323" y2="326" stroke="#465972" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <g id="scenario-0" transform="translate(0 144)" fill="#18569B">
+      <text x="26" y="-3" font-size="18" font-weight="700">Baseline</text>
+      <text x="26" y="20" font-size="16" fill="#415B70">71.0 estimated</text>
+      <line x1="318.2" x2="531.8" y1="0" y2="0" stroke="#18569B" stroke-width="5"/>
+      <rect x="316.2" y="-10" width="4" height="20"/>
+      <rect x="529.8" y="-10" width="4" height="20"/>
+      <circle cx="425" cy="0" r="10" stroke="#FFFFFF" stroke-width="3"/>
+    </g>
+    <g id="scenario-1" transform="translate(0 217)" fill="#9F4720">
+      <text x="26" y="-3" font-size="18" font-weight="700">Demand up 10%</text>
+      <text x="26" y="20" font-size="16" fill="#415B70">118.1 estimated</text>
+      <line x1="459.5" x2="673.1" y1="0" y2="0" stroke="#9F4720" stroke-width="5"/>
+      <rect x="457.5" y="-10" width="4" height="20"/>
+      <rect x="671.1" y="-10" width="4" height="20"/>
+      <circle cx="566.3" cy="0" r="10" stroke="#FFFFFF" stroke-width="3"/>
+    </g>
+    <g id="scenario-2" transform="translate(0 290)" fill="#006A61">
+      <text x="26" y="-3" font-size="18" font-weight="700">Capacity up 10%</text>
+      <text x="26" y="20" font-size="16" fill="#415B70">27.3 estimated</text>
+      <line x1="212" x2="400.7" y1="0" y2="0" stroke="#006A61" stroke-width="5"/>
+      <rect x="210" y="-10" width="4" height="20"/>
+      <rect x="398.7" y="-10" width="4" height="20"/>
+      <circle cx="293.9" cy="0" r="10" stroke="#FFFFFF" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

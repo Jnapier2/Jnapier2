@@ -1,7 +1,7 @@
 {
   "asset_id": "GIG-RPDF-PUBLIC",
   "canonical_name": "Reliable Project Delivery Framework",
-  "public_version": "1.10.0",
+  "public_version": "1.11.0",
   "status": "current",
   "classification": "public",
   "artifact_type": "documentation-overview",
@@ -30,14 +30,14 @@
     "third_party_notices": "Preserve third-party rights and licenses in linked projects."
   },
   "verification": {
-    "method": "Checks connect project pages to worked examples and compare published release metadata with the reviewed file identities, sizes and SHA-256 digests. Application evidence remains specific to each deliverable.",
+    "method": "Checks pair each reviewed edition with its project and GitHub release files. Examples tie invoice balances to workbook inputs and chart positions to saved scenario values. Application evidence remains specific to each deliverable.",
     "package_claim": false,
     "runtime_claim": false
   },
   "edition_guide": {
     "catalog": "professional-portfolio/SHOWCASE_METADATA.json",
     "section": "choose-an-edition",
-    "catalog_schema": "1.11",
-    "updated": "2026-12-28"
+    "catalog_schema": "1.12",
+    "updated": "2027-01-02"
   }
 }

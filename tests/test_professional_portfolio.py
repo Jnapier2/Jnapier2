@@ -53,6 +53,7 @@ PUBLIC_FILES = (
     PORTFOLIO / "evidence" / "data-contract-monitor-benchmark-review.json",
     PORTFOLIO / "evidence" / "memory-guard-windows-checks.json",
     PORTFOLIO / "assets" / "data-contract-monitor-architecture.svg",
+    PORTFOLIO / "assets" / "backlog-scenarios.svg",
 )
 # Pin each individually reviewed binary. A change to its contents or metadata
 # requires a fresh review. All other files still go through the text scanner.
@@ -73,11 +74,11 @@ HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
-def heading_fragments(markdown: str) -> set[str]:
-    """Collect section IDs for the ATX headings used by this portfolio."""
-    anchors = set()
+def visible_markdown(markdown: str) -> str:
+    """Keep prose outside HTML comments and fenced blocks in our project pages."""
+    visible = []
     fence = ""
-    for line in markdown.splitlines():
+    for line in re.sub(r"<!--.*?(?:-->|\Z)", "", markdown, flags=re.DOTALL).splitlines():
         marker = FENCE.match(line)
         if fence:
             if marker and marker[1].startswith(fence) and not marker[2].strip():
@@ -86,6 +87,21 @@ def heading_fragments(markdown: str) -> set[str]:
         if marker:
             fence = marker[1]
             continue
+        visible.append(line)
+    return "\n".join(visible)
+
+
+def navigation_links(markdown: str) -> list[str]:
+    """A link example or an embedded image is not a route to a document."""
+    prose = visible_markdown(markdown)
+    prose = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "code", prose, flags=re.DOTALL)
+    return re.findall(r"(?<![!\\])\[[^\]\n]+\]\(([^)\n]+)\)", prose)
+
+
+def heading_fragments(markdown: str) -> set[str]:
+    """Collect section IDs for the ATX headings used by this portfolio."""
+    anchors = set()
+    for line in visible_markdown(markdown).splitlines():
         heading = HEADING.match(line)
         if heading:
             base = re.sub(r"[^\w -]", "", heading[1].lower()).replace(" ", "-")
@@ -205,7 +221,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             if not page.endswith(".md"):
                 continue
             self.assert_unlinked_target(ROOT / page)
-            for link in MARKDOWN_LINK.findall((ROOT / page).read_text(encoding="utf-8")):
+            for link in navigation_links((ROOT / page).read_text(encoding="utf-8")):
                 if link.startswith(raw):
                     target = unquote(link[len(raw):])
                     self.assertTrue(target in files, "Raw download is missing from this checkout.")
@@ -227,7 +243,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
         entries = [*metadata["projects"], *metadata["held_programs"]]
         index = (PORTFOLIO / "README.md").read_text(encoding="utf-8")
-        table = index.split("## Explore the programs", 1)[1].split("\n## ", 1)[0]
+        table = visible_markdown(index).split("## Explore the programs", 1)[1].split("\n## ", 1)[0]
         rows = re.findall(r"^\| \[([^\]]+)\]\(([^)]+)\) \|", table, re.MULTILINE)
         listed = [(name, f"professional-portfolio/{path}") for name, path in rows]
         catalog = [(item["display_name"], item["case_study_path"]) for item in entries]
@@ -321,7 +337,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
     def test_backlog_table_preserves_the_saved_planning_intervals(self) -> None:
         # Reference values from evidence.json in the November 14 offline report.
         page = (PORTFOLIO / "operations-intelligence-automation-platform.md").read_text(encoding="utf-8")
-        section = page.split("## Compare the backlog scenarios", 1)[-1].split("\n## ", 1)[0]
+        section = visible_markdown(page).split("## Compare the backlog scenarios", 1)[-1].split("\n## ", 1)[0]
         rows = [line for line in section.splitlines() if line.startswith("| ")]
         self.assertTrue(rows == [
             "| Scenario | Estimated open requests | 80% planning interval |",
@@ -337,7 +353,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         metadata = json.loads(
             (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(metadata["schema_version"], "1.11")
+        self.assertEqual(metadata["schema_version"], "1.12")
         self.assertEqual(metadata["classification"], "public")
         items = [*metadata["projects"], *metadata["held_programs"]]
         ids = [item["id"] for item in items]
@@ -349,7 +365,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 self.assertRegex(item["id"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
                 self.assert_portfolio_file(item["case_study_path"], "professional-portfolio", {".md"})
                 case = ROOT / item["case_study_path"]
-                case_links = MARKDOWN_LINK.findall(case.read_text(encoding="utf-8"))
+                case_links = navigation_links(case.read_text(encoding="utf-8"))
                 for target in metadata_evidence_paths(item):
                     self.assert_portfolio_file(target, "professional-portfolio/evidence", EVIDENCE_TYPES)
                     relative = os.path.relpath(ROOT / target, case.parent)
@@ -426,7 +442,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                 self.assertEqual(demo["sha256_url"], demo["download_url"] + ".sha256")
                 self.assert_portfolio_file(project["case_study_path"], "professional-portfolio", {".md"})
                 case_path = ROOT / project["case_study_path"]
-                archived_links = MARKDOWN_LINK.findall(case_path.read_text(encoding="utf-8"))
+                archived_links = navigation_links(case_path.read_text(encoding="utf-8"))
                 self.assertIn(demo["download_url"], archived_links)
                 self.assertIn(demo["release_url"], archived_links)
                 featured = demo
@@ -447,8 +463,8 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                                     "Featured edition checksum must belong to the same ZIP.")
                 for page in (ROOT / "README.md", PORTFOLIO / "README.md", PORTFOLIO / "reviewer-guide.md", case_path):
                     with self.subTest(page=page.relative_to(ROOT)):
-                        lines = page.read_text(encoding="utf-8").splitlines()
-                        linked_rows = [MARKDOWN_LINK.findall(line) for line in lines]
+                        lines = visible_markdown(page.read_text(encoding="utf-8")).splitlines()
+                        linked_rows = [navigation_links(line) for line in lines]
                         if page == case_path:
                             linked_rows = [links for links in linked_rows if featured["download_url"] in links]
                         else:
@@ -634,9 +650,9 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         root_profile = ROOT / "README.md"
         examples = PORTFOLIO / path
         for source, target in ((root_profile, "professional-portfolio/" + path), (guide, path)):
-            self.assertTrue(target in MARKDOWN_LINK.findall(source.read_text(encoding="utf-8")))
+            self.assertTrue(target in navigation_links(source.read_text(encoding="utf-8")))
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
-        links = MARKDOWN_LINK.findall(examples.read_text(encoding="utf-8"))
+        links = navigation_links(examples.read_text(encoding="utf-8"))
         for project in metadata["projects"]:
             edition = project.get("featured_reviewer_edition")
             if edition and "example_path" in edition:
@@ -659,7 +675,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         revisions = {}
         for page, repository, artifact in evidence:
             with self.subTest(page=page, artifact=artifact):
-                links = MARKDOWN_LINK.findall((ROOT / page).read_text(encoding="utf-8"))
+                links = navigation_links((ROOT / page).read_text(encoding="utf-8"))
                 prefix = f"https://github.com/Jnapier2/{repository}/blob/"
                 matching = [link for link in links
                             if link.startswith(prefix) and link.endswith("/" + artifact)]
@@ -676,10 +692,10 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         for section in re.split(r"(?m)(?=^#{2,3} )", profile):
             first_line = section.partition("\n")[0]
             for anchor in heading_fragments(first_line):
-                listings[anchor] = MARKDOWN_LINK.findall(section)
+                listings[anchor] = navigation_links(section)
         for folder in (PORTFOLIO, ROOT / "games"):
             for page in folder.glob("*.md"):
-                links = MARKDOWN_LINK.findall(page.read_text(encoding="utf-8"))
+                links = navigation_links(page.read_text(encoding="utf-8"))
                 for link in links:
                     if link.startswith("../README.md#"):
                         with self.subTest(page=page.name):
@@ -690,7 +706,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
     def test_stewardship_example_links_the_reviewed_input_and_source(self) -> None:
         page = (PORTFOLIO / "reviewer-guide.md").read_text(encoding="utf-8")
         section = page.split("## Digital asset governance", 1)[-1].split("\n## ", 1)[0]
-        links = MARKDOWN_LINK.findall(section)
+        links = navigation_links(section)
         source = "https://github.com/Jnapier2/digital-asset-governance-case-study"
         revision = "c9f26f2a42df2e99c5612e1f5ee04a0a7bf4e660"
         for target in ("tests/fixtures/synthetic_catalog.csv", "catalog_audit.py"):
@@ -702,7 +718,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
         self.assertIn("python catalog_audit.py tests/fixtures/synthetic_catalog.csv --format json", section)
         for source_page, prefix in ((ROOT / "README.md", "professional-portfolio/"),
                                     (PORTFOLIO / "README.md", "")):
-            targets = MARKDOWN_LINK.findall(source_page.read_text(encoding="utf-8"))
+            targets = navigation_links(source_page.read_text(encoding="utf-8"))
             self.assertIn(prefix + "reviewer-guide.md#digital-asset-governance", targets)
 
     def test_public_marketing_leads_with_outcomes(self) -> None:
@@ -738,19 +754,28 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             estimate, posted, pending = lines[1]
             other = sum(balances) - balances[1]
             invoice = 2800
-            for actual, open_po, committed, line, campaign in (
-                (posted + invoice, pending - invoice, 22400, -1400, 2500),
-                (posted, pending - 1800, 20600, 400, 4300),
-                (posted + invoice, pending, 25200, -4200, -300),
+            expected = [
+                "| Scenario | Posted G11 | Open PO H11 | Committed | Voice-over line | Campaign |",
+                "| --- | ---: | ---: | ---: | ---: | ---: |",
+            ]
+            for scenario, actual, open_po in (
+                ("$2,800 invoice posts", posted + invoice, pending - invoice),
+                ("$1,800 commitment reduction", posted, pending - 1800),
+                ("Invoice counted twice", posted + invoice, pending),
             ):
-                self.assertEqual(actual + open_po, committed)
-                self.assertEqual(estimate - committed, line)
-                self.assertEqual(other + line, campaign)
-                self.assertIn(f"`{actual}`", case)
-                self.assertIn(f"`{open_po}`", case)
-        for text in ("$2,500 remaining", "$1,400 over estimate", "G11", "H11", "$400 left",
-                     "$22,400", "$20,600", "$300 over budget"):
-            self.assertIn(text, case)
+                committed = actual + open_po
+                line = estimate - committed
+                campaign = other + line
+                line_text = "over estimate" if line < 0 else "left"
+                budget_text = "over budget" if campaign < 0 else "remaining"
+                expected.append(
+                    f"| {scenario} | `{actual}` | `{open_po}` | ${committed:,} | "
+                    f"${abs(line):,} {line_text} | ${abs(campaign):,} {budget_text} |"
+                )
+        section = visible_markdown(case).partition("## Reconcile a dubbing invoice\n")[2].split("\n## ", 1)[0]
+        rows = [row for row in section.splitlines() if row.startswith("|")]
+        self.assertTrue(rows == expected, "Check each invoice scenario against its workbook balances.")
+        self.assertIn(f"Start with `Records!G11` at `{posted}` and `Records!H11` at `{pending}`.", section)
 
     def test_reviewed_binaries_are_unchanged(self) -> None:
         for name, expected in REVIEWED_BINARIES.items():
@@ -818,9 +843,13 @@ class ProfessionalPortfolioTests(unittest.TestCase):
 
     def test_rights_notice_is_present(self) -> None:
         notice = "Copyright © 2026 Gateway Information Group LLC. All rights reserved."
-        for path in PUBLIC_FILES[:-1]:
+        for path in PUBLIC_FILES:
             with self.subTest(path=path.relative_to(ROOT)):
-                if path.name in ("media-link-collector-sample.csv", "media-link-collector-sample.txt"):
+                if path.name == "data-contract-monitor-architecture.svg":
+                    self.assertIn(notice, (PORTFOLIO / "data-contract-monitor.md").read_text(encoding="utf-8"))
+                elif path.name == "backlog-scenarios.svg":
+                    self.assertIn(notice.replace("2026", "2027"), path.read_text(encoding="utf-8"))
+                elif path.name in ("media-link-collector-sample.csv", "media-link-collector-sample.txt"):
                     case = (PORTFOLIO / "media-link-collector.md").read_text(encoding="utf-8")
                     self.assertIn(notice, case)
                     self.assertIn("evidence/" + path.name, case)

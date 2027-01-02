@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.11",
+  "schema_version": "1.12",
   "classification": "public",
   "collection": "Professional Portfolio Programs",
   "publisher": "Gateway Information Group LLC",
@@ -232,7 +232,14 @@
         "archive_bytes": 3843,
         "archive_integrity": "sha256-58do4EIEpaaT8cGAiFdqwb2OEkgIhUc+RPEgl9CKSFI=",
         "checksum_bytes": 121,
-        "checksum_integrity": "sha256-4IxJqr5VoSG0BaNRG9WHfFr++WvCkb96YzsJfPVStl0="
+        "checksum_integrity": "sha256-4IxJqr5VoSG0BaNRG9WHfFr++WvCkb96YzsJfPVStl0=",
+        "chart": {
+          "path": "professional-portfolio/assets/backlog-scenarios.svg",
+          "source_file": "evidence.json",
+          "scenario_weeks": 6,
+          "open_backlog": 37,
+          "planning_interval_pct": 80
+        }
       }
     },
     {
@@ -479,10 +486,10 @@
     "proprietary_implementation": false
   },
   "copyright": "Copyright © 2026 Gateway Information Group LLC. All rights reserved.",
-  "reviewed_date": "2026-12-28",
+  "reviewed_date": "2027-01-02",
   "evidence_scope": "Historical results apply to the named versions. Captured reports contain saved output. Interactive reviewer editions run with bundled examples.",
-  "previous_review_date": "2026-12-23",
-  "review_scope": "Navigation, public release files, links to worked examples and the distinction between interactive and captured results. Prior application checks retain their original dates and limits.",
+  "previous_review_date": "2026-12-28",
+  "review_scope": "Public edition coverage, reader navigation, workbook scenarios and the backlog chart. Application checks retain their original dates and limits.",
   "supporting_demos": [
     {
       "id": "evidence-reconciliation",

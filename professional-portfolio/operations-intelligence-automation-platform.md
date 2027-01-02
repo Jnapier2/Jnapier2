@@ -1,14 +1,14 @@
 # Operations Intelligence & Automation Platform
 
-**Connect operational measures with explainable findings and measurable next steps.**
-
-Operations Intelligence & Automation Platform turns service-request data into validated measures, operational findings, and controlled follow-through. It helps reviewers examine what changed, which data supports the finding, what may have contributed, and how a proposed improvement would be assessed.
+**Would more capacity bring the backlog down?** A service manager can use this example to compare staffing and demand assumptions, see how much work might remain open and decide what to monitor before making a commitment.
 
 [Download the 0.4.1 offline demo](https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip) · [Demo release notes and checksum](https://github.com/Jnapier2/operations-intelligence-platform/releases/tag/v0.4.1-reviewer-demo) · [0.3.1 setup and SQLite check](https://github.com/Jnapier2/operations-intelligence-platform#governed-local-mode)
 
 ## Compare the backlog scenarios
 
-How much work could remain open after six weeks? The ZIP contains saved reports. Open `index.html` after extraction to compare the scenarios and inspect the assumptions. The November 14, 2026 demonstration used fictional service requests. The two alternatives change demand or capacity one at a time.
+The November 14, 2026 report follows fictional service requests over six weeks. Each alternative changes one assumption. The dots show estimates, the bars show 80% planning intervals and the dashed line marks the starting backlog.
+
+![Only the higher-demand interval lies entirely above the starting backlog of 37 requests. The table gives the exact figures.](assets/backlog-scenarios.svg)
 
 | Scenario | Estimated open requests | 80% planning interval |
 | --- | ---: | ---: |
@@ -16,7 +16,7 @@ How much work could remain open after six weeks? The ZIP contains saved reports.
 | Demand up 10% | 118.1 | 82.5 to 153.7 |
 | Capacity up 10% | 27.3 | 0.0 to 62.9 |
 
-Higher demand leaves the largest estimated backlog. More capacity brings the estimate below the starting backlog of 37 requests. The capacity range still extends above 37, so the example gives a manager a reason to check actual completions before promising a reduction.
+**Can the team promise a smaller backlog?** With 10% more capacity, the estimate falls to 27.3 from a starting backlog of 37 requests. The upper end still reaches 62.9. A manager could check actual completions before committing to a reduction. With higher demand, even the low end of the interval exceeds the starting backlog.
 
 **Check the figures.** Extract the 0.4.1 ZIP and open `index.html`. Compare the workload summary with `scenarios.html` and the `scenarios` entries in `evidence.json`. The table shows the saved estimates to one decimal place. These are planning scenarios for a fictional workload. The separately runnable application uses the 0.3.1 setup instructions.
 

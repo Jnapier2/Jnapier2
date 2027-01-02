@@ -30,12 +30,15 @@ Committed cost combines posted actuals with the unposted balance on the purchase
 
 Try each scenario in a copy of the workbook. Start with `Records!G11` at `18200` and `Records!H11` at `4200`.
 
-| Scenario | Change on Records | Check committed cost in J11 and balance in K11 |
-| --- | --- | --- |
-| A $2,800 dubbing invoice posts against the PO | Set `G11` to `21000` and `H11` to `1400` | Committed cost stays at $22,400. The line remains $1,400 over estimate. |
-| The vendor confirms a $1,800 reduction in the open commitment | Restore `G11` to `18200` and set `H11` to `2400` | Committed cost falls to $20,600. The line now has $400 left. |
+Enter both inputs on **Records**. Check the committed cost in `J11`, the line balance in `K11` and the Seasonal campaign balance on **Summary**.
 
-**Catch a double count.** Restore the starting values, then post the invoice by changing only `G11` to `21000`. Leaving `H11` at `4200` counts the same invoice twice. The campaign appears **$300 over budget**. Reduce `H11` to `1400` and the campaign returns to **$2,500 remaining**. The producer can now separate a posting error from the real voice-over overrun.
+| Scenario | Posted G11 | Open PO H11 | Committed | Voice-over line | Campaign |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $2,800 invoice posts | `21000` | `1400` | $22,400 | $1,400 over estimate | $2,500 remaining |
+| $1,800 commitment reduction | `18200` | `2400` | $20,600 | $400 left | $4,300 remaining |
+| Invoice counted twice | `21000` | `4200` | $25,200 | $4,200 over estimate | $300 over budget |
+
+**Which change frees up budget?** Posting an invoice moves a cost from the open PO to actuals. Only the vendor’s confirmed reduction frees up funds. In the last row, the invoice was posted but the PO balance stayed open. Change `H11` to `1400` to clear the apparent campaign overrun. The voice-over line still needs attention.
 
 Restore the starting values to repeat the exercise. **Summary** also flags missing inputs, duplicate record IDs and unmapped cost codes.
 

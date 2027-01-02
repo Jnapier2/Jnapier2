@@ -60,6 +60,34 @@ class ShowcaseAuditRegressionTests(unittest.TestCase):
             "Raw download is missing",
         )
 
+    def test_examples_and_images_cannot_supply_the_only_route(self):
+        index = portfolio.PORTFOLIO / "README.md"
+        checklist = portfolio.ROOT / "PROJECT_FRAMEWORK_CHECKLIST.md"
+        route = "[project catalog (JSON)](SHOWCASE_METADATA.json)"
+        self.assertIn(route, index.read_text(encoding="utf-8"))
+        for hidden in (f"<!--\n{route}\n-->", f"\n~~~md\n{route}\n~~~\n", f"`{route}`", "!" + route):
+            def hide(path, text):
+                if path == index:
+                    return text.replace(route, hidden)
+                if path == checklist:
+                    return text.replace("(professional-portfolio/SHOWCASE_METADATA.json)", "(README.md)")
+                return text
+
+            with self.subTest(example=hidden):
+                self.check_rejection("test_profile_reaches_case_pages_and_downloads", hide,
+                                     "cannot be reached from the profile")
+
+    def test_invoice_scenarios_cannot_exchange_their_costs(self):
+        page = portfolio.PORTFOLIO / "media-production-governance.md"
+
+        def exchange(path, text):
+            if path != page:
+                return text
+            return text.replace("$22,400", "temporary").replace("$20,600", "$22,400").replace("temporary", "$20,600")
+
+        self.check_rejection("test_media_budget_example_reconciles_to_workbook", exchange,
+                             "Check each invoice scenario against its workbook balances.")
+
     def test_privacy_scan_covers_game_pages_and_redacts_matches(self):
         hidden = "/".join(["C:", "Users", "NonexistentFixtureAccount", "settings.json"])
         game = portfolio.ROOT / "games" / "scam-the-scammer.md"

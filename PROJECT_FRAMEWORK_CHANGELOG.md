@@ -1,5 +1,9 @@
 # Reliable Project Delivery Framework — Public Changelog
 
+## v1.11.0 — 2027-01-02
+
+The [backlog chart](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) shows how much uncertainty remains when capacity increases. The [invoice example](professional-portfolio/media-production-governance.md#reconcile-a-dubbing-invoice) pairs each change with its effect on the production line and campaign. The release check flags missing editions before looking up the files on GitHub.
+
 ## v1.10.0 — 2026-12-28
 
 The [edition guide](PROJECT_FRAMEWORK.md#choose-an-edition) pairs each download with a result you can inspect on GitHub. The [Windows example](professional-portfolio/reviewer-guide.md#reliable-automation) follows a repeated report through a conflicting update. File checks now compare the size, SHA-256 digest and publication status of both the ZIP and its checksum with the reviewed catalog.

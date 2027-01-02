@@ -72,7 +72,20 @@ def reviewed_asset(demo, slot):
     return Asset(identity, size, "sha256:" + digest.hex(), prerelease)
 
 
+# Explicit portfolio coverage. A deleted edition must fail before the first network request.
+# A role belongs to a project, even when another record uses the same release tag.
+REQUIRED_EDITIONS = {
+    ("data-contract-monitor", "featured_reviewer_edition"),
+    ("data-contract-monitor", "reviewer_demo"),
+    ("policy-procedure-navigator", "featured_reviewer_edition"),
+    ("policy-procedure-navigator", "reviewer_demo"),
+    ("operations-intelligence-platform", "reviewer_demo"),
+    ("gateway-env-updater", "public_companion_demo"),
+}
+
+
 def demos(catalog):
+    seen = set()
     for project in catalog["projects"]:
         for kind in ("reviewer_demo", "featured_reviewer_edition", "public_companion_demo"):
             if kind not in project:
@@ -80,7 +93,21 @@ def demos(catalog):
             demo = project[kind]
             if kind == "public_companion_demo" and demo["type"] == "interactive-excel-workbook":
                 continue
+            role = (project["id"], kind)
+            if role not in REQUIRED_EDITIONS or role in seen:
+                raise ValueError("Unexpected or duplicate release edition.")
+            seen.add(role)
+            if kind != "public_companion_demo":
+                tag = ("v" + demo["version"] + "-reviewer-demo" if kind == "reviewer_demo"
+                       else "reviewer-edition-v" + demo["version"])
+                repository = "https://github.com/Jnapier2/" + project["id"]
+                if (project["repository_url"] != repository
+                        or demo["release_url"] != repository + "/releases/tag/" + tag
+                        or demo["fixture_is_synthetic"] is not True):
+                    raise ValueError("Project, edition and release tag disagree.")
             yield demo
+    if seen != REQUIRED_EDITIONS:
+        raise ValueError("A reviewed edition is missing from the catalog.")
     yield from catalog["supporting_demos"]
 
 
@@ -96,7 +123,8 @@ def windows_demos(catalog):
     for slug, demo in items.items():
         tag_url = demo["release_url"]
         readme = tag_url.replace("/releases/tag/", "/blob/") + f"/demos/{slug}/README.md"
-        if (demo["type"] != "offline-windows-demo" or demo["url"] != readme
+        if (not tag_url.startswith("https://github.com/Jnapier2/automation-reliability-case-studies/releases/tag/")
+                or demo["type"] != "offline-windows-demo" or demo["url"] != readme
                 or not demo["download_url"].endswith(f"/{slug}-windows.zip")):
             raise ValueError("Windows instructions and release file must share a tag and demo name.")
     return items

@@ -1,6 +1,6 @@
 # Reliable Project Delivery Framework
 
-**Public edition:** v1.10.0 · **Type:** Documentation
+**Public edition:** v1.11.0 · **Type:** Documentation
 
 A reviewer should be able to trace a decision from an input to a result and see where the evidence ends. Start with a case study, then choose a file if you want to try the example.
 
@@ -15,6 +15,8 @@ You can inspect each decision on GitHub before downloading anything. All example
 | [Policy and Procedure Navigator](professional-portfolio/policy-procedure-navigator.md) | [Compare access by role](professional-portfolio/evidence/reviewer-output-examples.md#policy-navigator) | [Policy review demo 1.0.0 (ZIP)](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/reviewer-edition-v1.0.0/Policy-Navigator-Interactive-Reviewer-Edition-1.0.0.zip) · [Policy review reports 0.4.1 (ZIP)](https://github.com/Jnapier2/policy-procedure-navigator/releases/download/v0.4.1-reviewer-demo/PolicyNavigator_0.4.1_Reviewer_Demo_docs.1.zip) |
 | [Operations Intelligence & Automation Platform](professional-portfolio/operations-intelligence-automation-platform.md) | [Compare backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios) | [Backlog report 0.4.1 (ZIP)](https://github.com/Jnapier2/operations-intelligence-platform/releases/download/v0.4.1-reviewer-demo/Operations_Intelligence_0.4.1_Reviewer_Demo_docs.1.zip) |
 | [Account Analyst Portfolio Showcase](professional-portfolio/account-analytics/README.md) | [Check the savings rate](professional-portfolio/account-analytics/README.md#which-spend-counts-toward-the-savings-rate) | [Account Analyst 1.0.2 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/account-analyst-1.0.2.zip) |
+
+**Making a staffing decision?** [Compare each planning interval with the starting backlog](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios). A lower estimate can still leave a team at risk of finishing with more open work.
 
 **Testing a safeguard?** [Follow a duplicate report and a conflicting update](professional-portfolio/reviewer-guide.md#reliable-automation). The guide also links to both Windows demos and their setup instructions.
 
