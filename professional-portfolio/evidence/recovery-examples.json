@@ -72,5 +72,43 @@
       }
     ]
   },
-  "copyright": "Copyright © 2027 Gateway Information Group LLC. All rights reserved."
+  "copyright": "Copyright © 2027 Gateway Information Group LLC. All rights reserved.",
+  "image_collection": {
+    "test_build": "2026.10.05.5",
+    "reviewed_date": "2027-01-02",
+    "environment": "Windows, local fixtures",
+    "update": {
+      "initial_saved": 2,
+      "removed": 1,
+      "fetched_on_update": 1,
+      "skipped_on_update": 1
+    },
+    "queue": {
+      "method": "Elapsed seconds from resume to the end of the idle and completion checks, rounded to two decimals. One run per condition. Synthetic jobs returned a success response without network transfers.",
+      "queue_capacity": 100,
+      "waiting_at_start": 7,
+      "deadline_seconds": 12,
+      "delay_ms_per_file_sync": 10,
+      "runs": [
+        {
+          "condition": "Standard run",
+          "elapsed_seconds": 7.56,
+          "jobs_completed": 107,
+          "queue_remaining": 0
+        },
+        {
+          "condition": "Competing disk writes",
+          "elapsed_seconds": 7.3,
+          "jobs_completed": 107,
+          "queue_remaining": 0
+        },
+        {
+          "condition": "Delayed writes",
+          "elapsed_seconds": 8.84,
+          "jobs_completed": 107,
+          "queue_remaining": 0
+        }
+      ]
+    }
+  }
 }

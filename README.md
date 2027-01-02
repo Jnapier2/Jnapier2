@@ -22,7 +22,7 @@ Follow a record, check a calculation or trace an approval using fictional data. 
 
 For either browser demo above, extract the ZIP and open `index.html`. The [reviewer guide](professional-portfolio/reviewer-guide.md) also covers [policy citations](professional-portfolio/evidence/reviewer-output-examples.md#policy-navigator) and [backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
-**Recovery in practice** · [What does undoing a rename restore?](professional-portfolio/evidence/recovery-decisions.md#what-does-undoing-a-rename-restore) Compare the filename and embedded title before and after undo, then see why a restarted job can still need attention.
+**Recovery in practice** · [Try Recovery Review 1.0.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.0.0.zip) or [inspect the results on GitHub](professional-portfolio/evidence/recovery-decisions.md). Decide how to restore a missing image, when to stop a rename and whether a restarted job still needs attention.
 
 **Browse by area** · [Governance and operations](README.md#data-governance-and-operations) · [Analysis](README.md#data-and-analysis) · [Automation](README.md#automation-and-diagnostics) · [Media](README.md#media-and-utility-tools) · [Games](README.md#games-and-interactive-projects) · [Financial learning](README.md#financial-learning-tools)
 
@@ -59,7 +59,7 @@ For either browser demo above, extract the ZIP and open `index.html`. The [revie
 - **[Media Link Collector](professional-portfolio/media-link-collector.md)** — Organizes discovered media references with source context, bounded scope, resumable collection, and deliberate TXT/CSV export. Compare the [synthetic CSV and TXT exports](professional-portfolio/media-link-collector.md#inspect-a-real-output-example).
 - **[Safe Video Downloader](https://github.com/Jnapier2/safe-video-downloader)** — Organizes authorized media retrieval around reviewable plans, duplicate controls, limited concurrent work, and verified output.
 - **[MP3 Downloader](https://github.com/Jnapier2/mp3-downloader)** — Converts authorized media into validated MP3 files with metadata review, bounded retries, and duplicate reconciliation.
-- **[Image Downloader](https://github.com/Jnapier2/image-downloader)** — Makes permitted image collection easier to manage through a recoverable queue, controlled concurrency, safe filenames, and session records. [Windows package and checksum](https://github.com/Jnapier2/image-downloader/releases/tag/v2026.08.09.1-security.1).
+- **[Image Downloader](https://github.com/Jnapier2/image-downloader)** — Makes permitted image collection easier to manage through a recoverable queue, controlled concurrency, safe filenames, and session records. [Windows release 2026.08.09.1 and checksum](https://github.com/Jnapier2/image-downloader/releases/tag/v2026.08.09.1-security.1). [See how a later test build handled missing files](professional-portfolio/evidence/recovery-decisions.md#what-if-an-image-goes-missing).
 - **[Large Text Chunker](https://github.com/Jnapier2/large-text-chunker)** — Breaks local documents into readable sections while checking that normalized text can be reconstructed exactly.
 
 ## Games and interactive projects

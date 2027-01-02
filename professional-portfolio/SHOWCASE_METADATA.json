@@ -489,7 +489,7 @@
   "reviewed_date": "2027-01-02",
   "evidence_scope": "Historical results apply to their named versions. Public Editions run bundled examples offline and display a separate set of recorded results. Captured report ZIPs contain saved output only.",
   "previous_review_date": "2026-12-28",
-  "review_scope": "Data Contract Monitor and Policy Navigator Public Editions, Windows browser downloads, sample reports, edition links and file checks. Includes the lineage walkthrough and documented recovery examples. Historical application checks retain their original dates and limits.",
+  "review_scope": "Data Contract Monitor and Policy Navigator Public Editions, Windows browser downloads, sample reports, edition links and file checks. Also covers the lineage walkthrough, Image Downloader queue observations and the Recovery Review exercise. Historical application checks retain their original dates and limits.",
   "supporting_demos": [
     {
       "id": "evidence-reconciliation",
@@ -519,7 +519,20 @@
       "evidence_path": "professional-portfolio/evidence/recovery-examples.json",
       "reviewed_date": "2027-01-02",
       "method": "Offline Windows checks with synthetic inputs",
-      "scope": "Media Tagger 0.5.25 rename reversal and a separate incident report workflow. Selected observations only."
+      "scope": "Collection updates, Media Tagger 0.5.25 rename reversal and incident reports. Selected Windows observations and an offline comparison exercise.",
+      "public_companion_demo": {
+        "display_name": "Recovery Review",
+        "version": "1.0.0",
+        "type": "offline browser demonstration",
+        "fixture_is_synthetic": true,
+        "archive_path": "professional-portfolio/downloads/recovery-review-1.0.0.zip",
+        "archive_integrity": "sha256-y13jbyGCKcRuzGt7nNqCrRJpYkElqdBz2E9g4+NYcMU=",
+        "archive_bytes": 6628,
+        "preview_path": "professional-portfolio/assets/recovery-review.png",
+        "entrypoint": "index.html",
+        "reviewed_date": "2027-01-02",
+        "limits": "Compares actions with saved outcomes. No access to files, downloads or live services is required during the exercise."
+      }
     }
   ]
 }

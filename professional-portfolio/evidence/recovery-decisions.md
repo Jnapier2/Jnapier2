@@ -1,10 +1,28 @@
 # What counts as recovery?
 
-A media archivist wants to undo a filename change. An operations analyst wants to close an incident after a restart. In both cases the next decision depends on exactly what changed.
+One file goes missing from a collection. A colleague replaces a file just before you undo a rename. A failed job restarts. What evidence would you need before marking each problem resolved?
 
-**Documentation-only case study** · [Inspect the recorded results (JSON)](recovery-examples.json)
+**Documentation-only case study with a separate offline exercise** · [Inspect the recorded results (JSON)](recovery-examples.json)
 
-These results come from separate Windows tests on January 2, 2027, with fictional records and generated files. They cover the decisions below, with no live service or media library involved.
+## Try the decisions
+
+[Try Recovery Review 1.0.0 (ZIP)](https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/professional-portfolio/downloads/recovery-review-1.0.0.zip). Extract the ZIP, open `index.html` and choose an action in each case. Compare it with the recorded result, then try the alternative. The exercise uses fictional data and runs offline. It never contacts a service or changes your files.
+
+![Recovery Review showing how an update retrieved one missing image and skipped the existing copy](../assets/recovery-review.png)
+
+## What if an image goes missing?
+
+A collection manager needs to restore a missing file without replacing a good copy. In a Windows test of a revised Image Downloader 2026.10.05.5 build, the first collection saved two synthetic images from a local page. After one file was deleted, the update fetched one image and skipped the one still present.
+
+A separate test checked whether a full queue could finish a backlog larger than its capacity. It started with 100 jobs in the queue and seven waiting. Each simulated job returned success without transferring an image. The test allowed 12 seconds to reach idle and checked that no work remained.
+
+| Windows test condition | Completed jobs | Time through completion checks | Jobs left |
+| --- | ---: | ---: | ---: |
+| Standard run | 107 | 7.56 s | 0 |
+| Competing disk writes | 107 | 7.30 s | 0 |
+| Delayed writes | 107 | 8.84 s | 0 |
+
+Each row represents one run on January 2, 2027. The delayed run added 10 milliseconds per file sync. The times describe local queue handling on the test machine. They cannot predict internet download speeds. The [available Windows application](https://github.com/Jnapier2/image-downloader/releases/tag/v2026.08.09.1-security.1) is an earlier release.
 
 ## What does undoing a rename restore?
 

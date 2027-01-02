@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import base64
 import csv
+import hashlib
 from datetime import date
 import json
 import os
@@ -60,6 +62,8 @@ PUBLIC_FILES = (
 # Pin each individually reviewed binary. A change to its contents or metadata
 # requires a fresh review. All other files still go through the text scanner.
 REVIEWED_BINARIES = {
+    "professional-portfolio/assets/recovery-review.png": "0a2017f9b170115ccef317861ee81fc4477106c2",
+    "professional-portfolio/downloads/recovery-review-1.0.0.zip": "9c626879fba1eded880b4e4a47db969084181eb4",
     "professional-portfolio/downloads/account-analyst-1.0.2.zip": "8a52835fd2673a33c273762aa5b6025811eb5b6f",
     "games/assets/scam-the-scammer-home.jpg": "44a5505c0a6986a2449634546735368fe3db00c8",
     "professional-portfolio/assets/media-production-governance.png": "3ca490c17229b82583ccc96084bd5b7f4fb14a7f",
@@ -312,6 +316,63 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             self.assertEqual(item["observed"], expected)
             self.assertTrue(item["event_retained"] and item["marker_absent"])
             self.assertIn(f"| {condition} | {expected} |", page)
+
+    def test_recovery_exercise_matches_its_evidence(self) -> None:
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        case, = (c for c in metadata["supporting_case_studies"] if c["id"] == "recovery-decisions")
+        demo = case["public_companion_demo"]
+        page = (ROOT / case["case_study_path"]).read_text(encoding="utf-8")
+        data = json.loads((ROOT / case["evidence_path"]).read_text(encoding="utf-8"))
+        self.assertTrue(demo["fixture_is_synthetic"])
+        file = ROOT / demo["archive_path"]
+        self.assertEqual(file.name, f"recovery-review-{demo['version']}.zip")
+        self.assertEqual(file.stat().st_size, demo["archive_bytes"])
+        digest = base64.b64encode(hashlib.sha256(file.read_bytes()).digest()).decode()
+        self.assertEqual("sha256-" + digest, demo["archive_integrity"])
+        self.assertIn("../assets/" + Path(demo["preview_path"]).name, page)
+        for target in (ROOT / "README.md", PORTFOLIO / "README.md", PORTFOLIO / "reviewer-guide.md",
+                       ROOT / case["case_study_path"]):
+            self.assertIn("https://raw.githubusercontent.com/Jnapier2/Jnapier2/main/" +
+                          demo["archive_path"], target.read_text(encoding="utf-8"))
+        with ZipFile(file) as bundle:
+            allowed = {"index.html", "review.js", "styles.css", "cases.js", "README.txt"}
+            self.assertCountEqual(bundle.namelist(), allowed | {"manifest.json"})
+            self.assertFalse(bundle.comment)
+            self.assertIsNone(bundle.testzip())
+            for info in bundle.infolist():
+                self.assertFalse(info.comment or info.extra)
+                self.assertTrue(stat.S_ISREG(info.external_attr >> 16))
+            manifest = json.loads(bundle.read("manifest.json"))
+            self.assertEqual(manifest["version"], demo["version"])
+            self.assertEqual(manifest["entrypoint"], "index.html")
+            self.assertEqual(manifest["sha256"], {
+                n: hashlib.sha256(bundle.read(n)).hexdigest() for n in allowed})
+            for n in allowed:
+                text = bundle.read(n).decode("utf-8")
+                for label, pattern in SENSITIVE_PATTERNS.items():
+                    self.assertIsNone(pattern.search(text), label)
+                self.assertNotRegex(text, r"(?i)https?://|file://|localStorage|XMLHttpRequest|fetch\(")
+            self.assertIn("connect-src 'none'", bundle.read("index.html").decode())
+            records = json.loads(bundle.read("cases.js").decode().split(" = ", 1)[1].strip().removesuffix(";"))
+        self.assertEqual([item["label"] for item in records],
+                         ["Missing image", "Rename reversal", "File conflict", "Restart", "Recovery"])
+        self.assertEqual([item["options"][item["answer"]] for item in records],
+                         ["Fetch only the missing image", "Undo the filename change",
+                          "Stop and preserve the replacement", "Keep it open", "Move it to history"])
+        self.assertIn(data["media_tagger"]["after_edit"]["filename"], str(records[1]["evidence"]))
+        image = data["image_collection"]
+        self.assertIn(image["test_build"], page)
+        self.assertEqual(image["update"], dict(initial_saved=2, removed=1, fetched_on_update=1,
+                                               skipped_on_update=1))
+        queue = image["queue"]
+        self.assertCountEqual([r["condition"] for r in queue["runs"]],
+                              ["Standard run", "Competing disk writes", "Delayed writes"])
+        for row in queue["runs"]:
+            jobs = queue["queue_capacity"] + queue["waiting_at_start"]
+            self.assertEqual(row["jobs_completed"], jobs)
+            self.assertEqual(row["queue_remaining"], 0)
+            self.assertTrue(0 < row["elapsed_seconds"] <= queue["deadline_seconds"])
+            self.assertIn(f"| {row['condition']} | {jobs} | {row['elapsed_seconds']:.2f} s | 0 |", page)
 
     def test_local_evidence_has_one_catalog_owner(self) -> None:
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
