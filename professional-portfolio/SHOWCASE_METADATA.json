@@ -489,7 +489,7 @@
   "reviewed_date": "2027-01-02",
   "evidence_scope": "Historical results apply to their named versions. Public Editions run bundled examples offline and display a separate set of recorded results. Captured report ZIPs contain saved output only.",
   "previous_review_date": "2026-12-28",
-  "review_scope": "Data Contract Monitor and Policy Navigator Public Editions, Windows browser downloads, sample reports, edition links and file checks. Historical application checks retain their original dates and limits.",
+  "review_scope": "Data Contract Monitor and Policy Navigator Public Editions, Windows browser downloads, sample reports, edition links and file checks. Includes the lineage walkthrough and documented recovery examples. Historical application checks retain their original dates and limits.",
   "supporting_demos": [
     {
       "id": "evidence-reconciliation",
@@ -508,6 +508,18 @@
       "archive_integrity": "sha256-CTjv2idNsvOZZ6IWfdHdG/K9TSxlc6SP0Hsb086h8R0=",
       "checksum_bytes": 102,
       "checksum_integrity": "sha256-i7KAdbfcy9/0le+7NcJp4asByeSGm0ijHVF7fHnsdz8="
+    }
+  ],
+  "supporting_case_studies": [
+    {
+      "id": "recovery-decisions",
+      "display_name": "What counts as recovery?",
+      "public_deliverable_type": "case-study-documentation",
+      "case_study_path": "professional-portfolio/evidence/recovery-decisions.md",
+      "evidence_path": "professional-portfolio/evidence/recovery-examples.json",
+      "reviewed_date": "2027-01-02",
+      "method": "Offline Windows checks with synthetic inputs",
+      "scope": "Media Tagger 0.5.25 rename reversal and a separate incident report workflow. Selected observations only."
     }
   ]
 }

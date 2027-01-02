@@ -6,6 +6,8 @@ This collection shows how I translate business and information-management challe
 
 [Open the reviewer guide](reviewer-guide.md) for a specific report, notebook, or demo and what to look for in it. To start without a download, [follow a policy citation](evidence/reviewer-output-examples.md#policy-navigator) or [compare three backlog scenarios](operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
+[What counts as recovery?](evidence/recovery-decisions.md) Compare a media file before and after undoing a rename, then inspect the evidence that moved an incident into history. Both examples are documented on GitHub.
+
 ## Explore the programs
 
 | Project | What it makes possible | Available deliverable |

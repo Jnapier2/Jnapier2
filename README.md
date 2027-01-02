@@ -22,6 +22,8 @@ Follow a record, check a calculation or trace an approval using fictional data. 
 
 For either browser demo above, extract the ZIP and open `index.html`. The [reviewer guide](professional-portfolio/reviewer-guide.md) also covers [policy citations](professional-portfolio/evidence/reviewer-output-examples.md#policy-navigator) and [backlog estimates](professional-portfolio/operations-intelligence-automation-platform.md#compare-the-backlog-scenarios).
 
+**Recovery in practice** · [What does undoing a rename restore?](professional-portfolio/evidence/recovery-decisions.md#what-does-undoing-a-rename-restore) Compare the filename and embedded title before and after undo, then see why a restarted job can still need attention.
+
 **Browse by area** · [Governance and operations](README.md#data-governance-and-operations) · [Analysis](README.md#data-and-analysis) · [Automation](README.md#automation-and-diagnostics) · [Media](README.md#media-and-utility-tools) · [Games](README.md#games-and-interactive-projects) · [Financial learning](README.md#financial-learning-tools)
 
 ## Data, governance, and operations

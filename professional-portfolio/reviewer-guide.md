@@ -6,6 +6,7 @@ Choose a question below. For a direct comparison of interactive demos and saved 
 | --- | --- | --- |
 | Review a media production budget | [Trace the voice-over overrun](media-production-governance.md) or [reconcile a dubbing invoice](media-production-governance.md#reconcile-a-dubbing-invoice) | Read the [report](evidence/media-production-governance.pdf) on GitHub or try both scenarios in the [Excel workbook](evidence/media-production-budget.xlsx?raw=true). |
 | Decide which catalog record needs review | [Compare two files with the same name](#digital-asset-governance) | Inspect the example on GitHub. Python is optional. |
+| Check recovery decisions | [What does a rename undo?](evidence/recovery-decisions.md#what-does-undoing-a-rename-restore) or [Does a restart close an incident?](evidence/recovery-decisions.md#does-a-restart-close-an-incident) | Compare the before and after records with the [saved results](evidence/recovery-examples.json). |
 | Review a proposed metric change | [Who can change Active Customers?](data-governance-lineage-portal.md#who-can-change-active-customers) | Compare the request and approval on GitHub. |
 | Trace a vendor request | [Follow a case through approval](#case-management) | Read the workflow walkthrough on GitHub. |
 | Try a workflow in your browser | [Check fictional orders](#data-quality) or [follow a policy citation](#policy-and-governance) | Extract the ZIP and open `index.html`. Both editions run offline with bundled examples. |

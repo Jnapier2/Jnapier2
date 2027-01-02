@@ -43,6 +43,8 @@ PUBLIC_FILES = (
     PORTFOLIO / "README.md",
     PORTFOLIO / "reviewer-guide.md",
     PORTFOLIO / "evidence" / "reviewer-output-examples.md",
+    PORTFOLIO / "evidence" / "recovery-decisions.md",
+    PORTFOLIO / "evidence" / "recovery-examples.json",
     *PROGRAM_PAGES,
     PORTFOLIO / "SHOWCASE_METADATA.json",
     PORTFOLIO / "evidence" / "configuration-review-example.json",
@@ -275,6 +277,41 @@ class ProfessionalPortfolioTests(unittest.TestCase):
                     yield from dates(item)
 
         self.assertLessEqual(max(dates(entries)), reviewed, "Catalog review predates its evidence.")
+
+    def test_recovery_examples_match_recorded_decisions(self) -> None:
+        metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
+        case, = (c for c in metadata["supporting_case_studies"] if c["id"] == "recovery-decisions")
+        page = (ROOT / case["case_study_path"]).read_text(encoding="utf-8")
+        records = json.loads((ROOT / case["evidence_path"]).read_text(encoding="utf-8"))
+        self.assertEqual(case["reviewed_date"], records["reviewed_date"])
+        self.assertIn("Documentation-only", page)
+        self.assertIn("(recovery-examples.json)", page)
+        media = records["media_tagger"]
+        self.assertIn("Media Tagger " + media["version"], page)
+        before, edit, undo = (media[key] for key in ("before", "after_edit", "after_undo_rename"))
+        self.assertNotEqual(edit["filename"], before["filename"])
+        self.assertNotEqual(edit["title"], before["title"])
+        self.assertEqual(undo["filename"], before["filename"])
+        self.assertEqual(undo["title"], edit["title"])
+        self.assertTrue(undo["edited_file_bytes_unchanged"])
+        self.assertTrue(edit["audio_frame_bytes_unchanged"])
+        self.assertTrue(edit["whole_file_changed"])
+        self.assertIn(edit["note"], page)
+        replacement = media["separate_checks"]["replacement_with_same_size_and_modification_time"]
+        self.assertTrue(replacement["undo_blocked"] and replacement["replacement_unchanged"])
+        for label, step in (("Original", before), ("After editing and renaming", edit),
+                            ("After undoing the rename", undo)):
+            self.assertIn(f"| {label} | `{step['filename']}` | {step['title']} |", page)
+        outcomes = records["incident_review"]["observations"]
+        self.assertEqual(len({item["example"] for item in outcomes}), 6)
+        self.assertEqual(len(outcomes), 6)
+        self.assertIn("Later successful work in the same run", [item["example"] for item in outcomes])
+        for item in outcomes:
+            condition = item["example"]
+            expected = "In history" if condition == "Later successful work in the same run" else "Open"
+            self.assertEqual(item["observed"], expected)
+            self.assertTrue(item["event_retained"] and item["marker_absent"])
+            self.assertIn(f"| {condition} | {expected} |", page)
 
     def test_local_evidence_has_one_catalog_owner(self) -> None:
         metadata = json.loads((PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8"))
@@ -877,7 +914,7 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 if path.name == "data-contract-monitor-architecture.svg":
                     self.assertIn(notice, (PORTFOLIO / "data-contract-monitor.md").read_text(encoding="utf-8"))
-                elif path.name == "backlog-scenarios.svg":
+                elif path.name in ("backlog-scenarios.svg", "recovery-decisions.md", "recovery-examples.json"):
                     self.assertIn(notice.replace("2026", "2027"), path.read_text(encoding="utf-8"))
                 elif path.name in ("media-link-collector-sample.csv", "media-link-collector-sample.txt"):
                     case = (PORTFOLIO / "media-link-collector.md").read_text(encoding="utf-8")

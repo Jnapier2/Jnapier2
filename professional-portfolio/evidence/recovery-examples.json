@@ -1,0 +1,76 @@
+{
+  "reviewed_date": "2027-01-02",
+  "environment": "Offline Windows checks with synthetic inputs",
+  "deliverable": "Selected observations only",
+  "media_tagger": {
+    "version": "0.5.25",
+    "before": {
+      "filename": "clip-07.mp3",
+      "title": "Working title"
+    },
+    "after_edit": {
+      "filename": "River Hours - Late Light - Rock - Alternative Rock.mp3",
+      "title": "Late Light",
+      "artist": "River Hours",
+      "note": "Keep the alternate take.",
+      "audio_frame_bytes_unchanged": true,
+      "whole_file_changed": true
+    },
+    "after_undo_rename": {
+      "filename": "clip-07.mp3",
+      "title": "Late Light",
+      "edited_file_bytes_unchanged": true
+    },
+    "separate_checks": {
+      "rename_only_kept_all_bytes": true,
+      "occupied_destination_both_files_unchanged": true,
+      "replacement_with_same_size_and_modification_time": {
+        "undo_blocked": true,
+        "replacement_unchanged": true
+      }
+    }
+  },
+  "incident_review": {
+    "event_retained": "Original incident timestamp present in the exported record",
+    "marker_absent": "The test marker was absent from archive entry names and contents",
+    "observations": [
+      {
+        "example": "Restart only",
+        "observed": "Open",
+        "event_retained": true,
+        "marker_absent": true
+      },
+      {
+        "example": "Different run",
+        "observed": "Open",
+        "event_retained": true,
+        "marker_absent": true
+      },
+      {
+        "example": "Earlier result",
+        "observed": "Open",
+        "event_retained": true,
+        "marker_absent": true
+      },
+      {
+        "example": "Same timestamp",
+        "observed": "Open",
+        "event_retained": true,
+        "marker_absent": true
+      },
+      {
+        "example": "Later result with an error",
+        "observed": "Open",
+        "event_retained": true,
+        "marker_absent": true
+      },
+      {
+        "example": "Later successful work in the same run",
+        "observed": "In history",
+        "event_retained": true,
+        "marker_absent": true
+      }
+    ]
+  },
+  "copyright": "Copyright © 2027 Gateway Information Group LLC. All rights reserved."
+}
