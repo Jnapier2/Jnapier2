@@ -1,22 +1,30 @@
 # Data Governance & Lineage Portal
 
-**Make data meaning, accountability, and change impact easy to navigate.**
+A change to a shared metric can leave two teams using the same name for different numbers. I built this catalog to help analysts trace a definition to the reports that use it and give data stewards a clear point of approval.
 
-Data Governance & Lineage Portal connects business definitions, technical metadata, ownership, lineage, and quality evidence in one catalog. It helps reviewers answer practical questions: What does this data mean? Who is responsible for it? What supports its use? What could a proposed change affect?
+**Public case study; proprietary implementation.** The walkthrough uses fictional records and can be reviewed here on GitHub.
 
-**Public case study; proprietary implementation.**
+## Who can change Active Customers?
 
-## What it demonstrates
+An analyst proposes shortening the activity window from **60 days to 45 days**. Before deciding, a steward needs to know which reporting teams would have to review the change.
 
-The catalog links business terms with datasets, columns, reports, policies, quality checks, and accountable owners. Search connects business language with technical assets, while upstream and downstream lineage shows how information moves and where dependencies exist. Change proposals make affected assets visible before an approval decision.
+The catalog traced **Active Customers** to the **Customer Health Report**, the **Retention Risk Report** and the **Executive Growth Dashboard**. That gives the steward a concrete review list. Each owner can then ask whether readers will still be able to compare the next period with the previous one.
 
-## What makes the design distinctive
+| Action in the example | Result | Catalog definition |
+| --- | --- | --- |
+| A consumer tries to submit the change | The portal denies the request. | 60 days |
+| An analyst submits the proposal | The request waits for review. | 60 days |
+| A steward approves the request | The catalog adopts the new wording. | 45 days |
 
-Governance is treated as a connected set of records rather than separate glossaries, inventories, and diagrams. A reviewer can follow a business term to its owner, underlying fields, quality evidence, dependent reports, and open change activity. Trust summaries keep ownership, freshness, quality, and policy context visible together instead of reducing trust to an unexplained label.
+**Why the timing matters.** An analyst can put a change up for discussion without changing the definition that other teams still rely on.
 
-## Why it is useful
+In a synthetic Windows test of version **0.3.2** on January 2, 2027, I compared the catalog entry before submission, while the request was pending and after approval. The test exercised demo roles. It did not recalculate customer counts or refresh the reports.
 
-The design supports data discovery, stewardship, and impact review. It gives business and technical reviewers a shared context for discussing the same asset and helps them examine a change without reconstructing its dependencies by hand. Synthetic examples illustrate the experience without exposing production metadata.
+## How the catalog supports review
+
+A reviewer can follow a business term to its owner, source fields, quality checks and dependent reports. Keeping freshness and policy information alongside the definition helps the reviewer judge whether the underlying data fits the decision.
+
+A separate preview tested what would happen if an email field were removed. The portal rated the proposed removal as critical. A second inspection confirmed that the original fields were still in place.
 
 <details>
 <summary>Version-specific evidence and availability</summary>
@@ -32,15 +40,15 @@ The design supports data discovery, stewardship, and impact review. It gives bus
 | Diagnostic checks | Doctor 10/10 passed with no advisories |
 | Publication model | Public case study; proprietary implementation |
 
-These are prior v0.3.0 qualification results, not a new runtime assessment. The public deliverable is this case study; source, operational records, and executable distribution remain private.
+The table records the original v0.3.0 qualification. The application, source and operational records remain private.
 
 ## Newer Windows verification
 
-Version **0.3.2** adds a fallback for systems without the configured local time-zone data. On November 14, 2026, the Windows verification launcher completed. A separate fixture confirmed that timestamps explicitly use UTC when local time-zone data is unavailable. This keeps diagnostic timestamps interpretable on a clean Windows setup. The check covered the verification action. The table above describes the earlier 0.3.0 save state.
+Version **0.3.2** adds a fallback for systems without the configured local time-zone data. On November 14, 2026, the Windows verification launcher completed. A separate fixture confirmed that timestamps explicitly use UTC when local time-zone data is unavailable. This keeps diagnostic timestamps interpretable on a clean Windows setup.
 
 ## Evidence boundary
 
-The case study does not claim production deployment, enterprise authentication, or high availability. It describes the design and previously verified behavior without distributing private catalog records or implementation details.
+The Windows checks used fictional data and local demo roles. Production deployment, enterprise authentication and high availability remain outside their scope.
 
 </details>
 

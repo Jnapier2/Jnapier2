@@ -111,9 +111,9 @@
       ],
       "public_deliverable_type": "case-study-documentation",
       "newer_scoped_verification": {
-        "review_date": "2026-11-14",
+        "review_date": "2027-01-02",
         "version": "0.3.2",
-        "scope": "Windows verification launcher and separate local time-zone fallback fixture"
+        "scope": "Synthetic Windows walkthrough of metric dependencies, demo role permissions, proposal and approval, and a read-only field removal preview. No report recalculation."
       }
     },
     {

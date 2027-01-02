@@ -505,6 +505,29 @@ class ProfessionalPortfolioTests(unittest.TestCase):
             if expected == "case-study-documentation":
                 self.assertNotIn("build", item)
 
+    def test_lineage_review_links_match_the_scoped_case_study(self) -> None:
+        slug = "data-governance-lineage-portal"
+        metadata = json.loads(
+            (PORTFOLIO / "SHOWCASE_METADATA.json").read_text(encoding="utf-8")
+        )
+        item = next(p for p in metadata["projects"] if p["id"] == slug)
+        review = item["newer_scoped_verification"]
+        self.assertEqual(item["public_deliverable_type"], "case-study-documentation")
+        case = (PORTFOLIO.parent / item["case_study_path"]).read_text(encoding="utf-8")
+        self.assertIn(f'**{review["version"]}**', case)
+        self.assertEqual(review["review_date"], "2027-01-02")
+        self.assertIn("January 2, 2027", case)
+        self.assertIn("did not recalculate customer counts", case)
+        self.assertIn("## Who can change Active Customers?", case)
+        target = f"{slug}.md#who-can-change-active-customers"
+        for path, prefix in (
+            (PORTFOLIO / "README.md", ""),
+            (PORTFOLIO / "reviewer-guide.md", ""),
+            (PORTFOLIO.parent / "README.md", "professional-portfolio/"),
+        ):
+            with self.subTest(path=path):
+                self.assertIn(f"({prefix}{target})", path.read_text(encoding="utf-8"))
+
     def test_case_studies_preserve_evidence_boundaries(self) -> None:
         contract = (PORTFOLIO / "data-contract-monitor.md").read_text(encoding="utf-8")
         governance = (PORTFOLIO / "data-governance-lineage-portal.md").read_text(
